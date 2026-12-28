@@ -1,81 +1,1720 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/premium.css">
-    <title> UEFI Global Premium</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>UEFI Global Premium — Register & M-Pesa Checkout</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & GLOBAL RESET
+       ===================================================================== */
+    :root {
+      --uefi-primary: #0f172a;
+      --uefi-accent: #00a651;
+      --uefi-accent-dark: #007d3c;
+      --uefi-accent-deep: #063d21;
+      --mpesa-green: #00a651;
+      --mpesa-green-dark: #007d3c;
+      --mpesa-green-deep: #063d21;
+      --mpesa-red: #e60000;
+      --mpesa-mint: #e8f8ef;
+      --mpesa-mint-border: #bde8cf;
+
+      --surface-page: #f2f5f3;
+      --surface-card: rgba(255, 255, 255, 0.9);
+      --surface-capsule: #f6f8f7;
+      --surface-white: #ffffff;
+
+      --ink-primary: #0f1c15;
+      --ink-secondary: #4c6055;
+      --ink-muted: #6f8277;
+
+      --line-subtle: rgba(15, 28, 21, 0.08);
+      --line-strong: rgba(15, 28, 21, 0.14);
+
+      --danger-bg: #fff1f1;
+      --danger-ink: #b91c1c;
+      --danger-line: #fecaca;
+
+      --radius-card: 36px;
+      --radius-inner: 26px;
+      --radius-pill: 9999px;
+
+      --shadow-card:
+        0 24px 60px rgba(6, 61, 33, 0.11),
+        0 2px 10px rgba(15, 28, 21, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow-island: 0 14px 30px rgba(8, 22, 14, 0.24);
+      --shadow-green: 0 12px 26px rgba(0, 166, 81, 0.28);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      background: var(--surface-page);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: var(--radius-pill);
+      filter: blur(78px);
+      opacity: 0.42;
+    }
+
+    .orb-green {
+      width: 380px;
+      height: 380px;
+      background: #4ade80;
+      top: -120px;
+      right: -100px;
+    }
+
+    .orb-mint {
+      width: 320px;
+      height: 320px;
+      background: #a7f3d0;
+      bottom: -100px;
+      left: -80px;
+    }
+
+    /* =====================================================================
+       2. LAYOUT CONTAINER & NAVBAR (FROM UEFI GLOBAL PART A)
+       ===================================================================== */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 20px max(48px, env(safe-area-inset-bottom));
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 30px rgba(6, 61, 33, 0.06);
+      margin-bottom: 28px;
+    }
+
+    .logo a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-img {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      object-fit: cover;
+      background: var(--mpesa-mint);
+      border: 1px solid var(--mpesa-mint-border);
+    }
+
+    .nav-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link a {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link a:hover {
+      background: var(--mpesa-mint);
+      color: var(--mpesa-green-deep);
+    }
+
+    /* Hero Glass Container */
+    .glass-container {
+      padding: 36px 32px;
+      border-radius: var(--radius-card);
+      background: var(--surface-card);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 32px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--mpesa-mint);
+      border: 1px solid var(--mpesa-mint-border);
+      color: var(--mpesa-green-dark);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-main h2 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+    }
+
+    .hero-main p {
+      margin: 0 0 22px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 52ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-hero-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: linear-gradient(135deg, var(--mpesa-green) 0%, var(--mpesa-green-dark) 100%);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-green);
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+
+    .btn-hero-primary:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .btn-hero-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--surface-white);
+      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .image-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .image-wrapper img {
+      max-width: 100%;
+      max-height: 290px;
+      border-radius: var(--radius-inner);
+      object-fit: contain;
+    }
+
+    /* =====================================================================
+       3. PRICING & CHECKOUT TWO-COLUMN WORKSPACE
+       ===================================================================== */
+    .section-heading {
+      text-align: center;
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subheading {
+      text-align: center;
+      margin: 0 auto 24px;
+      max-width: 56ch;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .pricing-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 20px;
+      border-radius: var(--radius-inner);
+      background: var(--surface-card);
+      border: 2px solid var(--line-subtle);
+      box-shadow: 0 12px 30px rgba(6, 61, 33, 0.06);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--mpesa-mint-border);
+    }
+
+    .pricing-card.is-selected {
+      border-color: var(--mpesa-green);
+      background: #ffffff;
+      box-shadow: 0 18px 36px rgba(0, 166, 81, 0.14);
+    }
+
+    .pricing-card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--mpesa-mint);
+      border: 1px solid var(--mpesa-mint-border);
+      color: var(--mpesa-green-dark);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pricing-card.is-selected .plan-badge {
+      background: var(--mpesa-green);
+      border-color: var(--mpesa-green);
+      color: #ffffff;
+    }
+
+    .pricing-card h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin: 4px 0 14px;
+    }
+
+    .price-currency {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--mpesa-green-dark);
+    }
+
+    .price-amount {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+    }
+
+    .price-period {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .pricing-card li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .pricing-card li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--mpesa-green);
+      font-weight: 800;
+    }
+
+    .select-plan-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--line-strong);
+      background: var(--surface-capsule);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pricing-card.is-selected .select-plan-btn {
+      background: var(--mpesa-green);
+      border-color: var(--mpesa-green);
+      color: #ffffff;
+    }
+
+    /* =====================================================================
+       4. M-PESA SEND MONEY CHECKOUT SHELL (FROM PART B)
+       ===================================================================== */
+    .shell {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      position: sticky;
+      top: 20px;
+    }
+
+    /* Dynamic Island Capsule */
+    .capsule-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 40px;
+      max-width: 100%;
+      padding: 6px 8px 6px 14px;
+      border-radius: var(--radius-pill);
+      background: #0b1410;
+      color: #f7fbf8;
+      box-shadow: var(--shadow-island);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+
+    .capsule-bar.is-popping {
+      transform: scale(1.045);
+    }
+
+    .capsule-bar.is-error {
+      background: #450a0a;
+    }
+
+    .island-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: var(--radius-pill);
+      background: var(--mpesa-green);
+      box-shadow: 0 0 0 4px rgba(0, 166, 81, 0.22);
+      flex-shrink: 0;
+    }
+
+    .capsule-bar.is-error .island-dot {
+      background: #f87171;
+      box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.22);
+    }
+
+    .island-text {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .island-pill {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Main Card */
+    .card {
+      width: 100%;
+      padding: 24px 20px 22px;
+      border-radius: var(--radius-card);
+      background: var(--surface-card);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .brand-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 6px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--mpesa-mint);
+      border: 1px solid var(--mpesa-mint-border);
+      margin-bottom: 14px;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--mpesa-green), var(--mpesa-green-dark));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: inset 0 -2px 0 var(--mpesa-red);
+    }
+
+    .brand-name {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--mpesa-green-deep);
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 12px;
+      background: rgba(6, 61, 33, 0.22);
+    }
+
+    .brand-channel {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mpesa-green-dark);
+    }
+
+    .title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 auto;
+      max-width: 34ch;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--ink-secondary);
+    }
+
+    /* Step Capsules */
+    .step-capsules {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-capsule);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .step-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .step-chip.is-active {
+      background: var(--surface-white);
+      color: var(--ink-primary);
+      box-shadow: 0 2px 8px rgba(15, 28, 21, 0.08);
+    }
+
+    .step-chip.is-done {
+      background: var(--mpesa-mint);
+      color: var(--mpesa-green-dark);
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 28, 21, 0.08);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .step-chip.is-active .step-num,
+    .step-chip.is-done .step-num {
+      background: var(--mpesa-green);
+      color: #ffffff;
+    }
+
+    /* Amount Capsule */
+    .amount-capsule {
+      padding: 16px 18px;
+      border-radius: var(--radius-inner);
+      background: linear-gradient(145deg, #063d21 0%, #0b5d32 60%, #008c44 100%);
+      color: #ffffff;
+      margin-bottom: 12px;
+      box-shadow: 0 14px 28px rgba(6, 61, 33, 0.18);
+    }
+
+    .amount-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .amount-capsule .meta-label {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .order-label {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.14);
+      color: #e8f8ef;
+    }
+
+    .amount-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .amount-value {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .currency {
+      font-size: 14px;
+      font-weight: 700;
+      color: #a7f3d0;
+    }
+
+    #amount-display {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    /* Detail Capsules */
+    .details-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .detail-capsule {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 11px 11px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-capsule);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .detail-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .meta-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .detail-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      letter-spacing: 0.03em;
+    }
+
+    /* Buttons */
+    .capsule-btn {
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 10px 14px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.16s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .capsule-btn:active,
+    .primary-capsule:active,
+    .ghost-capsule:active {
+      transform: scale(0.97);
+    }
+
+    .capsule-btn-green {
+      background: var(--mpesa-green);
+      color: #ffffff;
+    }
+
+    .capsule-btn-green:hover {
+      background: var(--mpesa-green-dark);
+    }
+
+    .capsule-btn-soft {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--mpesa-green-deep);
+    }
+
+    .verified-capsule {
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--mpesa-mint);
+      border: 1px solid var(--mpesa-mint-border);
+      color: var(--mpesa-green-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .action-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .primary-capsule {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--mpesa-green) 0%, var(--mpesa-green-dark) 100%);
+      box-shadow: var(--shadow-green);
+      cursor: pointer;
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+
+    .primary-capsule:hover {
+      filter: brightness(1.04);
+    }
+
+    .primary-capsule:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .arrow-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 13px;
+    }
+
+    .ghost-capsule {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .guide-panel {
+      padding: 14px 18px;
+      border-radius: var(--radius-inner);
+      background: var(--surface-capsule);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .guide-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    /* Form Capsules */
+    .confirm-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-label {
+      padding-left: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .mini-capsule-link {
+      border: 1px solid var(--mpesa-mint-border);
+      background: var(--mpesa-mint);
+      color: var(--mpesa-green-dark);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .input-capsule {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 4px 8px 4px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-white);
+      border: 1.5px solid var(--line-strong);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-capsule:focus-within {
+      border-color: var(--mpesa-green);
+      box-shadow: 0 0 0 4px rgba(0, 166, 81, 0.14);
+    }
+
+    .input-capsule.is-invalid {
+      border-color: var(--mpesa-red);
+      box-shadow: 0 0 0 4px rgba(230, 0, 0, 0.1);
+    }
+
+    .input-capsule input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      padding: 8px 4px;
+    }
+
+    .uppercase-input {
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      letter-spacing: 0.08em;
+    }
+
+    .prefix-badge,
+    .char-counter {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-capsule);
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .field-hint {
+      margin: 0;
+      padding-left: 10px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    .status-banner {
+      padding: 12px 16px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      font-weight: 600;
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+      border: 1px solid var(--danger-line);
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border-radius: var(--radius-pill);
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Receipt State */
+    .receipt-capsule {
+      margin-top: 16px;
+      padding: 22px 18px;
+      border-radius: var(--radius-inner);
+      background: var(--mpesa-mint);
+      border: 1px solid var(--mpesa-mint-border);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .receipt-check {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-pill);
+      display: grid;
+      place-items: center;
+      background: var(--mpesa-green);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .receipt-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--mpesa-green-deep);
+    }
+
+    .receipt-message {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding: 0 12px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .shell {
+        position: static;
+        max-width: 460px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        border-radius: var(--radius-inner);
+      }
+
+      .pricing-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .glass-container {
+        padding: 26px 20px;
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-green"></span>
+    <span class="orb orb-mint"></span>
+  </div>
 
-    <div class="container">
-        <nav class="navbar">
-            <div class="logo">
-                <a href="premium.html">
-                    <img src="assets/GL.PNG" alt="UEFI Logo" class="logo-img">
-                    <span>UEFI GO Premium</span>
-                </a>
+  <div class="page-wrapper">
+    <!-- =================================================================
+         NAVBAR (UEFI GLOBAL)
+         ================================================================= -->
+    <nav class="navbar">
+      <div class="logo">
+        <a href="premium.html">
+          <img src="assets/GL.PNG" alt="UEFI Logo" class="logo-img" />
+          <span>UEFI GO Premium</span>
+        </a>
+      </div>
+      <ul class="nav-links">
+        <li class="nav-link"><a href="index.html">Home</a></li>
+        <li class="nav-link"><a href="http://www.youtube.com/@UEFIGlobal" target="_blank" rel="noopener">YouTube</a></li>
+        <li class="nav-link"><a href="abouts.html">About</a></li>
+      </ul>
+    </nav>
+
+    <!-- =================================================================
+         HERO SECTION (UEFI GLOBAL)
+         ================================================================= -->
+    <section class="glass-container">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <span class="hero-badge">UEFI Global &bull; Premium Registration</span>
+          <h2>Hey! Hii,<br />Wanna try UEFI Global Full Taste?</h2>
+          <p>
+            Bridge gaps in technology, computer literacy, and quality education for young people,
+            particularly in Narok County, through tools like UEFI SOMA for competency-based education.
+            Choose your daily or monthly pass below and register via M-Pesa Send Money.
+          </p>
+          <div class="hero-actions">
+            <a href="#checkout-section" class="btn-hero-primary">Choose Premium Plan</a>
+            <a href="index.html" class="btn-hero-ghost">Back to Home</a>
+          </div>
+        </div>
+        <div class="image-wrapper">
+          <img src="assets/banner UEFI.png" alt="UEFI Global 3D Illustration" />
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PRICING PLANS + M-PESA SEND MONEY REGISTRATION
+         ================================================================= -->
+    <section id="checkout-section">
+      <h2 class="section-heading">Premium Plans &amp; Registration</h2>
+      <p class="section-subheading">
+        Select either the <strong>KES 50/Day</strong> or <strong>KES 350/Month</strong> UEFI Global Premium package,
+        send the amount via M-Pesa, and paste your confirmation code to activate your account.
+      </p>
+
+      <div class="workspace-grid">
+        <!-- LEFT: Plan Selection Cards -->
+        <div class="pricing-cards">
+          <!-- Daily Pass: 50 KES/Day -->
+          <div
+            class="pricing-card"
+            data-plan-id="daily"
+            data-plan-name="Premium Daily Pass"
+            data-plan-amount="50"
+            data-plan-ref="UEFI-DAY-50"
+            role="button"
+            tabindex="0"
+          >
+            <span class="plan-badge">Flexible</span>
+            <h3>Daily Pass</h3>
+            <div class="price-row">
+              <span class="price-currency">KES</span>
+              <span class="price-amount">50</span>
+              <span class="price-period">/ Day</span>
             </div>
-            <ul class="nav-links">
-                <li class="nav-link"><a href="index.html">Home</a></li>
-                <li class="nav-link"><a href="http://www.youtube.com/@UEFIGlobal"> Youtube</a></li>
-                <li class="nav-link"><a href="abouts.html">About</a></li>
+            <ul>
+              <li>Full 24-hour UEFI Global Premium access</li>
+              <li>UEFI SOMA competency-based learning tools</li>
+              <li>Priority student support</li>
+              <li>Full community access</li>
             </ul>
-        </nav>
-        <div class="glass-container">
-            <div class="content">
-                <div class="main">
-                    <h2>Hey! Hii, <br>Wanna try UEFI Global Full Taste?</h2>
-                    <p>
-                        It aims to bridge gaps in technology, computer literacy, and quality education for young people,
-                        particularly in Narok County and through tools like UEFI SOMA for competency-based education
-                    </p>
-                    <button>Get Started for Free </button>
-                </div>
-                <div class="image-wrapper">
-                    <img src="assets/banner UEFI.png" alt="3D Illustration">
-                </div>
+            <button type="button" class="select-plan-btn">Select KES 50/Day</button>
+          </div>
+
+          <!-- Monthly Pass: 350 KES/Month (Default Selected) -->
+          <div
+            class="pricing-card is-selected"
+            data-plan-id="monthly"
+            data-plan-name="Premium Monthly Pass"
+            data-plan-amount="350"
+            data-plan-ref="UEFI-MON-350"
+            role="button"
+            tabindex="0"
+          >
+            <span class="plan-badge">Best Value</span>
+            <h3>Monthly Pass</h3>
+            <div class="price-row">
+              <span class="price-currency">KES</span>
+              <span class="price-amount">350</span>
+              <span class="price-period">/ Month</span>
             </div>
+            <ul>
+              <li>All Pro &amp; Daily features for 30 days</li>
+              <li>Save over 75% vs paying daily</li>
+              <li>1-on-1 Mentorship access</li>
+              <li>24/7 VIP Support</li>
+            </ul>
+            <button type="button" class="select-plan-btn">Selected &mdash; KES 350/Month</button>
+          </div>
+
+          <!-- Basic Free Overview -->
+          <div class="pricing-card full-width" style="cursor: default;">
+            <h3>Basic (Already included with your account)</h3>
+            <div class="price-row" style="margin-bottom: 10px;">
+              <span class="price-amount" style="font-size: 22px;">Free</span>
+            </div>
+            <ul style="flex-direction: row; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 0;">
+              <li>Access to basic features</li>
+              <li>Limited support</li>
+              <li>Limited community access</li>
+            </ul>
+          </div>
         </div>
 
-        <div class="pricing-section">
-            <h2>Premium Plans</h2>
-            <div class="pricing-cards">
-                <div class="pricing-card highlight">
-                    <h3>Basic </h3>
-                    <p>Free</p>
-                    <ul>
-                        <li>Access to basic features</li>
-                        <li>Limited support</li>
-                        <li>Limited Community Access</li>
-                    </ul>
-                </div>
+        <!-- RIGHT: M-Pesa Send Money Checkout Widget -->
+        <aside class="shell" aria-label="M-Pesa Send Money Checkout">
+          <!-- Dynamic Island Status Bar -->
+          <div class="capsule-bar" id="island" role="status" aria-live="polite">
+            <span class="island-dot" id="island-dot"></span>
+            <span class="island-text" id="island-text">M-Pesa Send Money</span>
+            <span class="island-pill" id="island-pill">KES 350</span>
+          </div>
 
-                <div class="pricing-card highlight">
-                    <h3>Pro</h3>
-                    <p>$10/Month</p>
-                    <li>Access to all features</li>
-                    <li>Priority Support</li>
-                    <li>Full Community Access</li>
-                    </ul>
+          <!-- Main Rounded Capsule Card -->
+          <section class="card" aria-labelledby="checkout-heading">
+            <header class="card-header">
+              <div class="brand-capsule">
+                <span class="brand-mark" aria-hidden="true">M</span>
+                <span class="brand-name">M-PESA</span>
+                <span class="brand-divider"></span>
+                <span class="brand-channel">Send Money</span>
+              </div>
+              <h1 id="checkout-heading" class="title">Complete your registration</h1>
+              <p class="subtitle">
+                Send the exact amount below to our Safaricom number, then paste the 10-character M-Pesa SMS code.
+              </p>
+            </header>
+
+            <!-- Step Progress Capsules -->
+            <nav class="step-capsules" aria-label="Checkout steps">
+              <div class="step-chip is-active" data-step-chip="1">
+                <span class="step-num">1</span>
+                <span>Copy</span>
+              </div>
+              <div class="step-chip" data-step-chip="2">
+                <span class="step-num">2</span>
+                <span>Send</span>
+              </div>
+              <div class="step-chip" data-step-chip="3">
+                <span class="step-num">3</span>
+                <span>Confirm</span>
+              </div>
+            </nav>
+
+            <!-- Amount Highlight Capsule -->
+            <div class="amount-capsule">
+              <div class="amount-meta">
+                <span class="meta-label" id="selected-plan-label">Premium Monthly Pass</span>
+                <span class="order-label" id="order-ref-display">Ref: #UEFI-MON-350</span>
+              </div>
+              <div class="amount-row">
+                <div class="amount-value">
+                  <span class="currency">KES</span>
+                  <span id="amount-display">350</span>
                 </div>
-                </ul>
+                <button type="button" class="capsule-btn capsule-btn-soft" id="copy-amount-btn">
+                  Copy amount
+                </button>
+              </div>
             </div>
 
-            <div class="pricing-card highlight">
-                <h3>Premium</h3>
-                <p class="price">$25/Month</p>
-                <ul>
-                    <li>All Pro Features</li>
-                    <li>1-on-1 Mentorship</li>
-                    <li>24/7 VIP Support</li>
-                </ul>
+            <!-- Recipient Details Capsules -->
+            <div class="details-stack">
+              <div class="detail-capsule">
+                <div class="detail-copy">
+                  <span class="meta-label">Safaricom phone number</span>
+                  <strong class="detail-value mono" id="recipient-number">0712 345 678</strong>
+                </div>
+                <button type="button" class="capsule-btn capsule-btn-green" id="copy-number-btn">
+                  Copy number
+                </button>
+              </div>
+              <div class="detail-capsule">
+                <div class="detail-copy">
+                  <span class="meta-label">Registered M-Pesa name</span>
+                  <strong class="detail-value" id="recipient-name">JANE DOE</strong>
+                </div>
+                <span class="verified-capsule">Verify name</span>
+              </div>
             </div>
-        </div>
-    </div>
 
+            <!-- Dial USSD & Quick Instructions -->
+            <div class="action-group">
+              <a href="tel:*334%23" class="primary-capsule dial-capsule" id="dial-ussd-btn">
+                <span>Dial *334# to Send Money</span>
+                <span class="arrow-badge" aria-hidden="true">&#8599;</span>
+              </a>
+              <button
+                type="button"
+                class="ghost-capsule"
+                id="toggle-guide-btn"
+                aria-expanded="false"
+                aria-controls="ussd-guide"
+              >
+                Show step-by-step phone instructions
+              </button>
+              <div class="guide-panel" id="ussd-guide" hidden>
+                <ol class="guide-list">
+                  <li>Open <strong>M-Pesa</strong>, the <strong>Safaricom app</strong>, or dial <strong>*334#</strong>.</li>
+                  <li>Choose <strong>Send Money</strong> and enter <strong id="guide-number">0712 345 678</strong>.</li>
+                  <li>Enter <strong id="guide-amount">KES 350</strong> and enter your M-Pesa PIN.</li>
+                  <li>Confirm the screen shows <strong id="guide-name">JANE DOE</strong> before pressing OK.</li>
+                  <li>Copy the 10-character code from your M-Pesa SMS and submit it below.</li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Verification Form -->
+            <form id="confirm-form" class="confirm-form" action="/confirm-payment" method="POST" novalidate>
+              <input type="hidden" name="plan_id" id="plan-id-input" value="monthly" />
+              <input type="hidden" name="amount" id="amount-input" value="350" />
+
+              <div class="field-group">
+                <label class="field-label" for="customer-phone">
+                  Your M-Pesa phone number
+                </label>
+                <div class="input-capsule">
+                  <span class="prefix-badge">+254</span>
+                  <input
+                    id="customer-phone"
+                    name="customer_phone"
+                    type="tel"
+                    inputmode="numeric"
+                    autocomplete="tel-national"
+                    placeholder="0712 345 678"
+                    maxlength="14"
+                    required
+                  />
+                </div>
+                <p class="field-hint">Use the Safaricom or Airtel line that sent the money.</p>
+              </div>
+
+              <div class="field-group">
+                <div class="label-row">
+                  <label class="field-label" for="mpesa-code">
+                    M-Pesa confirmation code
+                  </label>
+                  <button type="button" class="mini-capsule-link" id="paste-code-btn">
+                    Paste SMS or code
+                  </button>
+                </div>
+                <div class="input-capsule">
+                  <input
+                    id="mpesa-code"
+                    name="mpesa_code"
+                    type="text"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    placeholder="e.g. TKA49X2LMN"
+                    maxlength="10"
+                    class="mono uppercase-input"
+                    required
+                  />
+                  <span class="char-counter" id="code-counter">0/10</span>
+                </div>
+                <p class="field-hint">
+                  Tip: you can paste the full M-Pesa SMS message and the 10-character code will be extracted automatically.
+                </p>
+              </div>
+
+              <button type="submit" class="primary-capsule submit-capsule" id="submit-btn">
+                <span class="spinner" id="submit-spinner" hidden aria-hidden="true"></span>
+                <span id="submit-label">I Have Paid &mdash; Verify Registration</span>
+              </button>
+              <div class="status-banner" id="status-banner" hidden role="alert"></div>
+            </form>
+
+            <!-- Receipt Capsule Shown After Submission -->
+            <section class="receipt-capsule" id="receipt-panel" hidden aria-live="polite">
+              <div class="receipt-check" aria-hidden="true">&#10003;</div>
+              <h2 class="receipt-title">Submitted for review</h2>
+              <p class="receipt-message" id="receipt-message"></p>
+              <button type="button" class="capsule-btn capsule-btn-soft" id="new-payment-btn">
+                Submit another code
+              </button>
+            </section>
+          </section>
+
+          <footer class="footer-note">
+            Payments are checked directly against the recipient M-Pesa SMS before activating UEFI Global Premium.
+          </footer>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       5. INTERACTIVE LOGIC & SMS CODE EXTRACTOR
+       ===================================================================== -->
+  <script>
+    const CHECKOUT_CONFIG = {
+      recipientPhoneRaw: "0712345678",      // <-- Replace with your real Safaricom number
+      recipientPhoneDisplay: "0712 345 678", // <-- Display format
+      recipientName: "JANE DOE",             // <-- Replace with your registered M-Pesa name
+      planId: "monthly",
+      planName: "Premium Monthly Pass",
+      amountKES: 350,
+      orderRef: "UEFI-MON-350",
+      submitEndpoint: "/confirm-payment",
+    };
+
+    const elements = {
+      planCards: Array.from(document.querySelectorAll(".pricing-card[data-plan-id]")),
+      selectedPlanLabel: document.getElementById("selected-plan-label"),
+      planIdInput: document.getElementById("plan-id-input"),
+      island: document.getElementById("island"),
+      islandText: document.getElementById("island-text"),
+      islandPill: document.getElementById("island-pill"),
+      orderRefDisplay: document.getElementById("order-ref-display"),
+      amountDisplay: document.getElementById("amount-display"),
+      amountInput: document.getElementById("amount-input"),
+      recipientNumber: document.getElementById("recipient-number"),
+      recipientName: document.getElementById("recipient-name"),
+      guideNumber: document.getElementById("guide-number"),
+      guideAmount: document.getElementById("guide-amount"),
+      guideName: document.getElementById("guide-name"),
+      copyAmountBtn: document.getElementById("copy-amount-btn"),
+      copyNumberBtn: document.getElementById("copy-number-btn"),
+      dialUssdBtn: document.getElementById("dial-ussd-btn"),
+      toggleGuideBtn: document.getElementById("toggle-guide-btn"),
+      ussdGuide: document.getElementById("ussd-guide"),
+      form: document.getElementById("confirm-form"),
+      phoneInput: document.getElementById("customer-phone"),
+      codeInput: document.getElementById("mpesa-code"),
+      pasteCodeBtn: document.getElementById("paste-code-btn"),
+      codeCounter: document.getElementById("code-counter"),
+      submitBtn: document.getElementById("submit-btn"),
+      submitSpinner: document.getElementById("submit-spinner"),
+      submitLabel: document.getElementById("submit-label"),
+      statusBanner: document.getElementById("status-banner"),
+      receiptPanel: document.getElementById("receipt-panel"),
+      receiptMessage: document.getElementById("receipt-message"),
+      newPaymentBtn: document.getElementById("new-payment-btn"),
+      stepChips: Array.from(document.querySelectorAll("[data-step-chip]")),
+    };
+
+    let islandTimer = null;
+
+    function formatKES(value) {
+      return Number(value).toLocaleString("en-KE");
+    }
+
+    function showIsland(message, options = {}) {
+      const {
+        isError = false,
+        pillText = `KES ${formatKES(CHECKOUT_CONFIG.amountKES)}`,
+        resetMs = 2800,
+      } = options;
+
+      elements.islandText.textContent = message;
+      elements.islandPill.textContent = pillText;
+      elements.island.classList.toggle("is-error", isError);
+      elements.island.classList.remove("is-popping");
+      void elements.island.offsetWidth;
+      elements.island.classList.add("is-popping");
+
+      clearTimeout(islandTimer);
+      if (resetMs > 0) {
+        islandTimer = setTimeout(() => {
+          elements.islandText.textContent = "M-Pesa Send Money";
+          elements.islandPill.textContent = `KES ${formatKES(CHECKOUT_CONFIG.amountKES)}`;
+          elements.island.classList.remove("is-error", "is-popping");
+        }, resetMs);
+      }
+    }
+
+    function setActiveStep(activeStep) {
+      elements.stepChips.forEach((chip) => {
+        const step = Number(chip.dataset.stepChip);
+        chip.classList.toggle("is-done", step < activeStep);
+        chip.classList.toggle("is-active", step === activeStep);
+      });
+    }
+
+    async function copyText(text, button, doneLabel, islandMessage) {
+      const originalLabel = button.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
+      button.textContent = doneLabel;
+      showIsland(islandMessage, { pillText: "Copied" });
+      setTimeout(() => {
+        button.textContent = originalLabel;
+      }, 1800);
+    }
+
+    function extractMpesaCode(rawText) {
+      const upper = String(rawText || "").toUpperCase();
+      const confirmedMatch = upper.match(/\b([A-Z0-9]{10})\s+CONFIRMED\b/);
+      if (confirmedMatch) {
+        return confirmedMatch[1];
+      }
+      const tokens = upper.match(/\b[A-Z0-9]{10}\b/g) || [];
+      const withLetterAndDigit = tokens.find((token) => /[A-Z]/.test(token) && /\d/.test(token));
+      if (withLetterAndDigit) {
+        return withLetterAndDigit;
+      }
+      return upper.replace(/[^A-Z0-9]/g, "").slice(0, 10);
+    }
+
+    function normalizeKenyaPhone(rawPhone) {
+      const digits = String(rawPhone || "").replace(/\D/g, "");
+      if (/^0[17]\d{8}$/.test(digits)) return digits;
+      if (/^254[17]\d{8}$/.test(digits)) return "0" + digits.slice(3);
+      if (/^[17]\d{8}$/.test(digits)) return "0" + digits;
+      return null;
+    }
+
+    function updateCodeCounter() {
+      const value = extractMpesaCode(elements.codeInput.value);
+      elements.codeInput.value = value;
+      elements.codeCounter.textContent = `${value.length}/10`;
+      if (value.length > 0) {
+        setActiveStep(3);
+      }
+    }
+
+    function setBanner(message) {
+      if (!message) {
+        elements.statusBanner.hidden = true;
+        elements.statusBanner.textContent = "";
+        return;
+      }
+      elements.statusBanner.textContent = message;
+      elements.statusBanner.hidden = false;
+    }
+
+    function setSubmitting(isSubmitting) {
+      elements.submitBtn.disabled = isSubmitting;
+      elements.submitSpinner.hidden = !isSubmitting;
+      elements.submitLabel.textContent = isSubmitting
+        ? "Submitting code..."
+        : "I Have Paid \u2014 Verify Registration";
+    }
+
+    function hydrateCheckout() {
+      const formattedAmount = formatKES(CHECKOUT_CONFIG.amountKES);
+      elements.selectedPlanLabel.textContent = CHECKOUT_CONFIG.planName;
+      elements.planIdInput.value = CHECKOUT_CONFIG.planId;
+      elements.orderRefDisplay.textContent = `Ref: #${CHECKOUT_CONFIG.orderRef}`;
+      elements.amountDisplay.textContent = formattedAmount;
+      elements.amountInput.value = String(CHECKOUT_CONFIG.amountKES);
+      elements.recipientNumber.textContent = CHECKOUT_CONFIG.recipientPhoneDisplay;
+      elements.recipientName.textContent = CHECKOUT_CONFIG.recipientName;
+      elements.guideNumber.textContent = CHECKOUT_CONFIG.recipientPhoneDisplay;
+      elements.guideAmount.textContent = `KES ${formattedAmount}`;
+      elements.guideName.textContent = CHECKOUT_CONFIG.recipientName;
+      elements.islandPill.textContent = `KES ${formattedAmount}`;
+    }
+
+    function selectPlan(card) {
+      const planId = card.dataset.planId;
+      const planName = card.dataset.planName;
+      const amount = Number(card.dataset.planAmount);
+      const ref = card.dataset.planRef;
+
+      CHECKOUT_CONFIG.planId = planId;
+      CHECKOUT_CONFIG.planName = planName;
+      CHECKOUT_CONFIG.amountKES = amount;
+      CHECKOUT_CONFIG.orderRef = ref;
+
+      elements.planCards.forEach((c) => {
+        const isCurrent = c === card;
+        c.classList.toggle("is-selected", isCurrent);
+        const btn = c.querySelector(".select-plan-btn");
+        if (btn) {
+          const period = c.dataset.planId === "daily" ? "Day" : "Month";
+          btn.textContent = isCurrent
+            ? `Selected \u2014 KES ${c.dataset.planAmount}/${period}`
+            : `Select KES ${c.dataset.planAmount}/${period}`;
+        }
+      });
+
+      hydrateCheckout();
+      setActiveStep(1);
+      showIsland(`Selected ${planName}`, { pillText: `KES ${formatKES(amount)}` });
+    }
+
+    elements.planCards.forEach((card) => {
+      card.addEventListener("click", () => selectPlan(card));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectPlan(card);
+        }
+      });
+    });
+
+    elements.copyNumberBtn.addEventListener("click", () => {
+      copyText(
+        CHECKOUT_CONFIG.recipientPhoneRaw,
+        elements.copyNumberBtn,
+        "Copied!",
+        `Copied ${CHECKOUT_CONFIG.recipientPhoneDisplay}`
+      );
+      setActiveStep(2);
+    });
+
+    elements.copyAmountBtn.addEventListener("click", () => {
+      copyText(
+        String(CHECKOUT_CONFIG.amountKES),
+        elements.copyAmountBtn,
+        "Copied!",
+        `Copied KES ${formatKES(CHECKOUT_CONFIG.amountKES)}`
+      );
+      setActiveStep(2);
+    });
+
+    elements.dialUssdBtn.addEventListener("click", () => {
+      setActiveStep(2);
+      showIsland("Opening phone dialer (*334#)", { pillText: "USSD" });
+    });
+
+    elements.toggleGuideBtn.addEventListener("click", () => {
+      const willShow = elements.ussdGuide.hidden;
+      elements.ussdGuide.hidden = !willShow;
+      elements.toggleGuideBtn.setAttribute("aria-expanded", String(willShow));
+      elements.toggleGuideBtn.textContent = willShow
+        ? "Hide step-by-step phone instructions"
+        : "Show step-by-step phone instructions";
+    });
+
+    elements.pasteCodeBtn.addEventListener("click", async () => {
+      try {
+        const clip = await navigator.clipboard.readText();
+        const code = extractMpesaCode(clip);
+        if (!code) {
+          showIsland("No M-Pesa code found in clipboard", { isError: true, pillText: "Retry" });
+          return;
+        }
+        elements.codeInput.value = code;
+        updateCodeCounter();
+        showIsland(`Extracted code ${code}`, { pillText: "Ready" });
+      } catch {
+        elements.codeInput.focus();
+        showIsland("Long-press the code field to paste", { pillText: "Tip" });
+      }
+    });
+
+    elements.codeInput.addEventListener("input", () => {
+      elements.codeInput.closest(".input-capsule").classList.remove("is-invalid");
+      updateCodeCounter();
+    });
+
+    elements.phoneInput.addEventListener("input", () => {
+      elements.phoneInput.closest(".input-capsule").classList.remove("is-invalid");
+    });
+
+    elements.form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      setBanner("");
+
+      const normalizedPhone = normalizeKenyaPhone(elements.phoneInput.value);
+      const code = extractMpesaCode(elements.codeInput.value);
+
+      if (!normalizedPhone) {
+        elements.phoneInput.closest(".input-capsule").classList.add("is-invalid");
+        setBanner("Enter a valid Kenyan phone number (for example 0712345678 or 0112345678).");
+        showIsland("Check your phone number", { isError: true, pillText: "Invalid" });
+        elements.phoneInput.focus();
+        return;
+      }
+
+      if (!/^[A-Z0-9]{10}$/.test(code)) {
+        elements.codeInput.closest(".input-capsule").classList.add("is-invalid");
+        setBanner("Enter the full 10-character M-Pesa confirmation code from your SMS.");
+        showIsland("Code must be 10 characters", { isError: true, pillText: "Invalid" });
+        elements.codeInput.focus();
+        return;
+      }
+
+      setSubmitting(true);
+      try {
+        const response = await fetch(CHECKOUT_CONFIG.submitEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            plan_id: CHECKOUT_CONFIG.planId,
+            plan_name: CHECKOUT_CONFIG.planName,
+            customer_phone: normalizedPhone,
+            mpesa_code: code,
+            amount: CHECKOUT_CONFIG.amountKES,
+            order_ref: CHECKOUT_CONFIG.orderRef,
+          }),
+        });
+
+        const message = await response.text();
+        if (!response.ok) {
+          setBanner(message || "Could not submit your payment code. Please try again.");
+          showIsland("Submission blocked", { isError: true, pillText: String(response.status) });
+          return;
+        }
+
+        elements.form.hidden = true;
+        elements.receiptMessage.textContent =
+          message || `Received code ${code} for ${CHECKOUT_CONFIG.planName} (KES ${formatKES(CHECKOUT_CONFIG.amountKES)}).`;
+        elements.receiptPanel.hidden = false;
+        setActiveStep(4);
+        showIsland("Payment submitted for review", { pillText: code, resetMs: 0 });
+      } catch {
+        setBanner("Network error while reaching the server. Check that your backend is running.");
+        showIsland("Server unreachable", { isError: true, pillText: "Offline" });
+      } finally {
+        setSubmitting(false);
+      }
+    });
+
+    elements.newPaymentBtn.addEventListener("click", () => {
+      elements.form.reset();
+      elements.codeCounter.textContent = "0/10";
+      elements.receiptPanel.hidden = true;
+      elements.form.hidden = false;
+      setBanner("");
+      setActiveStep(1);
+      showIsland("M-Pesa Send Money");
+    });
+
+    hydrateCheckout();
+  </script>
 </body>
-
 </html>
