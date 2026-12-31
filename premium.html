@@ -1,1620 +1,1722 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<meta name="mobile-web-app-capable" content="yes">
-<title>Jifunze Hesabu - Grade 11 Interactive Math Platform</title>
-<style>
-/* =====================================================================
-   1. CORE DESIGN SYSTEM & KENYAN FLAG THEME PATTERNS
-   ===================================================================== */
-:root {
-  --ke-black: #000000;
-  --ke-red: #990000;
-  --ke-green: #006600;
-  --ke-white: #ffffff;
-  --bg-light: #f4f6f7;
-  --text-dark: #1a1a1a;
-  --text-muted: #595959;
-  --border-color: #e0e0e0;
-  --success-bg: #e6f4ea;
-  --error-bg: #fce8e6;
-  --sidebar-width: 300px;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-
-html, body {
-  width: 100%;
-  min-height: 100%;
-  min-height: 100dvh;
-  font-family: "Times New Roman", Times, Georgia, serif;
-  background-color: var(--bg-light);
-  color: var(--text-dark);
-  overflow-x: hidden;
-}
-
-/* =====================================================================
-   2. APP CONTAINER & RESPONSIVE TWO-COLUMN VIEWPORT LAYOUT
-   ===================================================================== */
-#app-container {
-  display: flex;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  position: relative;
-}
-
-/* Mobile Header Bar (Hidden on Desktop) */
-#mobile-header {
-  display: none;
-  position: sticky;
-  top: 0;
-  z-index: 900;
-  background-color: var(--ke-black);
-  color: var(--ke-white);
-  padding: 12px 16px;
-  border-bottom: 3px solid var(--ke-red);
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.mobile-menu-btn {
-  background: var(--ke-green);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 14px;
-  font-size: 0.95rem;
-  font-weight: bold;
-  font-family: inherit;
-  cursor: pointer;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.mobile-brand {
-  font-size: 1.1rem;
-  font-weight: bold;
-  letter-spacing: 0.5px;
-  text-align: right;
-}
-
-/* Backdrop overlay for mobile drawer */
-#sidebar-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.55);
-  z-index: 950;
-}
-
-#sidebar-overlay.show {
-  display: block;
-}
-
-/* Left Sidebar: Curricular Tree Menu */
-#sidebar {
-  width: var(--sidebar-width);
-  background-color: var(--ke-black);
-  color: var(--ke-white);
-  display: flex;
-  flex-direction: column;
-  border-right: 4px solid var(--ke-red);
-  z-index: 1000;
-  flex-shrink: 0;
-  height: 100vh;
-  height: 100dvh;
-  position: sticky;
-  top: 0;
-  transition: transform 0.25s ease;
-}
-
-.sidebar-header {
-  padding: 18px 20px;
-  background: linear-gradient(135deg, var(--ke-black), #222);
-  border-bottom: 2px solid var(--ke-green);
-  text-align: center;
-  position: relative;
-}
-
-.sidebar-close-btn {
-  display: none;
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: transparent;
-  border: 1px solid #666;
-  color: #fff;
-  font-size: 1.2rem;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-}
-
-.back-link {
-  color: #ffffff !important;
-  font-weight: bold !important;
-  text-decoration: none;
-  transition: color 0.2s ease;
-  display: inline-block;
-  margin-bottom: 6px;
-}
-
-.back-link:hover {
-  color: #00cc00 !important;
-}
-
-.sidebar-header h2 {
-  font-size: 1.45rem;
-  letter-spacing: 1px;
-  color: var(--ke-white);
-  margin-bottom: 4px;
-}
-
-.sidebar-header p {
-  font-size: 0.85rem;
-  color: #ccc;
-  font-style: italic;
-}
-
-.unit-menu-list {
-  list-style: none;
-  overflow-y: auto;
-  flex-grow: 1;
-  -webkit-overflow-scrolling: touch;
-}
-
-.strand-divider {
-  background-color: #141414;
-  color: #7ee787;
-  font-size: 0.78rem;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  padding: 10px 20px;
-  border-bottom: 1px solid #333;
-  position: sticky;
-  top: 0;
-  z-index: 2;
-}
-
-.unit-item {
-  padding: 14px 18px;
-  border-bottom: 1px solid #333;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-height: 48px;
-}
-
-.unit-item:hover {
-  background-color: #1a1a1a;
-  border-left: 6px solid var(--ke-red);
-}
-
-.unit-item.active {
-  background-color: #262626;
-  border-left: 6px solid var(--ke-green);
-  font-weight: bold;
-}
-
-.unit-title-text {
-  font-size: 0.95rem;
-  line-height: 1.3;
-}
-
-.unit-meta {
-  font-size: 0.78rem;
-  color: #aaa;
-  font-weight: normal;
-}
-
-/* Main Workspace Panel */
-#main-workspace {
-  flex-grow: 1;
-  width: 100%;
-  min-width: 0;
-  overflow-y: auto;
-  padding: clamp(14px, 3vw, 30px);
-  position: relative;
-  background-color: var(--bg-light);
-}
-
-/* Top Bar & Professor Oneiro Node Branding */
-#top-workspace-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-bottom: 22px;
-  border-bottom: 2px dashed var(--border-color);
-  padding-bottom: 15px;
-}
-
-.topic-title-area {
-  flex: 1 1 240px;
-  min-width: 0;
-}
-
-.topic-title-area h1 {
-  font-size: clamp(1.3rem, 2.8vw, 2rem);
-  color: var(--ke-black);
-  line-height: 1.25;
-  word-wrap: break-word;
-}
-
-/* Professor Character Node badge */
-#prof-oneiro-badge {
-  display: flex;
-  align-items: center;
-  background: var(--ke-white);
-  border: 2px solid var(--ke-red);
-  padding: 8px 14px;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-  flex-shrink: 0;
-}
-
-.prof-avatar {
-  width: 44px;
-  height: 44px;
-  background-color: var(--ke-black);
-  border: 2px solid var(--ke-green);
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #fff;
-  font-weight: bold;
-  font-size: 1.25rem;
-  margin-right: 10px;
-  flex-shrink: 0;
-}
-
-.prof-bubble h4 {
-  font-size: 0.95rem;
-  color: var(--ke-black);
-}
-
-.prof-bubble p {
-  font-size: 0.8rem;
-  font-style: italic;
-  color: var(--text-muted);
-}
-
-/* =====================================================================
-   3. MIDDLE STAGE: VIDEO ENGINE LAYER
-   ===================================================================== */
-.video-stage-wrapper {
-  background: var(--ke-white);
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  padding: clamp(10px, 2vw, 20px);
-  margin-bottom: 24px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
-}
-
-.video-viewport {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background-color: #000;
-  border-radius: 4px;
-}
-
-.video-viewport iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-/* =====================================================================
-   4. BOTTOM STAGE: CORE PRACTICE ENGINE & MASTERY SYSTEM
-   ===================================================================== */
-#practice-stage {
-  background: var(--ke-white);
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  padding: clamp(14px, 2.5vw, 25px);
-  margin-bottom: 24px;
-}
-
-.practice-header-panel {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 18px;
-  border-bottom: 2px solid var(--ke-black);
-  padding-bottom: 10px;
-}
-
-.practice-header-panel h3 {
-  font-size: clamp(1.05rem, 2vw, 1.3rem);
-  text-transform: uppercase;
-  color: var(--ke-black);
-}
-
-/* Pagination Dots Layout */
-.progress-tracker-dots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.dot {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 2px solid #ccc;
-  background-color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.82rem;
-  font-weight: bold;
-  color: var(--text-muted);
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-
-.dot.active {
-  border-color: var(--ke-black);
-  background-color: var(--ke-black);
-  color: #fff;
-}
-
-.dot.solved {
-  border-color: var(--ke-green);
-  background-color: var(--ke-green);
-  color: #fff;
-}
-
-/* Active Question Display Workspace */
-.question-canvas {
-  margin-bottom: 18px;
-}
-
-.question-body-text {
-  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
-  line-height: 1.55;
-  margin-bottom: 16px;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-}
-
-/* Typesetting Engines for Formulas */
-.math-expr {
-  font-style: italic;
-  font-weight: bold;
-  padding: 0 3px;
-  display: inline-block;
-  max-width: 100%;
-  overflow-x: auto;
-  vertical-align: middle;
-}
-
-.math-expr sup { font-size: 0.75em; vertical-align: super; line-height: 0; }
-.math-expr sub { font-size: 0.75em; vertical-align: sub; line-height: 0; }
-
-.math-frac {
-  display: inline-flex;
-  flex-direction: column;
-  vertical-align: middle;
-  text-align: center;
-  padding: 0 4px;
-  font-style: italic;
-}
-
-.math-frac .num { border-bottom: 1px solid #000; padding-bottom: 1px; font-size: 0.9em; }
-.math-frac .den { padding-top: 1px; font-size: 0.9em; }
-
-.math-matrix {
-  display: inline-flex;
-  align-items: center;
-  margin: 0 4px;
-  vertical-align: middle;
-  border-left: 2px solid #000;
-  border-right: 2px solid #000;
-  border-radius: 4px;
-  padding: 0 4px;
-}
-
-.matrix-col {
-  display: flex;
-  flex-direction: column;
-  text-align: center;
-  padding: 0 3px;
-  font-style: normal;
-}
-
-/* Input Controls and Verification HUD */
-.interactive-input-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-  margin-bottom: 15px;
-}
-
-.answer-text-field {
-  padding: 12px 15px;
-  font-size: 1rem; /* Prevents iOS/Android auto-zoom */
-  font-family: inherit;
-  border: 2px solid var(--border-color);
-  border-radius: 4px;
-  flex: 1 1 220px;
-  max-width: 100%;
-  min-height: 48px;
-}
-
-.answer-text-field:focus {
-  outline: none;
-  border-color: var(--ke-black);
-}
-
-.btn-action {
-  padding: 12px 24px;
-  font-size: 0.95rem;
-  font-family: inherit;
-  font-weight: bold;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  text-transform: uppercase;
-  transition: background 0.2s;
-  min-height: 48px;
-  flex-shrink: 0;
-}
-
-.btn-check { background-color: var(--ke-black); color: #fff; }
-.btn-check:hover { background-color: #222; }
-.btn-next { background-color: var(--ke-green); color: #fff; display: none; }
-.btn-next:hover { background-color: #004d00; }
-
-/* HUD Status Banner */
-.feedback-banner {
-  padding: 12px 16px;
-  border-radius: 4px;
-  font-size: 1rem;
-  margin-bottom: 16px;
-  display: none;
-  font-weight: bold;
-  line-height: 1.4;
-}
-
-.feedback-banner.success {
-  background-color: var(--success-bg);
-  color: #137333;
-  border-left: 5px solid var(--ke-green);
-}
-
-.feedback-banner.error {
-  background-color: var(--error-bg);
-  color: #c5221f;
-  border-left: 5px solid var(--ke-red);
-}
-
-/* Analytics Core Module Container under each question */
-.analytics-sub-card {
-  background-color: #f9fbf9;
-  border: 1px solid #e1ebe1;
-  border-radius: 4px;
-  padding: 14px 18px;
-  display: none;
-}
-
-.analytics-sub-card h4 {
-  color: var(--ke-green);
-  font-size: 0.95rem;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-  letter-spacing: 0.5px;
-}
-
-.analytics-sub-card p {
-  font-size: 1rem;
-  color: #2c3e50;
-  line-height: 1.5;
-}
-
-/* =====================================================================
-   5. LOWER UTILITIES GRID: UTILITIES PANEL (LAB & CONSOLE)
-   ===================================================================== */
-.lower-utilities-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin-bottom: 24px;
-}
-
-.utility-box {
-  background: var(--ke-white);
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  padding: clamp(14px, 2vw, 20px);
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.utility-box h3 {
-  font-size: 1.08rem;
-  color: var(--ke-black);
-  margin-bottom: 12px;
-  border-bottom: 2px solid var(--ke-red);
-  padding-bottom: 6px;
-  text-transform: uppercase;
-}
-
-/* Consult System Interface Layout */
-.chat-log-window {
-  flex-grow: 1;
-  background: #fafafa;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  padding: 12px;
-  min-height: 180px;
-  max-height: 320px;
-  overflow-y: auto;
-  margin-bottom: 12px;
-  font-size: 0.95rem;
-  -webkit-overflow-scrolling: touch;
-}
-
-.chat-msg { margin-bottom: 10px; line-height: 1.45; }
-.chat-msg.student { color: var(--ke-red); font-weight: bold; }
-.chat-msg.professor { color: var(--ke-green); }
-
-.chat-input-row {
-  display: flex;
-  gap: 8px;
-}
-
-.chat-text-input {
-  flex-grow: 1;
-  min-width: 0;
-  padding: 10px 12px;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  font-family: inherit;
-  font-size: 1rem;
-  min-height: 44px;
-}
-
-.btn-send-chat {
-  background-color: var(--ke-red);
-  color: #fff;
-  padding: 0 18px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: bold;
-  font-size: 0.95rem;
-  min-height: 44px;
-  flex-shrink: 0;
-}
-
-.desmos-frame {
-  width: 100%;
-  min-height: 420px;
-  height: 100%;
-  flex-grow: 1;
-  border: 1px solid #dee2e6;
-  border-radius: 6px;
-  background: #fff;
-}
-
-/* =====================================================================
-   6. RESPONSIVE BREAKPOINTS (TABLETS, FOLDABLES, ALL ANDROID PHONES)
-   ===================================================================== */
-
-/* Tablets & Small Laptops (<= 1024px) */
-@media (max-width: 1024px) {
-  :root {
-    --sidebar-width: 260px;
-  }
-
-  .lower-utilities-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .desmos-frame {
-    min-height: 380px;
-  }
-}
-
-/* Large Android Phones & Portrait Tablets (<= 768px) */
-@media (max-width: 768px) {
-  #app-container {
-    flex-direction: column;
-  }
-
-  #mobile-header {
-    display: flex;
-  }
-
-  #sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: min(85vw, 310px);
-    height: 100vh;
-    height: 100dvh;
-    transform: translateX(-100%);
-    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.35);
-  }
-
-  #sidebar.open {
-    transform: translateX(0);
-  }
-
-  .sidebar-close-btn {
-    display: inline-flex;
-  }
-
-  #main-workspace {
-    padding: 14px;
-  }
-
-  #top-workspace-bar {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  #prof-oneiro-badge {
-    width: 100%;
-  }
-
-  .interactive-input-group {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .answer-text-field,
-  .btn-action {
-    width: 100%;
-  }
-
-  .desmos-frame {
-    min-height: 340px;
-  }
-}
-
-/* Small Android Phones (<= 480px) */
-@media (max-width: 480px) {
-  .mobile-menu-btn {
-    padding: 8px 10px;
-    font-size: 0.9rem;
-  }
-
-  .mobile-brand {
-    font-size: 0.98rem;
-  }
-
-  .dot {
-    width: 26px;
-    height: 26px;
-    font-size: 0.78rem;
-  }
-
-  .chat-input-row {
-    flex-direction: column;
-  }
-
-  .btn-send-chat {
-    width: 100%;
-  }
-
-  .desmos-frame {
-    min-height: 300px;
-  }
-}
-
-/* =====================================================================
-   7. EXTENDED ANDROID & DEVICE RESPONSIVENESS (FOLDABLES, LANDSCAPE,
-      ULTRA-SMALL SCREENS, HIGH-DPI, SAFE AREAS, REDUCED MOTION)
-   ===================================================================== */
-
-/* Safe-area & notch padding support for modern Android/mobile devices */
-#mobile-header {
-  padding-top: max(12px, env(safe-area-inset-top));
-  padding-left: max(14px, env(safe-area-inset-left));
-  padding-right: max(14px, env(safe-area-inset-right));
-}
-
-#sidebar {
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
-  padding-left: env(safe-area-inset-left);
-}
-
-#main-workspace {
-  padding-bottom: max(24px, env(safe-area-inset-bottom));
-  padding-right: max(14px, env(safe-area-inset-right));
-  scroll-behavior: smooth;
-}
-
-/* Unit progress badge & quick controls inside practice header */
-.practice-meta-controls {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.unit-score-badge {
-  background-color: var(--ke-black);
-  color: var(--ke-white);
-  border: 1px solid var(--ke-green);
-  border-radius: 999px;
-  padding: 5px 12px;
-  font-size: 0.85rem;
-  font-weight: bold;
-  letter-spacing: 0.3px;
-}
-
-.question-nav-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.btn-secondary-nav {
-  background-color: #f0f2f5;
-  color: var(--text-dark);
-  border: 1px solid #c5ccd4;
-  border-radius: 4px;
-  padding: 8px 14px;
-  font-size: 0.9rem;
-  font-family: inherit;
-  font-weight: bold;
-  cursor: pointer;
-  min-height: 40px;
-  transition: background-color 0.2s ease;
-}
-
-.btn-secondary-nav:hover:not(:disabled) {
-  background-color: #e2e6ec;
-}
-
-.btn-secondary-nav:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-/* Foldable & Narrow Dual-Pane Android Screens (280px - 360px) */
-@media (max-width: 360px) {
-  :root {
-    --sidebar-width: 240px;
-  }
-
-  #mobile-header {
-    padding: 10px 10px;
-    gap: 8px;
-  }
-
-  .mobile-menu-btn {
-    padding: 6px 8px;
-    font-size: 0.82rem;
-    min-height: 40px;
-  }
-
-  .mobile-brand {
-    font-size: 0.85rem;
-  }
-
-  #main-workspace {
-    padding: 10px;
-  }
-
-  .topic-title-area h1 {
-    font-size: 1.15rem;
-  }
-
-  .prof-avatar {
-    width: 36px;
-    height: 36px;
-    font-size: 1rem;
-  }
-
-  .dot {
-    width: 24px;
-    height: 24px;
-    font-size: 0.72rem;
-    gap: 4px;
-  }
-
-  .desmos-frame {
-    min-height: 260px;
-  }
-}
-
-/* Foldable Unfolded / Compact Landscape Phones (max-height: 520px and mobile width) */
-@media (max-height: 520px) and (max-width: 960px) {
-  .video-viewport {
-    aspect-ratio: 16 / 9;
-    max-height: 60dvh;
-    margin: 0 auto;
-  }
-
-  .chat-log-window {
-    min-height: 120px;
-    max-height: 180px;
-  }
-
-  .desmos-frame {
-    min-height: 250px;
-  }
-}
-
-/* Large Android Tablets & ChromeOS / Desktop Wide Screens (>= 1280px) */
-@media (min-width: 1280px) {
-  :root {
-    --sidebar-width: 330px;
-  }
-
-  #main-workspace {
-    padding: 32px 36px;
-  }
-
-  .video-viewport {
-    max-height: 520px;
-  }
-}
-
-/* Respect reduced motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* High-contrast mode support */
-@media (forced-colors: active) {
-  .btn-action, .btn-send-chat, .mobile-menu-btn, .dot.active, .dot.solved {
-    border: 2px solid CanvasText;
-  }
-}
-</style>
-</head>
-<body>
-
-<div id="app-container">
-  <!-- Mobile Top Navigation Bar -->
-  <header id="mobile-header">
-    <button class="mobile-menu-btn" id="mobile-menu-toggle" onclick="toggleSidebar(true)" aria-label="Open unit menu">
-      &#9776; Units
-    </button>
-    <div class="mobile-brand">Hekima Portal &bull; Grade 11</div>
-  </header>
-
-  <!-- Overlay Backdrop for Mobile Drawer -->
-  <div id="sidebar-overlay" onclick="toggleSidebar(false)"></div>
-
-  <!-- Left Sidebar / Mobile Drawer -->
-  <aside id="sidebar" aria-label="Curriculum Units">
-    <div class="sidebar-header">
-      <button class="sidebar-close-btn" onclick="toggleSidebar(false)" aria-label="Close unit menu">&times;</button>
-      <a href="courses.html" class="back-link">&larr; Back</a>
-      <h2>Hekima Portal</h2>
-      <p>Grade 11 Mathematics</p>
-    </div>
-    <ul class="unit-menu-list" id="unit-menu-anchor"></ul>
-  </aside>
-
-  <!-- Main Workspace -->
-  <main id="main-workspace">
-    <div id="top-workspace-bar">
-      <div class="topic-title-area">
-        <h1 id="active-unit-title">Loading Unit...</h1>
-      </div>
-      <div id="prof-oneiro-badge">
-        <div class="prof-avatar">O</div>
-        <div class="prof-bubble">
-          <h4>Prof. Oneiro</h4>
-          <p>Curriculum Director</p>
-        </div>
-      </div>
-    </div>
-
-    <section class="video-stage-wrapper">
-      <div class="video-viewport">
-        <iframe id="video-frame-target" src="" title="Educational Video Frame Player" allowfullscreen loading="lazy"></iframe>
-      </div>
-    </section>
-
-    <section id="practice-stage">
-      <div class="practice-header-panel">
-        <h3>Structured Mastery Diagnostic</h3>
-        <div class="practice-meta-controls">
-          <span class="unit-score-badge" id="unit-score-badge">Solved: 0 / 10</span>
-          <div class="progress-tracker-dots" id="dots-row-anchor"></div>
-        </div>
-      </div>
-
-      <div class="question-canvas">
-        <div class="question-body-text" id="question-text-target">
-          Select a topic module from the menu to begin.
-        </div>
-        <div class="interactive-input-group">
-          <input type="text" class="answer-text-field" id="student-answer-input" placeholder="Type your answer..." autocomplete="off">
-          <button class="btn-action btn-check" id="action-verify-btn" onclick="verifyCurrentResponse()">Check Answer</button>
-          <button class="btn-action btn-next" id="action-next-btn" onclick="advanceToNextProblem()">Next Question &rarr;</button>
-        </div>
-        <div class="question-nav-strip">
-          <button type="button" class="btn-secondary-nav" id="btn-prev-q" onclick="stepQuestion(-1)">&larr; Previous</button>
-          <button type="button" class="btn-secondary-nav" id="btn-skip-next-q" onclick="stepQuestion(1)">Skip / Next &rarr;</button>
-        </div>
-      </div>
-
-      <div class="feedback-banner" id="hud-status-banner"></div>
-      <div class="analytics-sub-card" id="analytics-panel">
-        <h4>Analytical Resolution Profile</h4>
-        <p id="analytics-text-target"></p>
-      </div>
-    </section>
-
-    <div class="lower-utilities-grid">
-      <div class="utility-box">
-        <h3>Consult Professor Oneiro</h3>
-        <div class="chat-log-window" id="chat-logs">
-          <div class="chat-msg professor"><strong>Prof. Oneiro:</strong> Habari! Ask me any structural questions regarding the active assignment problems.</div>
-        </div>
-        <div class="chat-input-row">
-          <input type="text" class="chat-text-input" id="chat-input-field" placeholder="Inquire about methods...">
-          <button class="btn-send-chat" onclick="submitChatQuery()">Ask</button>
-        </div>
-      </div>
-
-      <div class="utility-box">
-        <h3>Desmos Scientific Calculator Tool</h3>
-        <iframe
-          class="desmos-frame"
-          src="https://www.desmos.com/scientific"
-          title="Desmos Scientific Calculator"
-          allow="clipboard-write"
-          loading="lazy">
-        </iframe>
-      </div>
-    </div>
-  </main>
-</div>
-
-<script>
-const CURRICULUM_DATABASE = [
-  {
-    id: "g11-quad-exp",
-    strand: "Numbers & Algebra",
-    title: "Unit 1: Quadratic Expressions & Equations",
-    videoUrl: "https://www.youtube.com/embed/D6NYI41jnes",
-    questions: [
-      { text: "Find the value of c that makes the expression $x^2 + 12x + c$ a perfect square trinomial.", ans: "36", steps: "Take half of the linear coefficient (12/2 = 6) and square it: $6^2 = 36$." },
-      { text: "Solve for the larger real root of the equation: $x^2 - 7x + 10 = 0$.", ans: "5", steps: "Factor into $(x - 5)(x - 2) = 0$. The roots are 5 and 2. The larger root is 5." },
-      { text: "Find the value of the discriminant for the equation: $2x^2 - 5x + 3 = 0$.", ans: "1", steps: "Use $\\Delta = b^2 - 4ac$. $(-5)^2 - 4(2)(3) = 25 - 24 = 1$." },
-      { text: "Determine the constant coordinate value of the axis of symmetry line for $y = x^2 - 8x + 12$.", ans: "4", steps: "Axis formula is $x = -b / (2a)$. Thus, $-(-8)/(2 \\times 1) = 8/2 = 4$." },
-      { text: "Find the positive root of $3x^2 + 14x - 5 = 0$ to two decimal places if necessary.", ans: "0.33", steps: "Factors into $(3x - 1)(x + 5) = 0$. Roots are 1/3 and -5. 1/3 is approximately 0.33." },
-      { text: "What is the product of the roots of the quadratic equation $5x^2 - 11x + 6 = 0$?", ans: "1.2", steps: "Product of roots is $c/a = 6/5 = 1.2$." },
-      { text: "Find the minimum value of the quadratic function $f(x) = x^2 - 6x + 14$.", ans: "5", steps: "Vertex occurs at $x = -(-6)/2 = 3$. Minimum value = $f(3) = 3^2 - 6(3) + 14 = 9 - 18 + 14 = 5$." },
-      { text: "Factorize completely: $4x^2 - 25$. Format: $(Ax - B)(Ax + B)$. What is the value of B?", ans: "5", steps: "Difference of squares: $(2x)^2 - 5^2 = (2x - 5)(2x + 5)$. Thus B = 5." },
-      { text: "If the roots of $x^2 + kx + 9 = 0$ are equal and positive, find the real parameter value k.", ans: "-6", steps: "For equal roots, $b^2 - 4ac = 0 \\Rightarrow k^2 - 36 = 0 \\Rightarrow k = \\pm 6$. For positive roots, $-k/a > 0$ so k must be -6." },
-      { text: "Solve for x: $(x - 3)^2 = 49$. State the highest possible real value solution.", ans: "10", steps: "Take the square root: $x - 3 = \\pm 7$. So x = 10 or x = -4. The highest solution is 10." }
-    ]
-  },
-  {
-    id: "g11-irrational-nos",
-    strand: "Numbers & Algebra",
-    title: "Unit 2: Irrational Numbers (Surds)",
-    videoUrl: "https://www.youtube.com/embed/Qv79a8yneLw",
-    questions: [
-      { text: "Simplify the surd value completely: $\\sqrt{48}$. Format as $A\\sqrt{B}$. State value of A.", ans: "4", steps: "Extract perfect square: $\\sqrt{16 \\times 3} = 4\\sqrt{3}$. A = 4." },
-      { text: "Rationalize the denominator of $\\frac{6}{\\sqrt{2}}$.", ans: "3sqrt(2)", steps: "Multiply numerator and denominator by $\\sqrt{2}$: $6\\sqrt{2}/2 = 3\\sqrt{2}$." },
-      { text: "Simplify the compound operation: $\\sqrt{75} - \\sqrt{12}$. Format: $A\\sqrt{3}$. State A.", ans: "3", steps: "$\\sqrt{75} = 5\\sqrt{3}$ and $\\sqrt{12} = 2\\sqrt{3}$. $5\\sqrt{3} - 2\\sqrt{3} = 3\\sqrt{3}$." },
-      { text: "Expand and simplify: $(\\sqrt{5} + 2)(\\sqrt{5} - 2)$.", ans: "1", steps: "Difference of squares: $(\\sqrt{5})^2 - 2^2 = 5 - 4 = 1$." },
-      { text: "Rationalize the expression $\\frac{1}{2 + \\sqrt{3}}$. State the resulting numerator string.", ans: "2-sqrt(3)", steps: "Multiply by the conjugate $(2 - \\sqrt{3})$: Numerator is $2 - \\sqrt{3}$, Denominator is $4 - 3 = 1$." },
-      { text: "Find the value of k if $\\sqrt{20} + \\sqrt{45} = k\\sqrt{5}$.", ans: "5", steps: "$\\sqrt{20} = 2\\sqrt{5}$ and $\\sqrt{45} = 3\\sqrt{5}$. $2\\sqrt{5} + 3\\sqrt{5} = 5\\sqrt{5}$. So k = 5." },
-      { text: "Simplify $\\sqrt{8} \\times \\sqrt{6}$ into form $A\\sqrt{B}$. State the value of B.", ans: "3", steps: "$\\sqrt{8 \\times 6} = \\sqrt{48} = \\sqrt{16 \\times 3} = 4\\sqrt{3}$. The value under the root B is 3." },
-      { text: "True or False: The number $\\sqrt{1.44}$ is an irrational number.", ans: "False", steps: "$\\sqrt{1.44} = 1.2$, which is a terminating decimal and a rational number." },
-      { text: "Simplify $\\frac{\\sqrt{50}}{\\sqrt{2}}$.", ans: "5", steps: "Combine under a single radical: $\\sqrt{50/2} = \\sqrt{25} = 5$." },
-      { text: "Find the square of the expression $3\\sqrt{7}$.", ans: "63", steps: "$(3\\sqrt{7})^2 = 3^2 \\times (\\sqrt{7})^2 = 9 \\times 7 = 63$." }
-    ]
-  },
-  {
-    id: "g11-linear-ineq",
-    strand: "Numbers & Algebra",
-    title: "Unit 3: Linear Inequalities",
-    videoUrl: "https://www.youtube.com/embed/aRluPgGYKCE",
-    questions: [
-      { text: "Solve the inequality: $3x - 5 > 13$. State the boundary integer limit configuration value.", ans: "6", steps: "$3x > 18 \\Rightarrow x > 6$. The boundary threshold value is 6." },
-      { text: "Solve the compound boundary system: $-2 \\le 2x + 4 < 10$. Find the upper boundary value for x.", ans: "3", steps: "Subtract 4 from all parts: $-6 \\le 2x < 6$. Divide by 2: $-3 \\le x < 3$. Upper exclusive limit is 3." },
-      { text: "When solving $-4x \\le 16$, what value must x be compared against after flipping the sign?", ans: "-4", steps: "Divide by -4 and reverse the inequality sign direction: $x \\ge -4$." },
-      { text: "Find the largest integer value of x that satisfies the inequality: $5 - 2x \\ge 11$.", ans: "-3", steps: "$-2x \\ge 6 \\Rightarrow x \\le -3$. The largest integer meeting this requirement is -3." },
-      { text: "Find the number of integral values of x that satisfy: $-1 < x \\le 4$.", ans: "5", steps: "The acceptable integers are 0, 1, 2, 3, 4. Total count is 5." },
-      { text: "State the interval notation for a variable bounded by $-5 \\le x \\le 2$. Format: [A,B].", ans: "[-5,2]", steps: "Both values are included, requiring closed square brackets on both bounds." },
-      { text: "Solve for x: $\\frac{x}{3} + 4 < 2$. State the critical value threshold value.", ans: "-6", steps: "$x/3 < -2 \\Rightarrow x < -6$. The threshold boundary is -6." },
-      { text: "Find the smallest integer solution for x where $4x - 7 > 2x + 5$.", ans: "7", steps: "$2x > 12 \\Rightarrow x > 6$. The smallest integer strictly greater than 6 is 7." },
-      { text: "Find the solution region intersection limit for $x > 2$ and $x \\le 5$. Format: $A < x \\le B$. State value of B.", ans: "5", steps: "The joint region is $2 < x \\le 5$. The upper boundary parameter value B is 5." },
-      { text: "True or False: Multiplying an inequality system on both sides by a negative real value preserves the original direction sign.", ans: "False", steps: "Multiplying or dividing by a negative number requires reversing the inequality sign." }
-    ]
-  },
-  {
-    id: "g11-logarithms-ii",
-    strand: "Numbers & Algebra",
-    title: "Unit 4: Logarithms II",
-    videoUrl: "https://www.youtube.com/embed/1D91df9AXHU",
-    questions: [
-      { text: "Solve for x: $\\log_{10}(x) + \\log_{10}(5) = 2$.", ans: "20", steps: "Product rule: $\\log_{10}(5x) = 2$. Convert to exponent form: $5x = 10^2 = 100 \\Rightarrow x = 20$." },
-      { text: "Evaluate the logarithmic expression: $\\log_2(64) - \\log_2(8)$.", ans: "3", steps: "Quotient rule: $\\log_2(64/8) = \\log_2(8)$. Since $2^3 = 8$, the answer is 3." },
-      { text: "Solve for x: $2\\log(x) = \\log(81)$.", ans: "9", steps: "Power rule: $\\log(x^2) = \\log(81) \\Rightarrow x^2 = 81$. Since x must be positive, $x = 9$." },
-      { text: "Find the value of x up to 2 decimal places using logarithms: $3^x = 20$.", ans: "2.73", steps: "$x\\log(3) = \\log(20) \\Rightarrow x = 1.3010 / 0.4771 = 2.7268 \\approx 2.73$." },
-      { text: "Simplify the term completely: $\\log_b(b^5)$.", ans: "5", steps: "By definition of log base rules, the exponent shifts forward: $5\\log_b(b) = 5 \\times 1 = 5$." },
-      { text: "If $\\log_{10}(2) = 0.3010$, find the evaluation of $\\log_{10}(20)$.", ans: "1.3010", steps: "$\\log_{10}(20) = \\log_{10}(2 \\times 10) = \\log_{10}(2) + \\log_{10}(10) = 0.3010 + 1 = 1.3010$." },
-      { text: "Solve for x: $\\log_3(x) = -2$ (to 2 decimal places).", ans: "0.11", steps: "Convert to exponential form: $x = 3^{-2} = 1/9 \\approx 0.11$." },
-      { text: "Evaluate the composite logarithmic expression: $\\log_5(1)$.", ans: "0", steps: "The logarithm of 1 to any base is always 0." },
-      { text: "Express $\\log(x^3y^2)$ as $A\\log(x) + B\\log(y)$. State value of A.", ans: "3", steps: "Apply product and power laws: $\\log(x^3) + \\log(y^2) = 3\\log(x) + 2\\log(y)$. Thus A = 3." },
-      { text: "Find the base variable b value if $\\log_b(49) = 2$.", ans: "7", steps: "Convert to base exponential: $b^2 = 49 \\Rightarrow b = 7$ (base must be positive)." }
-    ]
-  },
-  {
-    id: "g11-formulae-var",
-    strand: "Numbers & Algebra",
-    title: "Unit 5: Formulae and Variations",
-    videoUrl: "https://www.youtube.com/embed/sOb9b_AtwDg",
-    questions: [
-      { text: "Make x the subject of the formula: $y = 3x + 5$. State the value A when written as $\\frac{y - A}{3}$.", ans: "5", steps: "$y - 5 = 3x \\Rightarrow x = (y - 5)/3$. Therefore, A = 5." },
-      { text: "Variable y varies directly as x. If $y = 15$ when $x = 3$, find the constant of variation k.", ans: "5", steps: "$y = kx \\Rightarrow 15 = k(3) \\Rightarrow k = 5$." },
-      { text: "Variable P varies inversely as Q. If $P = 8$ when $Q = 3$, find the value of P when $Q = 6$.", ans: "4", steps: "$P = k/Q \\Rightarrow k = P \\times Q = 8 \\times 3 = 24$. New $P = 24/6 = 4$." },
-      { text: "Make a the subject of $v^2 = u^2 + 2as$. Format: $(v^2 - u^2)/X$. Find X.", ans: "2s", steps: "$v^2 - u^2 = 2as \\Rightarrow a = (v^2 - u^2)/(2s)$. The denominator is 2s." },
-      { text: "Variable A varies jointly as B and the square of C: $A = kBC^n$. Find exponent value n.", ans: "2", steps: "Joint variation with square of C means C is raised to power 2." },
-      { text: "If y is inversely proportional to $\\sqrt{x}$, and $y = 4$ when $x = 9$, find the constant of variation k.", ans: "12", steps: "$y = k/\\sqrt{x} \\Rightarrow 4 = k/3 \\Rightarrow k = 12$." },
-      { text: "In partial variations, $Y = 2x + 5$. Find Y when $x = 10$.", ans: "25", steps: "Substitute $x = 10$: $Y = 2(10) + 5 = 25$." },
-      { text: "Make r the subject of $A = \\pi r^2$ for a positive radius length. Format: $\\sqrt{A/X}$. Find X.", ans: "pi", steps: "$r^2 = A/\\pi \\Rightarrow r = \\sqrt{A/\\pi}$. The placeholder token is pi." },
-      { text: "If a variable value drops by 20%, what decimal scale factor matches the new value?", ans: "0.8", steps: "A 20% reduction leaves 80% of the value, which corresponds to a 0.8 scalar factor." },
-      { text: "Make m the subject of kinetic energy $E = \\frac{1}{2}mv^2$. Format: $2E/X$. Find X.", ans: "v^2", steps: "$2E = mv^2 \\Rightarrow m = 2E/v^2$. The denominator string is v^2." }
-    ]
-  },
-  {
-    id: "g11-sequences-series",
-    strand: "Numbers & Algebra",
-    title: "Unit 6: Sequences and Series",
-    videoUrl: "https://www.youtube.com/embed/YXO95GzfTkc",
-    questions: [
-      { text: "Find the 10th term of the Arithmetic Progression (AP): 3, 7, 11, 15,...", ans: "39", steps: "First term a = 3, common difference d = 4. $T_{10} = a + 9d = 3 + 9(4) = 39$." },
-      { text: "Find the common ratio r of the Geometric Progression (GP): 2, 6, 18, 54,...", ans: "3", steps: "Common ratio $r = 6/2 = 3$." },
-      { text: "Calculate the sum of the first 5 terms of the AP sequence: 2, 5, 8, 11, 14.", ans: "40", steps: "Sum = $(n/2)(first + last) = (5/2)(2 + 14) = 2.5 \\times 16 = 40$." },
-      { text: "Find the 5th term of a GP with first term $a = 5$ and common ratio $r = 2$.", ans: "80", steps: "$T_5 = ar^4 = 5 \\times 2^4 = 5 \\times 16 = 80$." },
-      { text: "Find the sum to infinity of the geometric series: $10 + 5 + 2.5 + ...$", ans: "20", steps: "a = 10, r = 0.5. $S_{\\infty} = a / (1 - r) = 10 / 0.5 = 20$." },
-      { text: "An AP has first term 4 and 5th term 16. Find its common difference d.", ans: "3", steps: "$T_5 = a + 4d \\Rightarrow 16 = 4 + 4d \\Rightarrow 12 = 4d \\Rightarrow d = 3$." },
-      { text: "What is the next number in the sequence: 1, 4, 9, 16,...?", ans: "25", steps: "The terms are perfect squares: $1^2, 2^2, 3^2, 4^2$. Next is $5^2 = 25$." },
-      { text: "Find the value of n for which the n-th term of AP 5, 8, 11,... equals 32.", ans: "10", steps: "$32 = 5 + (n - 1)3 \\Rightarrow 27 = (n - 1)3 \\Rightarrow n = 10$." },
-      { text: "Find the arithmetic mean value between numbers 12 and 20.", ans: "16", steps: "Mean = $(12 + 20)/2 = 16$." },
-      { text: "Evaluate the geometric mean value of positive parameters 4 and 16.", ans: "8", steps: "Geometric Mean = $\\sqrt{4 \\times 16} = \\sqrt{64} = 8$." }
-    ]
-  },
-  {
-    id: "g11-matrices-i",
-    strand: "Numbers & Algebra",
-    title: "Unit 7: Matrices (I)",
-    videoUrl: "https://www.youtube.com/embed/Ag1arLzxy2k",
-    questions: [
-      { text: "Calculate the determinant of matrix [[4, 2], [1, 3]].", ans: "10", steps: "Determinant = $(4 \\times 3) - (2 \\times 1) = 12 - 2 = 10$." },
-      { text: "Find the element at row 1, column 2 after scaling $3 \\times$ [[1, -2], [0, 4]].", ans: "-6", steps: "Multiply each element by 3: $3 \\times (-2) = -6$." },
-      { text: "True or False: A matrix whose determinant evaluates to zero is called a singular matrix.", ans: "True", steps: "By definition, any matrix with a determinant of 0 cannot be inverted and is termed singular." },
-      { text: "Add column matrices [[2], [5]] + [[-1], [4]]. State the top cell value.", ans: "1", steps: "Add corresponding rows: $2 + (-1) = 1$." },
-      { text: "What is the order of a matrix containing 3 rows and 2 columns? Format: XxY.", ans: "3x2", steps: "Matrix dimensions are always stated as rows x columns, yielding 3x2." },
-      { text: "Find the determinant (Det) of matrix [[5, 2], [3, 2]].", ans: "4", steps: "Det = $(5 \\times 2) - (2 \\times 3) = 10 - 6 = 4$." },
-      { text: "If matrix A is $2 \\times 3$ and matrix B is $3 \\times 4$, what is the row count of product matrix AB?", ans: "2", steps: "The product matrix inherits the row count of the first matrix (2) and column count of the second (4)." },
-      { text: "Find the value of x if matrix [[x, 4], [2, 2]] is singular.", ans: "4", steps: "For a singular matrix, Det = 0 $\\Rightarrow 2x - 8 = 0 \\Rightarrow x = 4$." },
-      { text: "State the value of the top-left element in a $2 \\times 2$ Identity Matrix.", ans: "1", steps: "An identity matrix has 1s on the main diagonal and 0s elsewhere: [[1,0], [0,1]]." },
-      { text: "Multiply row vector [2, 3] by column vector [[4], [1]].", ans: "11", steps: "Dot product: $(2 \\times 4) + (3 \\times 1) = 8 + 3 = 11$." }
-    ]
-  },
-  {
-    id: "g11-approx-errors",
-    strand: "Measurements & Geometry",
-    title: "Unit 8: Approximation and Errors",
-    videoUrl: "https://www.youtube.com/embed/dQ4iLwuVZ0s",
-    questions: [
-      { text: "A line is measured as 5.0 cm to the nearest millimeter. State its absolute error margin value.", ans: "0.05", steps: "Nearest mm is 0.1 cm. Absolute error is half the smallest unit: $0.1 / 2 = 0.05$ cm." },
-      { text: "Find the percentage error if a true value of 50 is approximated as 48.", ans: "4", steps: "Absolute error = 2. Relative error = $2/50 = 0.04$. Percentage error = 4%." },
-      { text: "Calculate the upper bound limit for a length stated as $12 \\pm 0.5$ cm.", ans: "12.5", steps: "Upper limit = $12 + 0.5 = 12.5$ cm." },
-      { text: "If a number is rounded to 2 significant figures as 4300, what is the lower bound?", ans: "4250", steps: "The rounding threshold transitions halfway between 4200 and 4300, which is 4250." },
-      { text: "Find the absolute error in the sum of $(4.5 \\pm 0.1)$ cm and $(3.2 \\pm 0.2)$ cm.", ans: "0.3", steps: "When adding or subtracting, absolute errors add together: $0.1 + 0.2 = 0.3$ cm." },
-      { text: "Round 3.14159 to three decimal places.", ans: "3.142", steps: "The fourth decimal digit is 5, rounding the third digit up from 1 to 2, yielding 3.142." },
-      { text: "Find the relative error as a decimal for a value of 20 with an absolute error of 0.5.", ans: "0.025", steps: "Relative Error = Absolute Error / True Value = $0.5 / 20 = 0.025$." },
-      { text: "A rectangle has sides measured as 10 cm and 5 cm to the nearest cm. Find the minimum possible area.", ans: "42.75", steps: "Lower bounds are 9.5 and 4.5. Minimum area = $9.5 \\times 4.5 = 42.75$." },
-      { text: "True or False: Truncating a positive number always yields the same result as rounding it down.", ans: "True", steps: "Truncation drops decimal values without altering the integer base." },
-      { text: "Express $\\frac{1}{3}$ to 2 decimal places.", ans: "0.33", steps: "$1/3 = 0.3333...$ Rounded to two decimal places, this equals 0.33." }
-    ]
-  },
-  {
-    id: "g11-circle-properties",
-    strand: "Measurements & Geometry",
-    title: "Unit 9: Angle Properties of a Circle",
-    videoUrl: "https://www.youtube.com/embed/u2OYPDu_mhk",
-    questions: [
-      { text: "An angle subtended by an arc at the center of a circle is $100^\\circ$. Find the angle at the circumference.", ans: "50", steps: "Angle at the center is twice the angle at the circumference: $100/2 = 50$ degrees." },
-      { text: "State the sum value of opposite angles inside a cyclic quadrilateral.", ans: "180", steps: "Opposite angles of a cyclic quadrilateral add up to 180 degrees." },
-      { text: "Find the interior angle subtended inside a semi-circle by a diameter.", ans: "90", steps: "The angle subtended by a diameter at the circumference is a right angle (90 degrees)." },
-      { text: "In a cyclic quadrilateral ABCD, if angle $A = 75^\\circ$, find the value of angle C.", ans: "105", steps: "Opposite angles add to 180: $C = 180 - 75 = 105$ degrees." },
-      { text: "True or False: Angles subtended by the same arc in the same segment are equal.", ans: "True", steps: "Angles in the same segment of a circle are equal." },
-      { text: "The angle between a tangent and a chord through the point of contact is $60^\\circ$. Find the angle in the alternate segment.", ans: "60", steps: "By the Alternate Segment Theorem, these angles are equal." },
-      { text: "If an angle at the circumference is $35^\\circ$, find the corresponding angle at the center.", ans: "70", steps: "Angle at center is double the angle at the circumference: $35 \\times 2 = 70$ degrees." },
-      { text: "What is the angle between a radius and a tangent line at the point of contact?", ans: "90", steps: "A tangent is perpendicular to the radius at the point of tangency (90 degrees)." },
-      { text: "A regular polygon is inscribed in a circle. If its central angle is $60^\\circ$, how many sides does it have?", ans: "6", steps: "Number of sides = $360 / 60 = 6$." },
-      { text: "If the hands of a clock show 3:00, what is the degree measure of the minor angle between them?", ans: "90", steps: "Each hour is 30 degrees. $3 \\times 30 = 90$ degrees." }
-    ]
-  },
-  {
-    id: "g11-commercial-arithmetic",
-    strand: "Measurements & Geometry",
-    title: "Unit 10: Commercial Arithmetic",
-    videoUrl: "https://www.youtube.com/embed/P182Abv3fOk",
-    questions: [
-      { text: "An employee earns KES 50,000. If the first tax band charges 10% on the first KES 24,000, find the tax for this band.", ans: "2400", steps: "10% of 24,000 = $0.10 \\times 24,000 = KES 2,400$." },
-      { text: "Calculate the compound interest on KES 10,000 invested at 10% per annum for 2 years.", ans: "2100", steps: "Amount = $10,000 \\times (1.10)^2 = 12,100$. Interest = $12,100 - 10,000 = 2,100$." },
-      { text: "An item costs KES 1,200 inclusive of 16% VAT. Find the original cost before tax (to 2 d.p.).", ans: "1034.48", steps: "Base Cost = $1,200 / 1.16 = 1034.4827... \\approx 1034.48$." },
-      { text: "A car depreciates at 10% per year. If its initial value is KES 800,000, find its value after 1 year.", ans: "720000", steps: "Value = $800,000 \\times 0.90 = KES 720,000$." },
-      { text: "Find net monthly tax payable if gross tax is KES 8,500 and personal tax relief is KES 2,400.", ans: "6100", steps: "Net Tax Payable = Gross Tax - Relief = $8,500 - 2,400 = KES 6,100$." },
-      { text: "Hire purchase requires a deposit of KES 5,000 and 10 monthly payments of KES 1,500. Find the total HP cost.", ans: "20000", steps: "Total Cost = $5,000 + (1,500 \\times 10) = KES 20,000$." },
-      { text: "If the cash price of a TV is KES 16,000 and HP price is KES 20,000, find the extra cost.", ans: "4000", steps: "Extra Cost = $20,000 - 16,000 = KES 4,000$." },
-      { text: "Find the simple interest earned on KES 20,000 at 5% for 3 years.", ans: "3000", steps: "$I = (P \\times R \\times T)/100 = (20,000 \\times 5 \\times 3)/100 = 3,000$." },
-      { text: "What statutory income tax acronym is used in Kenya for employee deductions?", ans: "PAYE", steps: "PAYE stands for Pay As You Earn." },
-      { text: "An agent charges 5% commission on property sold. Calculate the fee on a house worth KES 2,000,000.", ans: "100000", steps: "Commission = $0.05 \\times 2,000,000 = KES 100,000$." }
-    ]
-  },
-  {
-    id: "g11-circles-chords",
-    strand: "Measurements & Geometry",
-    title: "Unit 11: Circles, Chords & Tangents",
-    videoUrl: "https://www.youtube.com/embed/KFV70dj5OMw",
-    questions: [
-      { text: "Two chords intersect inside a circle. Segments of one are 4 cm and 6 cm; one segment of the other is 3 cm. Find the remaining segment.", ans: "8", steps: "Intersecting Chords: $4 \\times 6 = 3x \\Rightarrow 24 = 3x \\Rightarrow x = 8$." },
-      { text: "A tangent from an external point is 12 cm. If the closest distance from the point to the circle is 8 cm, find the radius.", ans: "5", steps: "$(r + 8)^2 = r^2 + 12^2 \\Rightarrow 16r + 64 = 144 \\Rightarrow 16r = 80 \\Rightarrow r = 5$." },
-      { text: "Find the distance from the center of a circle (radius 10 cm) to a chord of length 16 cm.", ans: "6", steps: "Half chord = 8 cm. $d^2 = 10^2 - 8^2 = 36 \\Rightarrow d = 6$." },
-      { text: "True or False: Two tangents drawn from the same external point have equal lengths.", ans: "True", steps: "Tangent segments from an identical external point are equal." },
-      { text: "A secant has external part 4 cm and internal chord 5 cm. Find the length of the tangent from the same point.", ans: "6", steps: "Tangent-Secant Theorem: $T^2 = 4 \\times (4 + 5) = 36 \\Rightarrow T = 6$." },
-      { text: "What name is given to a line touching a circle at exactly one point?", ans: "tangent", steps: "A tangent line touches a circle at exactly one point." },
-      { text: "Find the longest chord possible inside a circle of radius 7 cm.", ans: "14", steps: "The longest chord is the diameter: $2 \\times 7 = 14$ cm." },
-      { text: "A chord of length 24 cm is 5 cm from the center. Calculate the radius.", ans: "13", steps: "Half chord = 12 cm. $r^2 = 12^2 + 5^2 = 169 \\Rightarrow r = 13$." },
-      { text: "How many common tangents can be drawn to two circles intersecting at two distinct points?", ans: "2", steps: "Two intersecting circles allow exactly two external common tangents." },
-      { text: "True or False: A perpendicular from the center of a circle to a chord bisects that chord.", ans: "True", steps: "A perpendicular from the center splits the chord into two equal segments." }
-    ]
-  },
-  {
-    id: "g11-trigonometry-ii",
-    strand: "Measurements & Geometry",
-    title: "Unit 12: Trigonometry (II)",
-    videoUrl: "https://www.youtube.com/embed/v4eUxyMip0c",
-    questions: [
-      { text: "In triangle ABC, $a = 8$ cm, $\\sin(A) = 0.5$, and $\\sin(B) = 0.25$. Find b in cm.", ans: "4", steps: "Sine Rule: $a/\\sin(A) = b/\\sin(B) \\Rightarrow 8/0.5 = b/0.25 \\Rightarrow b = 4$." },
-      { text: "Find the area of triangle XYZ if $x = 10$ cm, $y = 12$ cm, and $Z = 30^\\circ$.", ans: "30", steps: "Area = $0.5 \\times 10 \\times 12 \\times \\sin(30^\\circ) = 60 \\times 0.5 = 30$ cm^2." },
-      { text: "Calculate $\\cos(120^\\circ)$ as a decimal.", ans: "-0.5", steps: "In the second quadrant cosine is negative: $\\cos(120^\\circ) = -\\cos(60^\\circ) = -0.5$." },
-      { text: "If $a = 5, b = 6$, and $\\cos(C) = 0.2$, find $c^2$ using the Cosine Rule.", ans: "49", steps: "$c^2 = 5^2 + 6^2 - 2(5)(6)(0.2) = 25 + 36 - 12 = 49$." },
-      { text: "State the true bearing equivalent to South-West.", ans: "225", steps: "South-West is halfway between South (180) and West (270): $180 + 45 = 225$." },
-      { text: "Find the value of $\\sin(270^\\circ)$.", ans: "-1", steps: "On the unit circle, $\\sin(270^\\circ) = -1$." },
-      { text: "A surveyor stands 50 m from a tower. Angle of elevation to top is $45^\\circ$. Find the height.", ans: "50", steps: "$\\tan(45^\\circ) = h/50 \\Rightarrow h = 50$ m." },
-      { text: "Find the period in degrees for $y = \\sin(x)$.", ans: "360", steps: "A standard sine wave completes a full cycle every 360 degrees." },
-      { text: "Convert $N30^\\circ E$ into a 3-digit true bearing.", ans: "030", steps: "True bearings use 3 digits clockwise from North: 030." },
-      { text: "True or False: $\\tan(90^\\circ)$ is undefined.", ans: "True", steps: "$\\tan(90^\\circ) = 1/0$, which is undefined." }
-    ]
-  },
-  {
-    id: "g11-graphical-methods",
-    strand: "Measurements & Geometry",
-    title: "Unit 13: Graphical Methods",
-    videoUrl: "https://www.youtube.com/embed/tfF_-Db8iSA",
-    questions: [
-      { text: "Find the gradient of the straight line: $2y = 6x + 8$.", ans: "3", steps: "Slope-intercept form: $y = 3x + 4$. Gradient m = 3." },
-      { text: "Find the y-intercept of $3x - y + 7 = 0$.", ans: "7", steps: "Set $x = 0$: $-y + 7 = 0 \\Rightarrow y = 7$." },
-      { text: "If $y = ax^2$ is linearized by plotting y against $x^2$, what represents the gradient?", ans: "a", steps: "Let $X = x^2$. Then $y = aX$, so gradient m = a." },
-      { text: "Find the x-coordinate of the intersection of $y = 2x$ and $y = x + 3$.", ans: "3", steps: "Equate: $2x = x + 3 \\Rightarrow x = 3$." },
-      { text: "What straight line must be drawn across $y = x^2$ to solve $x^2 - 2x - 3 = 0$?", ans: "y=2x+3", steps: "Rearrange: $x^2 = 2x + 3$. Since $y = x^2$, draw $y = 2x + 3$." },
-      { text: "Find the midpoint x-coordinate between A(2, 5) and B(8, 11).", ans: "5", steps: "Midpoint x = $(2 + 8)/2 = 5$." },
-      { text: "Find the slope of a line perpendicular to a line with gradient -0.25.", ans: "4", steps: "$m_1 m_2 = -1 \\Rightarrow (-0.25)m_2 = -1 \\Rightarrow m_2 = 4$." },
-      { text: "True or False: $y = 3^x$ passes through (0, 1).", ans: "True", steps: "$3^0 = 1$, so it passes through (0, 1)." },
-      { text: "What is the gradient of a horizontal line?", ans: "0", steps: "Rise = 0, so gradient = 0." },
-      { text: "Find the distance between points (1, 2) and (4, 6).", ans: "5", steps: "$\\sqrt{(4-1)^2 + (6-2)^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$." }
-    ]
-  },
-  {
-    id: "g11-permutations-comb",
-    strand: "Statistics & Probability",
-    title: "Unit 14: Permutations & Combinations",
-    videoUrl: "https://www.youtube.com/embed/TBnPkKxXPu8",
-    questions: [
-      { text: "Evaluate 4!", ans: "24", steps: "$4! = 4 \\times 3 \\times 2 \\times 1 = 24$." },
-      { text: "Calculate $^5P_3$.", ans: "60", steps: "$5!/(5-3)! = 120/2 = 60$." },
-      { text: "Calculate $^6C_2$.", ans: "15", steps: "$6!/(2! \\times 4!) = (6 \\times 5)/2 = 15$." },
-      { text: "How many unique 3-letter arrangements can be made from 'KENYA' without repeating letters?", ans: "60", steps: "5 unique letters: $^5P_3 = 60$." },
-      { text: "Evaluate $^{10}C_{10}$.", ans: "1", steps: "There is only 1 way to select all 10 items." },
-      { text: "Find n if $^nP_1 = 7$.", ans: "7", steps: "$^nP_1 = n$, so n = 7." },
-      { text: "In how many ways can 4 students line up in a row?", ans: "24", steps: "$4! = 24$ ways." },
-      { text: "True or False: Order matters in combinations ($^nC_r$).", ans: "False", steps: "Combinations track selection groups where order does not matter." },
-      { text: "Simplify $\\frac{6!}{5!}$.", ans: "6", steps: "$(6 \\times 5!)/5! = 6$." },
-      { text: "How many ways can you select 1 item from 15 distinct options?", ans: "15", steps: "$^{15}C_1 = 15$." }
-    ]
-  },
-  {
-    id: "g11-probability-ii",
-    strand: "Statistics & Probability",
-    title: "Unit 15: Probability II",
-    videoUrl: "https://www.youtube.com/embed/LgLgexX7iTs",
-    questions: [
-      { text: "A fair coin is tossed and a die is rolled. Probability of Head and 6 is 1/X. State X.", ans: "12", steps: "$P(H) = 1/2, P(6) = 1/6$. Product = $1/12$. X = 12." },
-      { text: "If P(rain) = 0.35, find P(no rain).", ans: "0.65", steps: "$1 - 0.35 = 0.65$." },
-      { text: "A bag has 3 red and 7 blue marbles. Two drawn with replacement. Find P(both red).", ans: "0.09", steps: "$0.3 \\times 0.3 = 0.09$." },
-      { text: "Mutually exclusive events A, B have P(A) = 0.4, P(B) = 0.35. Find $P(A \\cup B)$.", ans: "0.75", steps: "$0.4 + 0.35 = 0.75$." },
-      { text: "5 white, 5 black balls. Two drawn without replacement. Find P(1st white, 2nd black) as a simplified fraction.", ans: "5/18", steps: "$(5/10) \\times (5/9) = 25/90 = 5/18$." },
-      { text: "What is the maximum possible value for any probability?", ans: "1", steps: "Probability ranges from 0 to 1." },
-      { text: "True or False: For independent events, $P(A \\cap B) = P(A) \\times P(B)$.", ans: "True", steps: "That is the multiplication rule for independent events." },
-      { text: "Probability of drawing an Ace from a standard 52-card deck as a simplified fraction.", ans: "1/13", steps: "$4/52 = 1/13$." },
-      { text: "Probability of hitting a target is 0.6. Find probability that two independent attempts both miss.", ans: "0.16", steps: "$P(miss) = 0.4$. $0.4 \\times 0.4 = 0.16$." },
-      { text: "What is the probability of an impossible event?", ans: "0", steps: "An impossible event has probability 0." }
-    ]
-  },
-  {
-    id: "g11-functions-panel",
-    strand: "Calculus",
-    title: "Unit 16: Functions",
-    videoUrl: "https://www.youtube.com/embed/LNZI4GqVm58",
-    questions: [
-      { text: "Given $f(x) = 3x + 4$, evaluate $f(5)$.", ans: "19", steps: "$f(5) = 3(5) + 4 = 19$." },
-      { text: "If $f(x) = x^2$ and $g(x) = x - 2$, find $f(g(5))$.", ans: "9", steps: "$g(5) = 3$, then $f(3) = 3^2 = 9$." },
-      { text: "Find the inverse function value for $f(x) = 2x - 3$ at input 7.", ans: "5", steps: "$f^{-1}(x) = (x + 3)/2$. At 7: $(7+3)/2 = 5$." },
-      { text: "Identify the restricted domain value for $f(x) = \\frac{5}{x - 4}$.", ans: "4", steps: "Denominator cannot be 0: $x - 4 \\neq 0 \\Rightarrow x \\neq 4$." },
-      { text: "Evaluate constant function $f(x) = 12$ at $x = 100$.", ans: "12", steps: "A constant function always returns 12." },
-      { text: "True or False: A function can map one input to two different outputs.", ans: "False", steps: "Each input must map to exactly one output." },
-      { text: "Find the zero of $f(x) = 4x - 20$.", ans: "5", steps: "$4x - 20 = 0 \\Rightarrow x = 5$." },
-      { text: "If $f(x) = x^3$, evaluate $f(-2)$.", ans: "-8", steps: "$(-2)^3 = -8$." },
-      { text: "What geometric test checks if a graph is a function?", ans: "vertical line test", steps: "No vertical line should intersect the curve more than once." },
-      { text: "Find $g(g(2))$ if $g(x) = 2x$.", ans: "8", steps: "$g(2) = 4$, then $g(4) = 8$." }
-    ]
-  },
-  {
-    id: "g11-differentiation-i",
-    strand: "Calculus",
-    title: "Unit 17: Differentiation (I)",
-    videoUrl: "https://www.youtube.com/embed/q082eMIXI3Q",
-    questions: [
-      { text: "Find the derivative $\\frac{dy}{dx}$ of $y = x^3$. Format: $A x^n$. State exponent n.", ans: "2", steps: "$dy/dx = 3x^2$. The exponent n is 2." },
-      { text: "Calculate the gradient of the tangent to $y = x^2$ at $x = 3$.", ans: "6", steps: "$dy/dx = 2x$. At x = 3, $2(3) = 6$." },
-      { text: "Differentiate constant function $y = 15$ with respect to x.", ans: "0", steps: "The derivative of any constant is 0." },
-      { text: "Find the derivative of $y = 5x^2 - 4x + 7$. Format: $Ax - B$. State A.", ans: "10", steps: "$dy/dx = 10x - 4$. Coefficient A is 10." },
-      { text: "Find the x-coordinate of the turning point for $y = x^2 - 4x$.", ans: "2", steps: "$dy/dx = 2x - 4 = 0 \\Rightarrow x = 2$." },
-      { text: "True or False: The derivative represents the instantaneous rate of change or tangent gradient.", ans: "True", steps: "Geometrically, differentiation gives the instantaneous slope." },
-      { text: "Find the derivative of $y = \\frac{1}{x}$. Format: $-1/x^n$. State exponent n.", ans: "2", steps: "$y = x^{-1} \\Rightarrow dy/dx = -1/x^2$. Exponent n is 2." },
-      { text: "Displacement is $s = t^2 + t$. Find velocity at $t = 3$.", ans: "7", steps: "$v = ds/dt = 2t + 1$. At t = 3, $2(3) + 1 = 7$." },
-      { text: "Find the second derivative $\\frac{d^2y}{dx^2}$ of $y = x^3$.", ans: "6x", steps: "First derivative is $3x^2$. Second derivative is $6x$." },
-      { text: "Determine the gradient of $y = 4x - 5$ using differentiation.", ans: "4", steps: "$dy/dx = 4$." }
-    ]
-  }
-];
-
-function toggleSidebar(open) {
-  const sidebar = document.getElementById("sidebar");
-  const overlay = document.getElementById("sidebar-overlay");
-  if (open) {
-    sidebar.classList.add("open");
-    overlay.classList.add("show");
-    document.body.style.overflow = "hidden";
-  } else {
-    sidebar.classList.remove("open");
-    overlay.classList.remove("show");
-    document.body.style.overflow = "";
-  }
-}
-
-function compileMathText(rawText) {
-  if (!rawText) return "";
-  return rawText.replace(/\$(.*?)\$/g, function(match, mathContent) {
-    let processed = mathContent;
-    processed = processed.replace(/\\Delta/g, '<span class="math-const">&Delta;</span>');
-    processed = processed.replace(/\\times/g, '<span class="math-op">&times;</span>');
-    processed = processed.replace(/\\div/g, '<span class="math-op">&divide;</span>');
-    processed = processed.replace(/\\pm/g, '<span class="math-op">&plusmn;</span>');
-    processed = processed.replace(/\\le/g, '<span class="math-op">&le;</span>');
-    processed = processed.replace(/\\ge/g, '<span class="math-op">&ge;</span>');
-    processed = processed.replace(/\\neq/g, '<span class="math-op">&ne;</span>');
-    processed = processed.replace(/\\Rightarrow/g, '<span class="math-op">&rArr;</span>');
-    processed = processed.replace(/\\approx/g, '<span class="math-op">&approx;</span>');
-    processed = processed.replace(/\\cup/g, '<span class="math-op">&cup;</span>');
-    processed = processed.replace(/\\cap/g, '<span class="math-op">&cap;</span>');
-    processed = processed.replace(/\\infty/g, '<span class="math-const">&infin;</span>');
-    processed = processed.replace(/\\circ/g, '&deg;');
-    processed = processed.replace(/\\pi/g, '&pi;');
-    processed = processed.replace(/\\log/g, 'log');
-    processed = processed.replace(/\\sin/g, 'sin');
-    processed = processed.replace(/\\cos/g, 'cos');
-    processed = processed.replace(/\\tan/g, 'tan');
-
-    // Parse Fractions: \frac{num}{den}
-    const fracRegex = /\\frac\{([^}]+)\}\{([^}]+)\}/g;
-    while (fracRegex.test(processed)) {
-      processed = processed.replace(fracRegex, '<span class="math-frac"><span class="num">$1</span><span class="den">$2</span></span>');
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>UEFI Global Premium — Register & M-Pesa Checkout</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & GLOBAL RESET
+       ===================================================================== */
+    :root {
+      --uefi-primary: #0f172a;
+      --uefi-accent: #00a651;
+      --uefi-accent-dark: #007d3c;
+      --uefi-accent-deep: #063d21;
+      --mpesa-green: #00a651;
+      --mpesa-green-dark: #007d3c;
+      --mpesa-green-deep: #063d21;
+      --mpesa-red: #e60000;
+      --mpesa-mint: #e8f8ef;
+      --mpesa-mint-border: #bde8cf;
+
+      --surface-page: #f2f5f3;
+      --surface-card: rgba(255, 255, 255, 0.9);
+      --surface-capsule: #f6f8f7;
+      --surface-white: #ffffff;
+
+      --ink-primary: #0f1c15;
+      --ink-secondary: #4c6055;
+      --ink-muted: #6f8277;
+
+      --line-subtle: rgba(15, 28, 21, 0.08);
+      --line-strong: rgba(15, 28, 21, 0.14);
+
+      --danger-bg: #fff1f1;
+      --danger-ink: #b91c1c;
+      --danger-line: #fecaca;
+
+      --radius-card: 36px;
+      --radius-inner: 26px;
+      --radius-pill: 9999px;
+
+      --shadow-card:
+        0 24px 60px rgba(6, 61, 33, 0.11),
+        0 2px 10px rgba(15, 28, 21, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow-island: 0 14px 30px rgba(8, 22, 14, 0.24);
+      --shadow-green: 0 12px 26px rgba(0, 166, 81, 0.28);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
     }
 
-    // Parse Square Roots: \sqrt{value}
-    processed = processed.replace(/\\sqrt\{([^}]+)\}/g, '<span class="math-const" style="font-style:normal;">&radic;</span><span style="border-top:1px solid #000; padding:0 2px;">$1</span>');
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-    // Parse Exponents
-    processed = processed.replace(/\^\{([^}]+)\}/g, '<sup class="math-exp">$1</sup>');
-    processed = processed.replace(/\^([a-zA-Z0-9+\-]+)/g, '<sup class="math-exp">$1</sup>');
+    html {
+      scroll-behavior: smooth;
+    }
 
-    // Parse Subscripts
-    processed = processed.replace(/_\{([^}]+)\}/g, '<sub class="math-sub">$1</sub>');
-    processed = processed.replace(/_([a-zA-Z0-9+\-]+)/g, '<sub class="math-sub">$1</sub>');
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      background: var(--surface-page);
+      -webkit-font-smoothing: antialiased;
+    }
 
-    return `<span class="math-expr">${processed}</span>`;
-  });
-}
+    /* Ambient Orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-let currentUnitIndex = 0;
-let currentQuestionIndex = 0;
+    .orb {
+      position: absolute;
+      border-radius: var(--radius-pill);
+      filter: blur(78px);
+      opacity: 0.42;
+    }
 
-document.addEventListener("DOMContentLoaded", () => {
-  renderSidebarUnits();
-  loadActiveUnitModule(0);
+    .orb-green {
+      width: 380px;
+      height: 380px;
+      background: #4ade80;
+      top: -120px;
+      right: -100px;
+    }
 
-  // Allow Enter key to submit answer or chat
-  document.getElementById("student-answer-input").addEventListener("keypress", (e) => {
-    if (e.key === "Enter") {
-      if (document.getElementById("action-next-btn").style.display === "inline-block") {
-        advanceToNextProblem();
-      } else {
-        verifyCurrentResponse();
+    .orb-mint {
+      width: 320px;
+      height: 320px;
+      background: #a7f3d0;
+      bottom: -100px;
+      left: -80px;
+    }
+
+    /* =====================================================================
+       2. LAYOUT CONTAINER & NAVBAR (FROM UEFI GLOBAL PART A)
+       ===================================================================== */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 20px max(48px, env(safe-area-inset-bottom));
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 30px rgba(6, 61, 33, 0.06);
+      margin-bottom: 28px;
+    }
+
+    .logo a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-img {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      object-fit: cover;
+      background: var(--mpesa-mint);
+      border: 1px solid var(--mpesa-mint-border);
+    }
+
+    .nav-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link a {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link a:hover {
+      background: var(--mpesa-mint);
+      color: var(--mpesa-green-deep);
+    }
+
+    /* Hero Glass Container */
+    .glass-container {
+      padding: 36px 32px;
+      border-radius: var(--radius-card);
+      background: var(--surface-card);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 32px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--mpesa-mint);
+      border: 1px solid var(--mpesa-mint-border);
+      color: var(--mpesa-green-dark);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-main h2 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+    }
+
+    .hero-main p {
+      margin: 0 0 22px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 52ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-hero-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: linear-gradient(135deg, var(--mpesa-green) 0%, var(--mpesa-green-dark) 100%);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-green);
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+
+    .btn-hero-primary:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .btn-hero-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--surface-white);
+      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .image-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .image-wrapper img {
+      max-width: 100%;
+      max-height: 290px;
+      border-radius: var(--radius-inner);
+      object-fit: contain;
+    }
+
+    /* =====================================================================
+       3. PRICING & CHECKOUT TWO-COLUMN WORKSPACE
+       ===================================================================== */
+    .section-heading {
+      text-align: center;
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subheading {
+      text-align: center;
+      margin: 0 auto 24px;
+      max-width: 56ch;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .pricing-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 20px;
+      border-radius: var(--radius-inner);
+      background: var(--surface-card);
+      border: 2px solid var(--line-subtle);
+      box-shadow: 0 12px 30px rgba(6, 61, 33, 0.06);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--mpesa-mint-border);
+    }
+
+    .pricing-card.is-selected {
+      border-color: var(--mpesa-green);
+      background: #ffffff;
+      box-shadow: 0 18px 36px rgba(0, 166, 81, 0.14);
+    }
+
+    .pricing-card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--mpesa-mint);
+      border: 1px solid var(--mpesa-mint-border);
+      color: var(--mpesa-green-dark);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pricing-card.is-selected .plan-badge {
+      background: var(--mpesa-green);
+      border-color: var(--mpesa-green);
+      color: #ffffff;
+    }
+
+    .pricing-card h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin: 4px 0 14px;
+    }
+
+    .price-currency {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--mpesa-green-dark);
+    }
+
+    .price-amount {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+    }
+
+    .price-period {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .pricing-card li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .pricing-card li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--mpesa-green);
+      font-weight: 800;
+    }
+
+    .select-plan-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--line-strong);
+      background: var(--surface-capsule);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pricing-card.is-selected .select-plan-btn {
+      background: var(--mpesa-green);
+      border-color: var(--mpesa-green);
+      color: #ffffff;
+    }
+
+    /* =====================================================================
+       4. M-PESA SEND MONEY CHECKOUT SHELL (FROM PART B)
+       ===================================================================== */
+    .shell {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      position: sticky;
+      top: 20px;
+    }
+
+    /* Dynamic Island Capsule */
+    .capsule-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 40px;
+      max-width: 100%;
+      padding: 6px 8px 6px 14px;
+      border-radius: var(--radius-pill);
+      background: #0b1410;
+      color: #f7fbf8;
+      box-shadow: var(--shadow-island);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+
+    .capsule-bar.is-popping {
+      transform: scale(1.045);
+    }
+
+    .capsule-bar.is-error {
+      background: #450a0a;
+    }
+
+    .island-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: var(--radius-pill);
+      background: var(--mpesa-green);
+      box-shadow: 0 0 0 4px rgba(0, 166, 81, 0.22);
+      flex-shrink: 0;
+    }
+
+    .capsule-bar.is-error .island-dot {
+      background: #f87171;
+      box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.22);
+    }
+
+    .island-text {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .island-pill {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Main Card */
+    .card {
+      width: 100%;
+      padding: 24px 20px 22px;
+      border-radius: var(--radius-card);
+      background: var(--surface-card);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .brand-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 6px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--mpesa-mint);
+      border: 1px solid var(--mpesa-mint-border);
+      margin-bottom: 14px;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--mpesa-green), var(--mpesa-green-dark));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: inset 0 -2px 0 var(--mpesa-red);
+    }
+
+    .brand-name {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--mpesa-green-deep);
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 12px;
+      background: rgba(6, 61, 33, 0.22);
+    }
+
+    .brand-channel {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mpesa-green-dark);
+    }
+
+    .title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 auto;
+      max-width: 34ch;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--ink-secondary);
+    }
+
+    /* Step Capsules */
+    .step-capsules {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-capsule);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .step-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .step-chip.is-active {
+      background: var(--surface-white);
+      color: var(--ink-primary);
+      box-shadow: 0 2px 8px rgba(15, 28, 21, 0.08);
+    }
+
+    .step-chip.is-done {
+      background: var(--mpesa-mint);
+      color: var(--mpesa-green-dark);
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 28, 21, 0.08);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .step-chip.is-active .step-num,
+    .step-chip.is-done .step-num {
+      background: var(--mpesa-green);
+      color: #ffffff;
+    }
+
+    /* Amount Capsule */
+    .amount-capsule {
+      padding: 16px 18px;
+      border-radius: var(--radius-inner);
+      background: linear-gradient(145deg, #063d21 0%, #0b5d32 60%, #008c44 100%);
+      color: #ffffff;
+      margin-bottom: 12px;
+      box-shadow: 0 14px 28px rgba(6, 61, 33, 0.18);
+    }
+
+    .amount-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .amount-capsule .meta-label {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .order-label {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.14);
+      color: #e8f8ef;
+    }
+
+    .amount-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .amount-value {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .currency {
+      font-size: 14px;
+      font-weight: 700;
+      color: #a7f3d0;
+    }
+
+    #amount-display {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    /* Detail Capsules */
+    .details-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .detail-capsule {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 11px 11px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-capsule);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .detail-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .meta-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .detail-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      letter-spacing: 0.03em;
+    }
+
+    /* Buttons */
+    .capsule-btn {
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 10px 14px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.16s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .capsule-btn:active,
+    .primary-capsule:active,
+    .ghost-capsule:active {
+      transform: scale(0.97);
+    }
+
+    .capsule-btn-green {
+      background: var(--mpesa-green);
+      color: #ffffff;
+    }
+
+    .capsule-btn-green:hover {
+      background: var(--mpesa-green-dark);
+    }
+
+    .capsule-btn-soft {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--mpesa-green-deep);
+    }
+
+    .verified-capsule {
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--mpesa-mint);
+      border: 1px solid var(--mpesa-mint-border);
+      color: var(--mpesa-green-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .action-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .primary-capsule {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--mpesa-green) 0%, var(--mpesa-green-dark) 100%);
+      box-shadow: var(--shadow-green);
+      cursor: pointer;
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+
+    .primary-capsule:hover {
+      filter: brightness(1.04);
+    }
+
+    .primary-capsule:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .arrow-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 13px;
+    }
+
+    .ghost-capsule {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .guide-panel {
+      padding: 14px 18px;
+      border-radius: var(--radius-inner);
+      background: var(--surface-capsule);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .guide-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    /* Form Capsules */
+    .confirm-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-label {
+      padding-left: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .mini-capsule-link {
+      border: 1px solid var(--mpesa-mint-border);
+      background: var(--mpesa-mint);
+      color: var(--mpesa-green-dark);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .input-capsule {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 4px 8px 4px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-white);
+      border: 1.5px solid var(--line-strong);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-capsule:focus-within {
+      border-color: var(--mpesa-green);
+      box-shadow: 0 0 0 4px rgba(0, 166, 81, 0.14);
+    }
+
+    .input-capsule.is-invalid {
+      border-color: var(--mpesa-red);
+      box-shadow: 0 0 0 4px rgba(230, 0, 0, 0.1);
+    }
+
+    .input-capsule input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      padding: 8px 4px;
+    }
+
+    .uppercase-input {
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      letter-spacing: 0.08em;
+    }
+
+    .prefix-badge,
+    .char-counter {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-capsule);
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .field-hint {
+      margin: 0;
+      padding-left: 10px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    .status-banner {
+      padding: 12px 16px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      font-weight: 600;
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+      border: 1px solid var(--danger-line);
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border-radius: var(--radius-pill);
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
       }
     }
-  });
 
-  document.getElementById("chat-input-field").addEventListener("keypress", (e) => {
-    if (e.key === "Enter") submitChatQuery();
-  });
-
-  // Close mobile drawer when resizing to desktop
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 768) {
-      toggleSidebar(false);
-    }
-  });
-});
-
-function renderSidebarUnits() {
-  const anchor = document.getElementById("unit-menu-anchor");
-  anchor.innerHTML = "";
-  let currentStrand = "";
-
-  CURRICULUM_DATABASE.forEach((unit, idx) => {
-    if (unit.strand !== currentStrand) {
-      currentStrand = unit.strand;
-      const divider = document.createElement("div");
-      divider.className = "strand-divider";
-      divider.innerText = currentStrand;
-      anchor.appendChild(divider);
+    /* Receipt State */
+    .receipt-capsule {
+      margin-top: 16px;
+      padding: 22px 18px;
+      border-radius: var(--radius-inner);
+      background: var(--mpesa-mint);
+      border: 1px solid var(--mpesa-mint-border);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
 
-    const listItem = document.createElement("li");
-    listItem.className = `unit-item ${idx === 0 ? "active" : ""}`;
-    listItem.setAttribute("id", `sidebar-unit-${idx}`);
-    listItem.onclick = () => {
-      loadActiveUnitModule(idx);
-      if (window.innerWidth <= 768) toggleSidebar(false);
+    .receipt-check {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-pill);
+      display: grid;
+      place-items: center;
+      background: var(--mpesa-green);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .receipt-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--mpesa-green-deep);
+    }
+
+    .receipt-message {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding: 0 12px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .shell {
+        position: static;
+        max-width: 460px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        border-radius: var(--radius-inner);
+      }
+
+      .pricing-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .glass-container {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-green"></span>
+    <span class="orb orb-mint"></span>
+  </div>
+
+  <div class="page-wrapper">
+    <!-- =================================================================
+         NAVBAR (UEFI GLOBAL)
+         ================================================================= -->
+    <nav class="navbar">
+      <div class="logo">
+        <a href="premium.html">
+          <img src="assets/GL.PNG" alt="UEFI Logo" class="logo-img" />
+          <span>UEFI GO Premium</span>
+        </a>
+      </div>
+      <ul class="nav-links">
+        <li class="nav-link"><a href="index.html">Home</a></li>
+        <li class="nav-link"><a href="http://www.youtube.com/@UEFIGlobal" target="_blank" rel="noopener">YouTube</a></li>
+        <li class="nav-link"><a href="abouts.html">About</a></li>
+      </ul>
+    </nav>
+
+    <!-- =================================================================
+         HERO SECTION (UEFI GLOBAL)
+         ================================================================= -->
+    <section class="glass-container">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <span class="hero-badge">UEFI Global &bull; Premium Registration</span>
+          <h2>Hey! Hii,<br />Wanna try UEFI Global Full Taste?</h2>
+          <p>
+            Bridge gaps in technology, computer literacy, and quality education for young people,
+            particularly in Narok County, through tools like UEFI SOMA for competency-based education.
+            Choose your daily or monthly pass below and register via M-Pesa Send Money.
+          </p>
+          <div class="hero-actions">
+            <a href="#checkout-section" class="btn-hero-primary">Choose Premium Plan</a>
+            <a href="index.html" class="btn-hero-ghost">Back to Home</a>
+          </div>
+        </div>
+        <div class="image-wrapper">
+          <img src="assets/banner UEFI.png" alt="UEFI Global 3D Illustration" />
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PRICING PLANS + M-PESA SEND MONEY REGISTRATION
+         ================================================================= -->
+    <section id="checkout-section">
+      <h2 class="section-heading">Premium Plans &amp; Registration</h2>
+      <p class="section-subheading">
+        Select either the <strong>KES 49.99/Day</strong> or <strong>KES 349.99/Month</strong> UEFI Global Premium package,
+        send the amount via M-Pesa, and paste your confirmation code to activate your account.
+      </p>
+
+      <div class="workspace-grid">
+        <!-- LEFT: Plan Selection Cards -->
+        <div class="pricing-cards">
+          <!-- Daily Pass: 50 KES/Day -->
+          <div
+            class="pricing-card"
+            data-plan-id="daily"
+            data-plan-name="Premium Daily Pass"
+            data-plan-amount="50"
+            data-plan-ref="UEFI-DAY-50"
+            role="button"
+            tabindex="0"
+          >
+            <span class="plan-badge">Flexible</span>
+            <h3>Daily Pass</h3>
+            <div class="price-row">
+              <span class="price-currency">KES</span>
+              <span class="price-amount">49.99</span>
+              <span class="price-period">/ Day</span>
+            </div>
+            <ul>
+              <li>Full 24-hour UEFI Global Premium access</li>
+              <li>UEFI SOMA competency-based learning tools</li>
+              <li>Priority student support</li>
+              <li>Full community access</li>
+            </ul>
+            <button type="button" class="select-plan-btn">Select KES 49.99/Day</button>
+          </div>
+
+          <!-- Monthly Pass: 350 KES/Month (Default Selected) -->
+          <div
+            class="pricing-card is-selected"
+            data-plan-id="monthly"
+            data-plan-name="Premium Monthly Pass"
+            data-plan-amount="350"
+            data-plan-ref="UEFI-MON-350"
+            role="button"
+            tabindex="0"
+          >
+            <span class="plan-badge">Best Value</span>
+            <h3>Monthly Pass</h3>
+            <div class="price-row">
+              <span class="price-currency">KES</span>
+              <span class="price-amount">349.99</span>
+              <span class="price-period">/ Month</span>
+            </div>
+            <ul>
+              <li>All Pro &amp; Daily features for 30 days</li>
+              <li>Save over 75% vs paying daily</li>
+              <li>1-on-1 Mentorship access</li>
+              <li>24/7 VIP Support</li>
+            </ul>
+            <button type="button" class="select-plan-btn">Selected &mdash; KES 349.99/Month</button>
+          </div>
+
+          <!-- Basic Free Overview -->
+          <div class="pricing-card full-width" style="cursor: default;">
+            <h3>Basic (Already included with your account)</h3>
+            <div class="price-row" style="margin-bottom: 10px;">
+              <span class="price-amount" style="font-size: 22px;">Free</span>
+            </div>
+            <ul style="flex-direction: row; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 0;">
+              <li>Access to basic features</li>
+              <li>Limited support</li>
+              <li>Limited community access</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- RIGHT: M-Pesa Send Money Checkout Widget -->
+        <aside class="shell" aria-label="M-Pesa Send Money Checkout">
+          <!-- Dynamic Island Status Bar -->
+          <div class="capsule-bar" id="island" role="status" aria-live="polite">
+            <span class="island-dot" id="island-dot"></span>
+            <span class="island-text" id="island-text">M-Pesa Send Money</span>
+            <span class="island-pill" id="island-pill">KES 349.99</span>
+          </div>
+
+          <!-- Main Rounded Capsule Card -->
+          <section class="card" aria-labelledby="checkout-heading">
+            <header class="card-header">
+              <div class="brand-capsule">
+                <span class="brand-mark" aria-hidden="true">M</span>
+                <span class="brand-name">M-PESA</span>
+                <span class="brand-divider"></span>
+                <span class="brand-channel">Send Money</span>
+              </div>
+              <h1 id="checkout-heading" class="title">Complete your registration</h1>
+              <p class="subtitle">
+                Send the exact amount below to our Safaricom number, then paste the 10-character M-Pesa SMS code.
+              </p>
+            </header>
+
+            <!-- Step Progress Capsules -->
+            <nav class="step-capsules" aria-label="Checkout steps">
+              <div class="step-chip is-active" data-step-chip="1">
+                <span class="step-num">1</span>
+                <span>Copy</span>
+              </div>
+              <div class="step-chip" data-step-chip="2">
+                <span class="step-num">2</span>
+                <span>Send</span>
+              </div>
+              <div class="step-chip" data-step-chip="3">
+                <span class="step-num">3</span>
+                <span>Confirm</span>
+              </div>
+            </nav>
+
+            <!-- Amount Highlight Capsule -->
+            <div class="amount-capsule">
+              <div class="amount-meta">
+                <span class="meta-label" id="selected-plan-label">Premium Monthly Pass</span>
+                <span class="order-label" id="order-ref-display">Ref: #UEFI-MON-349.99</span>
+              </div>
+              <div class="amount-row">
+                <div class="amount-value">
+                  <span class="currency">KES</span>
+                  <span id="amount-display">349.99</span>
+                </div>
+                <button type="button" class="capsule-btn capsule-btn-soft" id="copy-amount-btn">
+                  Copy amount
+                </button>
+              </div>
+            </div>
+
+            <!-- Recipient Details Capsules -->
+            <div class="details-stack">
+              <div class="detail-capsule">
+                <div class="detail-copy">
+                  <span class="meta-label">Safaricom phone number</span>
+                  <strong class="detail-value mono" id="recipient-number">0790179716</strong>
+                </div>
+                <button type="button" class="capsule-btn capsule-btn-green" id="copy-number-btn">
+                  Copy number
+                </button>
+              </div>
+              <div class="detail-capsule">
+                <div class="detail-copy">
+                  <span class="meta-label">Registered M-Pesa name</span>
+                  <strong class="detail-value" id="recipient-name">ANTHONINAH AKUMU ALAL</strong>
+                </div>
+                <span class="verified-capsule">Verify name</span>
+              </div>
+            </div>
+
+            <!-- Dial USSD & Quick Instructions -->
+            <div class="action-group">
+              <a href="tel:*334%23" class="primary-capsule dial-capsule" id="dial-ussd-btn">
+                <span>Dial *334# to Send Money</span>
+                <span class="arrow-badge" aria-hidden="true">&#8599;</span>
+              </a>
+              <button
+                type="button"
+                class="ghost-capsule"
+                id="toggle-guide-btn"
+                aria-expanded="false"
+                aria-controls="ussd-guide"
+              >
+                Show step-by-step phone instructions
+              </button>
+              <div class="guide-panel" id="ussd-guide" hidden>
+                <ol class="guide-list">
+                  <li>Open <strong>M-Pesa</strong>, the <strong>Safaricom app</strong>, or dial <strong>*334#</strong>.</li>
+                  <li>Choose <strong>Send Money</strong> and enter <strong id="guide-number">0790179716</strong>.</li>
+                  <li>Enter <strong id="guide-amount">KES 349.99 or KES 49.99</strong> and enter your M-Pesa PIN.</li>
+                  <li>Confirm the screen shows <strong id="guide-name">Send money to "Anthoninah Akumu Alal" </strong> before pressing OK.</li>
+                  <li>Copy the 10-character code from your M-Pesa SMS and submit it below.</li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Verification Form -->
+            <form id="confirm-form" class="confirm-form" action="/confirm-payment" method="POST" novalidate>
+              <input type="hidden" name="plan_id" id="plan-id-input" value="monthly" />
+              <input type="hidden" name="amount" id="amount-input" value="350" />
+
+              <div class="field-group">
+                <label class="field-label" for="customer-phone">
+                  Your M-Pesa phone number
+                </label>
+                <div class="input-capsule">
+                  <span class="prefix-badge">+254</span>
+                  <input
+                    id="customer-phone"
+                    name="customer_phone"
+                    type="tel"
+                    inputmode="numeric"
+                    autocomplete="tel-national"
+                    placeholder="0712 345 678"
+                    maxlength="14"
+                    required
+                  />
+                </div>
+                <p class="field-hint">Use the Safaricom or Airtel line that sent the money.</p>
+              </div>
+
+              <div class="field-group">
+                <div class="label-row">
+                  <label class="field-label" for="mpesa-code">
+                    M-Pesa confirmation code
+                  </label>
+                  <button type="button" class="mini-capsule-link" id="paste-code-btn">
+                    Paste SMS or code
+                  </button>
+                </div>
+                <div class="input-capsule">
+                  <input
+                    id="mpesa-code"
+                    name="mpesa_code"
+                    type="text"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    placeholder="e.g. TKA49X2LMN"
+                    maxlength="10"
+                    class="mono uppercase-input"
+                    required
+                  />
+                  <span class="char-counter" id="code-counter">0/10</span>
+                </div>
+                <p class="field-hint">
+                  Tip: you can paste the full M-Pesa SMS message and the 10-character code will be extracted automatically.
+                </p>
+              </div>
+
+              <button type="submit" class="primary-capsule submit-capsule" id="submit-btn">
+                <span class="spinner" id="submit-spinner" hidden aria-hidden="true"></span>
+                <span id="submit-label">I Have Paid &mdash; Verify Registration</span>
+              </button>
+              <div class="status-banner" id="status-banner" hidden role="alert"></div>
+            </form>
+
+            <!-- Receipt Capsule Shown After Submission -->
+            <section class="receipt-capsule" id="receipt-panel" hidden aria-live="polite">
+              <div class="receipt-check" aria-hidden="true">&#10003;</div>
+              <h2 class="receipt-title"><a href="home.html">Submitted and <strong>Start Learning!</strong></a></h2>
+              <p class="receipt-message" id="receipt-message"></p>
+              <button type="button" class="capsule-btn capsule-btn-soft" id="new-payment-btn">
+                Submit another code
+              </button>
+            </section>
+          </section>
+
+          <footer class="footer-note">
+            Payments are checked directly against the recipient M-Pesa SMS before activating UEFI Global Premium.
+          </footer>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       5. INTERACTIVE LOGIC & SMS CODE EXTRACTOR
+       ===================================================================== -->
+  <script>
+const CHECKOUT_CONFIG = {
+  recipientPhoneRaw: "0790179716",
+  recipientPhoneDisplay: "0790 179 716",
+  recipientName: "Anthoninah Akumu Alal",
+  planId: "monthly",
+  planName: "Premium Monthly Pass",
+  amountKES: 350,
+  orderRef: "UEFI-MON-350",
+  submitEndpoint: "/confirm-payment",
+};
+
+    const elements = {
+      planCards: Array.from(document.querySelectorAll(".pricing-card[data-plan-id]")),
+      selectedPlanLabel: document.getElementById("selected-plan-label"),
+      planIdInput: document.getElementById("plan-id-input"),
+      island: document.getElementById("island"),
+      islandText: document.getElementById("island-text"),
+      islandPill: document.getElementById("island-pill"),
+      orderRefDisplay: document.getElementById("order-ref-display"),
+      amountDisplay: document.getElementById("amount-display"),
+      amountInput: document.getElementById("amount-input"),
+      recipientNumber: document.getElementById("recipient-number"),
+      recipientName: document.getElementById("recipient-name"),
+      guideNumber: document.getElementById("guide-number"),
+      guideAmount: document.getElementById("guide-amount"),
+      guideName: document.getElementById("guide-name"),
+      copyAmountBtn: document.getElementById("copy-amount-btn"),
+      copyNumberBtn: document.getElementById("copy-number-btn"),
+      dialUssdBtn: document.getElementById("dial-ussd-btn"),
+      toggleGuideBtn: document.getElementById("toggle-guide-btn"),
+      ussdGuide: document.getElementById("ussd-guide"),
+      form: document.getElementById("confirm-form"),
+      phoneInput: document.getElementById("customer-phone"),
+      codeInput: document.getElementById("mpesa-code"),
+      pasteCodeBtn: document.getElementById("paste-code-btn"),
+      codeCounter: document.getElementById("code-counter"),
+      submitBtn: document.getElementById("submit-btn"),
+      submitSpinner: document.getElementById("submit-spinner"),
+      submitLabel: document.getElementById("submit-label"),
+      statusBanner: document.getElementById("status-banner"),
+      receiptPanel: document.getElementById("receipt-panel"),
+      receiptMessage: document.getElementById("receipt-message"),
+      newPaymentBtn: document.getElementById("new-payment-btn"),
+      stepChips: Array.from(document.querySelectorAll("[data-step-chip]")),
     };
-    listItem.innerHTML = `
-      <div class="unit-title-text">${unit.title}</div>
-      <div class="unit-meta">${unit.questions.length} Diagnostic Items</div>
-    `;
-    anchor.appendChild(listItem);
-  });
-}
 
-function loadActiveUnitModule(unitIndex) {
-  currentUnitIndex = unitIndex;
-  currentQuestionIndex = 0;
+    let islandTimer = null;
 
-  document.querySelectorAll(".unit-item").forEach(item => item.classList.remove("active"));
-  const activeItem = document.getElementById(`sidebar-unit-${unitIndex}`);
-  if (activeItem) activeItem.classList.add("active");
-
-  const activeUnitData = CURRICULUM_DATABASE[unitIndex];
-  document.getElementById("active-unit-title").innerText = activeUnitData.title;
-  document.getElementById("video-frame-target").src = activeUnitData.videoUrl;
-
-  resetInteractiveHUDFeedback();
-  generateProgressTrackerDots(activeUnitData.questions.length);
-  updateUnitScoreBadge();
-  renderActiveProblemContext();
-}
-
-function generateProgressTrackerDots(count) {
-  const dotsAnchor = document.getElementById("dots-row-anchor");
-  dotsAnchor.innerHTML = "";
-  for (let i = 0; i < count; i++) {
-    const dot = document.createElement("div");
-    dot.className = `dot ${i === 0 ? "active" : ""}`;
-    dot.innerText = i + 1;
-    dot.setAttribute("id", `progress-dot-${i}`);
-    dot.onclick = () => {
-      currentQuestionIndex = i;
-      renderActiveProblemContext();
-    };
-    dotsAnchor.appendChild(dot);
-  }
-}
-
-function renderActiveProblemContext() {
-  resetInteractiveHUDFeedback();
-  const activeUnit = CURRICULUM_DATABASE[currentUnitIndex];
-  const question = activeUnit.questions[currentQuestionIndex];
-
-  let formattedHTML = compileMathText(question.text);
-  formattedHTML = formattedHTML.replace(/\u00A0/g, "");
-
-  document.getElementById("question-text-target").innerHTML = `
-    <strong>Question ${currentQuestionIndex + 1}:</strong> ${formattedHTML}
-  `;
-
-  const unitSolvedSet = solvedRegistry[activeUnit.id] || new Set();
-  document.querySelectorAll(".dot").forEach((dot, idx) => {
-    dot.classList.remove("active");
-    dot.classList.toggle("solved", unitSolvedSet.has(idx));
-    if (idx === currentQuestionIndex) dot.classList.add("active");
-  });
-  updateQuestionNavButtons();
-}
-
-function verifyCurrentResponse() {
-  const studentInput = document.getElementById("student-answer-input").value.trim().toLowerCase();
-  const correctAnswer = CURRICULUM_DATABASE[currentUnitIndex].questions[currentQuestionIndex].ans.toLowerCase();
-  const explanation = CURRICULUM_DATABASE[currentUnitIndex].questions[currentQuestionIndex].steps;
-
-  const banner = document.getElementById("hud-status-banner");
-  const analyticsPanel = document.getElementById("analytics-panel");
-  const analyticsText = document.getElementById("analytics-text-target");
-  const currentDot = document.getElementById(`progress-dot-${currentQuestionIndex}`);
-
-  banner.style.display = "block";
-  analyticsPanel.style.display = "block";
-  analyticsText.innerHTML = compileMathText(explanation);
-
-  if (studentInput === correctAnswer || studentInput.replace(/\s+/g, "") === correctAnswer.replace(/\s+/g, "")) {
-    banner.className = "feedback-banner success";
-    banner.innerText = "CRITICAL SUCCESS: Your calculation yields the exact anticipated structural output value.";
-    if (currentDot) currentDot.classList.add("solved");
-    const unitId = CURRICULUM_DATABASE[currentUnitIndex].id;
-    if (!solvedRegistry[unitId]) solvedRegistry[unitId] = new Set();
-    solvedRegistry[unitId].add(currentQuestionIndex);
-    updateUnitScoreBadge();
-  } else {
-    banner.className = "feedback-banner error";
-    banner.innerText = `VERIFICATION FAILURE: Expected answer: "${CURRICULUM_DATABASE[currentUnitIndex].questions[currentQuestionIndex].ans}". Double-check your intermediate steps.`;
-  }
-
-  document.getElementById("action-verify-btn").style.display = "none";
-  document.getElementById("action-next-btn").style.display = "inline-block";
-}
-
-function advanceToNextProblem() {
-  const activeUnit = CURRICULUM_DATABASE[currentUnitIndex];
-  currentQuestionIndex++;
-  if (currentQuestionIndex < activeUnit.questions.length) {
-    renderActiveProblemContext();
-  } else {
-    alert("DIAGNOSTIC COMPLETION: You have completed all diagnostic questions in this unit. Resetting to Question 1.");
-    currentQuestionIndex = 0;
-    loadActiveUnitModule(currentUnitIndex);
-  }
-}
-
-function resetInteractiveHUDFeedback() {
-  document.getElementById("student-answer-input").value = "";
-  document.getElementById("hud-status-banner").style.display = "none";
-  document.getElementById("analytics-panel").style.display = "none";
-  document.getElementById("action-verify-btn").style.display = "inline-block";
-  document.getElementById("action-next-btn").style.display = "none";
-}
-
-function submitChatQuery() {
-  const inputField = document.getElementById("chat-input-field");
-  const userQueryText = inputField.value.trim();
-  if (!userQueryText) return;
-
-  const logsWindow = document.getElementById("chat-logs");
-
-  const studentNode = document.createElement("div");
-  studentNode.className = "chat-msg student";
-  studentNode.textContent = `You: ${userQueryText}`;
-  logsWindow.appendChild(studentNode);
-  inputField.value = "";
-  logsWindow.scrollTop = logsWindow.scrollHeight;
-
-  setTimeout(() => {
-    const profNode = document.createElement("div");
-    profNode.className = "chat-msg professor";
-    const explanation = CURRICULUM_DATABASE[currentUnitIndex].questions[currentQuestionIndex].steps;
-    profNode.innerHTML = `<strong>Prof. Oneiro:</strong> Let us look closely at the math rules for this problem: <em>${compileMathText(explanation)}</em> Use the Desmos scientific calculator to double-check your work!`;
-    logsWindow.appendChild(profNode);
-    logsWindow.scrollTop = logsWindow.scrollHeight;
-  }, 500);
-}
-
-// Track solved questions per unit in memory
-const solvedRegistry = {};
-
-function updateUnitScoreBadge() {
-  const badge = document.getElementById("unit-score-badge");
-  if (!badge) return;
-  const activeUnit = CURRICULUM_DATABASE[currentUnitIndex];
-  const unitSolvedSet = solvedRegistry[activeUnit.id] || new Set();
-  badge.textContent = `Solved: ${unitSolvedSet.size} / ${activeUnit.questions.length}`;
-}
-
-function stepQuestion(delta) {
-  const activeUnit = CURRICULUM_DATABASE[currentUnitIndex];
-  const targetIdx = currentQuestionIndex + delta;
-  if (targetIdx >= 0 && targetIdx < activeUnit.questions.length) {
-    currentQuestionIndex = targetIdx;
-    renderActiveProblemContext();
-  }
-}
-
-function updateQuestionNavButtons() {
-  const prevBtn = document.getElementById("btn-prev-q");
-  const nextManualBtn = document.getElementById("btn-skip-next-q");
-  const activeUnit = CURRICULUM_DATABASE[currentUnitIndex];
-  if (prevBtn) prevBtn.disabled = currentQuestionIndex <= 0;
-  if (nextManualBtn) nextManualBtn.disabled = currentQuestionIndex >= activeUnit.questions.length - 1;
-}
-
-// Swipe left/right on question canvas for Android touch navigation
-(function enableTouchSwipeOnQuestion() {
-  let touchStartX = 0;
-  let touchStartY = 0;
-
-  document.addEventListener("touchstart", (e) => {
-    if (!e.touches || e.touches.length !== 1) return;
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-  }, { passive: true });
-
-  document.addEventListener("touchend", (e) => {
-    if (!e.changedTouches || e.changedTouches.length !== 1) return;
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    const dy = e.changedTouches[0].clientY - touchStartY;
-    const canvas = document.querySelector(".question-canvas");
-    if (!canvas || !canvas.contains(e.target)) return;
-    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
-      if (dx < 0) stepQuestion(1);
-      else stepQuestion(-1);
+    function formatKES(value) {
+      return Number(value).toLocaleString("en-KE");
     }
-  }, { passive: true });
-})();
-</script>
+
+    function showIsland(message, options = {}) {
+      const {
+        isError = false,
+        pillText = `KES ${formatKES(CHECKOUT_CONFIG.amountKES)}`,
+        resetMs = 2800,
+      } = options;
+
+      elements.islandText.textContent = message;
+      elements.islandPill.textContent = pillText;
+      elements.island.classList.toggle("is-error", isError);
+      elements.island.classList.remove("is-popping");
+      void elements.island.offsetWidth;
+      elements.island.classList.add("is-popping");
+
+      clearTimeout(islandTimer);
+      if (resetMs > 0) {
+        islandTimer = setTimeout(() => {
+          elements.islandText.textContent = "M-Pesa Send Money";
+          elements.islandPill.textContent = `KES ${formatKES(CHECKOUT_CONFIG.amountKES)}`;
+          elements.island.classList.remove("is-error", "is-popping");
+        }, resetMs);
+      }
+    }
+
+    function setActiveStep(activeStep) {
+      elements.stepChips.forEach((chip) => {
+        const step = Number(chip.dataset.stepChip);
+        chip.classList.toggle("is-done", step < activeStep);
+        chip.classList.toggle("is-active", step === activeStep);
+      });
+    }
+
+    async function copyText(text, button, doneLabel, islandMessage) {
+      const originalLabel = button.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
+      button.textContent = doneLabel;
+      showIsland(islandMessage, { pillText: "Copied" });
+      setTimeout(() => {
+        button.textContent = originalLabel;
+      }, 1800);
+    }
+
+    function extractMpesaCode(rawText) {
+      const upper = String(rawText || "").toUpperCase();
+      const confirmedMatch = upper.match(/\b([A-Z0-9]{10})\s+CONFIRMED\b/);
+      if (confirmedMatch) {
+        return confirmedMatch[1];
+      }
+      const tokens = upper.match(/\b[A-Z0-9]{10}\b/g) || [];
+      const withLetterAndDigit = tokens.find((token) => /[A-Z]/.test(token) && /\d/.test(token));
+      if (withLetterAndDigit) {
+        return withLetterAndDigit;
+      }
+      return upper.replace(/[^A-Z0-9]/g, "").slice(0, 10);
+    }
+
+    function normalizeKenyaPhone(rawPhone) {
+      const digits = String(rawPhone || "").replace(/\D/g, "");
+      if (/^0[17]\d{8}$/.test(digits)) return digits;
+      if (/^254[17]\d{8}$/.test(digits)) return "0" + digits.slice(3);
+      if (/^[17]\d{8}$/.test(digits)) return "0" + digits;
+      return null;
+    }
+
+    function updateCodeCounter() {
+      const value = extractMpesaCode(elements.codeInput.value);
+      elements.codeInput.value = value;
+      elements.codeCounter.textContent = `${value.length}/10`;
+      if (value.length > 0) {
+        setActiveStep(3);
+      }
+    }
+
+    function setBanner(message) {
+      if (!message) {
+        elements.statusBanner.hidden = true;
+        elements.statusBanner.textContent = "";
+        return;
+      }
+      elements.statusBanner.textContent = message;
+      elements.statusBanner.hidden = false;
+    }
+
+    function setSubmitting(isSubmitting) {
+      elements.submitBtn.disabled = isSubmitting;
+      elements.submitSpinner.hidden = !isSubmitting;
+      elements.submitLabel.textContent = isSubmitting
+        ? "Submitting code..."
+        : "I Have Paid \u2014 Verify Registration";
+    }
+
+    function hydrateCheckout() {
+      const formattedAmount = formatKES(CHECKOUT_CONFIG.amountKES);
+      elements.selectedPlanLabel.textContent = CHECKOUT_CONFIG.planName;
+      elements.planIdInput.value = CHECKOUT_CONFIG.planId;
+      elements.orderRefDisplay.textContent = `Ref: #${CHECKOUT_CONFIG.orderRef}`;
+      elements.amountDisplay.textContent = formattedAmount;
+      elements.amountInput.value = String(CHECKOUT_CONFIG.amountKES);
+      elements.recipientNumber.textContent = CHECKOUT_CONFIG.recipientPhoneDisplay;
+      elements.recipientName.textContent = CHECKOUT_CONFIG.recipientName;
+      elements.guideNumber.textContent = CHECKOUT_CONFIG.recipientPhoneDisplay;
+      elements.guideAmount.textContent = `KES ${formattedAmount}`;
+      elements.guideName.textContent = CHECKOUT_CONFIG.recipientName;
+      elements.islandPill.textContent = `KES ${formattedAmount}`;
+    }
+
+    function selectPlan(card) {
+      const planId = card.dataset.planId;
+      const planName = card.dataset.planName;
+      const amount = Number(card.dataset.planAmount);
+      const ref = card.dataset.planRef;
+
+      CHECKOUT_CONFIG.planId = planId;
+      CHECKOUT_CONFIG.planName = planName;
+      CHECKOUT_CONFIG.amountKES = amount;
+      CHECKOUT_CONFIG.orderRef = ref;
+
+      elements.planCards.forEach((c) => {
+        const isCurrent = c === card;
+        c.classList.toggle("is-selected", isCurrent);
+        const btn = c.querySelector(".select-plan-btn");
+        if (btn) {
+          const period = c.dataset.planId === "daily" ? "Day" : "Month";
+          btn.textContent = isCurrent
+            ? `Selected \u2014 KES c.dataset.planAmount/{period}`
+            : `Select KES c.dataset.planAmount/{period}`;
+        }
+      });
+
+      hydrateCheckout();
+      setActiveStep(1);
+      showIsland(`Selected ${planName}`, { pillText: `KES ${formatKES(amount)}` });
+    }
+
+    elements.planCards.forEach((card) => {
+      card.addEventListener("click", () => selectPlan(card));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectPlan(card);
+        }
+      });
+    });
+
+    elements.copyNumberBtn.addEventListener("click", () => {
+      copyText(
+        CHECKOUT_CONFIG.recipientPhoneRaw,
+        elements.copyNumberBtn,
+        "Copied!",
+        `Copied ${CHECKOUT_CONFIG.recipientPhoneDisplay}`
+      );
+      setActiveStep(2);
+    });
+
+    elements.copyAmountBtn.addEventListener("click", () => {
+      copyText(
+        String(CHECKOUT_CONFIG.amountKES),
+        elements.copyAmountBtn,
+        "Copied!",
+        `Copied KES ${formatKES(CHECKOUT_CONFIG.amountKES)}`
+      );
+      setActiveStep(2);
+    });
+
+    elements.dialUssdBtn.addEventListener("click", () => {
+      setActiveStep(2);
+      showIsland("Opening phone dialer (*334#)", { pillText: "USSD" });
+    });
+
+    elements.toggleGuideBtn.addEventListener("click", () => {
+      const willShow = elements.ussdGuide.hidden;
+      elements.ussdGuide.hidden = !willShow;
+      elements.toggleGuideBtn.setAttribute("aria-expanded", String(willShow));
+      elements.toggleGuideBtn.textContent = willShow
+        ? "Hide step-by-step phone instructions"
+        : "Show step-by-step phone instructions";
+    });
+
+    elements.pasteCodeBtn.addEventListener("click", async () => {
+      try {
+        const clip = await navigator.clipboard.readText();
+        const code = extractMpesaCode(clip);
+        if (!code) {
+          showIsland("No M-Pesa code found in clipboard", { isError: true, pillText: "Retry" });
+          return;
+        }
+        elements.codeInput.value = code;
+        updateCodeCounter();
+        showIsland(`Extracted code ${code}`, { pillText: "Ready" });
+      } catch {
+        elements.codeInput.focus();
+        showIsland("Long-press the code field to paste", { pillText: "Tip" });
+      }
+    });
+
+    elements.codeInput.addEventListener("input", () => {
+      elements.codeInput.closest(".input-capsule").classList.remove("is-invalid");
+      updateCodeCounter();
+    });
+
+    elements.phoneInput.addEventListener("input", () => {
+      elements.phoneInput.closest(".input-capsule").classList.remove("is-invalid");
+    });
+
+    elements.form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      setBanner("");
+
+      const normalizedPhone = normalizeKenyaPhone(elements.phoneInput.value);
+      const code = extractMpesaCode(elements.codeInput.value);
+
+      if (!normalizedPhone) {
+        elements.phoneInput.closest(".input-capsule").classList.add("is-invalid");
+        setBanner("Enter a valid Kenyan phone number (for example 0712345678 or 0112345678).");
+        showIsland("Check your phone number", { isError: true, pillText: "Invalid" });
+        elements.phoneInput.focus();
+        return;
+      }
+
+      if (!/^[A-Z0-9]{10}$/.test(code)) {
+        elements.codeInput.closest(".input-capsule").classList.add("is-invalid");
+        setBanner("Enter the full 10-character M-Pesa confirmation code from your SMS.");
+        showIsland("Code must be 10 characters", { isError: true, pillText: "Invalid" });
+        elements.codeInput.focus();
+        return;
+      }
+
+      setSubmitting(true);
+      try {
+        const response = await fetch(CHECKOUT_CONFIG.submitEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            plan_id: CHECKOUT_CONFIG.planId,
+            plan_name: CHECKOUT_CONFIG.planName,
+            customer_phone: normalizedPhone,
+            mpesa_code: code,
+            amount: CHECKOUT_CONFIG.amountKES,
+            order_ref: CHECKOUT_CONFIG.orderRef,
+          }),
+        });
+
+        const message = await response.text();
+        if (!response.ok) {
+          setBanner(message || "Could not submit your payment code. Please try again.");
+          showIsland("Submission blocked", { isError: true, pillText: String(response.status) });
+          return;
+        }
+
+        elements.form.hidden = true;
+        elements.receiptMessage.textContent =
+          message || `Received code ${code} for ${CHECKOUT_CONFIG.planName} (KES ${formatKES(CHECKOUT_CONFIG.amountKES)}).`;
+        elements.receiptPanel.hidden = false;
+        setActiveStep(4);
+        showIsland("Payment submitted for review", { pillText: code, resetMs: 0 });
+      } catch {
+        setBanner("Network error while reaching the server. Check that your backend is running.");
+        showIsland("Server unreachable", { isError: true, pillText: "Offline" });
+      } finally {
+        setSubmitting(false);
+      }
+    });
+
+    elements.newPaymentBtn.addEventListener("click", () => {
+      elements.form.reset();
+      elements.codeCounter.textContent = "0/10";
+      elements.receiptPanel.hidden = true;
+      elements.form.hidden = false;
+      setBanner("");
+      setActiveStep(1);
+      showIsland("M-Pesa Send Money");
+    });
+
+    hydrateCheckout();
+  </script>
 </body>
 </html>
+
+
