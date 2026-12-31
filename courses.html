@@ -1,807 +1,857 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Global Forge | UEFI Systems Institute</title>
-    <style>
-        :root {
-            /* --- SAFARICOM & KENYAN FLAG BRAND MATRIX --- */
-            --safaricom-green: #43B02A;
-            --safaricom-dark-green: #007A3D;
-            --kenyan-red: #E11B22;
-            --kenyan-black: #000000;
-            --pure-white: #FFFFFF;
-            
-            /* --- ACADEMY UI THEME (KHAN / IITIAN STYLE) --- */
-            --bg-main: #F4F6F8;
-            --bg-card: #FFFFFF;
-            --text-main: #111827;
-            --text-secondary: #4B5563;
-            --border-color: #E5E7EB;
-            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
-            --card-hover-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
-            --font-stack: Arial, Helvetica, sans-serif;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Global Forge | UEFI Systems Institute</title>
+  <style>
+    :root {
+      /* --- SAFARICOM & KENYAN FLAG BRAND MATRIX --- */
+      --safaricom-green: #43B02A;
+      --safaricom-dark-green: #007A3D;
+      --kenyan-red: #E11B22;
+      --kenyan-black: #000000;
+      --pure-white: #FFFFFF;
+      /* --- ACADEMY UI THEME (KHAN / IITIAN STYLE) --- */
+      --bg-main: #F4F6F8;
+      --bg-card: #FFFFFF;
+      --text-main: #111827;
+      --text-secondary: #4B5563;
+      --border-color: #E5E7EB;
+      --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+      --card-hover-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+      --font-stack: Arial, Helvetica, sans-serif;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: var(--font-stack);
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-stack);
+    }
 
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            line-height: 1.6;
-            font-size: 16px; /* Scaled up basic typography */
-            padding-top: 130px; /* Enhanced buffer for expanded fixed items */
-            overflow-x: hidden;
-        }
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+    }
 
-        /* --- FULL WIDTH TOP NAVIGATION BAR --- */
-        header.top-nav {
-            background: var(--pure-white);
-            border-bottom: 1px solid var(--border-color);
-            padding: 0 2%; /* Reduced side padding to bring contents closer to edges */
-            height: 85px; /* Increased header size */
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-        }
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      line-height: 1.6;
+      font-size: 16px;
+    }
 
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
+    /* --- STICKY TOP SHELL (NOT STATIC/FIXED OVERLAP) --- */
+    .sticky-header-shell {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
 
-        .logo-main {
-            font-weight: 900;
-            font-size: 1.6rem; /* Increased logo size */
-            letter-spacing: 1px;
-            color: var(--kenyan-black);
-            border-left: 6px solid var(--safaricom-green);
-            padding-left: 16px;
-            text-transform: uppercase;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+    /* --- FULL WIDTH TOP NAVIGATION BAR --- */
+    header.top-nav {
+      background: var(--pure-white);
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 4%;
+      min-height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      width: 100%;
+    }
 
-        .logo-main span.red-dot {
-            color: var(--kenyan-red);
-        }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 1 1 auto;
+    }
 
-        nav.main-links {
-            display: flex;
-            gap: 40px; /* Wider spacing */
-            align-items: center;
-        }
+    .logo-main {
+      font-weight: 900;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      letter-spacing: 0.5px;
+      color: var(--kenyan-black);
+      border-left: 5px solid var(--safaricom-green);
+      padding-left: 12px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-        .nav-link {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 15px; /* Increased link size */
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.2s ease;
-            font-weight: 700;
-            padding: 12px 18px;
-            border-radius: 6px;
-        }
+    .logo-main span.red-dot {
+      color: var(--kenyan-red);
+    }
 
-        .nav-link:hover, .nav-link.active {
-            color: var(--safaricom-dark-green);
-            background-color: rgba(67, 176, 42, 0.1);
-        }
+    /* Mobile Hamburger Button */
+    .menu-toggle-btn {
+      display: none;
+      background: var(--kenyan-black);
+      color: var(--pure-white);
+      border: 2px solid var(--safaricom-green);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
-        .mastery-status {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
+    nav.main-links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
 
-        /* --- KENYAN FLAG LINE --- */
-        .identity-bar {
-            width: 100%;
-            height: 8px; /* Slightly thicker */
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr;
-            position: fixed;
-            top: 85px;
-            left: 0;
-            z-index: 999;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        .id-black { background: var(--kenyan-black); }
-        .id-red { background: var(--kenyan-red); }
-        .id-green { background: var(--safaricom-green); }
-        .id-white { background: #E0E0E0; }
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.2s ease;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 6px;
+    }
 
-        /* --- DASHBOARD SUB-BAR & FILTERING --- */
-        .workspace-tabs-bar {
-            position: fixed;
-            top: 93px;
-            width: 100%;
-            background: var(--kenyan-black);
-            border-bottom: 3px solid var(--safaricom-green);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 2%; /* Edge-to-edge alignment */
-            z-index: 900;
-        }
+    .nav-link:hover, .nav-link.active {
+      color: var(--safaricom-dark-green);
+      background-color: rgba(67, 176, 42, 0.1);
+    }
 
-        .tab-group {
-            display: flex;
-            gap: 16px;
-        }
+    .mastery-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-        .tab-trigger {
-            background: #1F2937;
-            border: 1px solid #374151;
-            color: #D1D5DB;
-            padding: 14px 28px; /* Enlarged buttons */
-            font-size: 14px;
-            text-transform: uppercase;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
+    /* --- KENYAN FLAG LINE --- */
+    .identity-bar {
+      width: 100%;
+      height: 6px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
 
-        .tab-trigger:hover {
-            color: var(--pure-white);
-            border-color: var(--safaricom-green);
-            background: #374151;
-        }
+    .id-black { background: var(--kenyan-black); }
+    .id-red { background: var(--kenyan-red); }
+    .id-green { background: var(--safaricom-green); }
+    .id-white { background: #E0E0E0; }
 
-        .tab-trigger.active-panel {
-            background: var(--safaricom-green);
-            color: var(--pure-white);
-            border-color: var(--safaricom-green);
-            box-shadow: 0 0 20px rgba(67, 176, 42, 0.5);
-        }
+    /* --- DASHBOARD SUB-BAR & FILTERING --- */
+    .workspace-tabs-bar {
+      width: 100%;
+      background: var(--kenyan-black);
+      border-bottom: 3px solid var(--safaricom-green);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 12px 4%;
+    }
 
-        .search-box {
-            position: relative;
-            width: 400px; /* Widened query system space */
-        }
+    .tab-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-        .search-input {
-            width: 100%;
-            padding: 12px 20px;
-            border-radius: 30px;
-            border: 1px solid #374151;
-            background: #111827;
-            color: white;
-            font-size: 14px;
-            outline: none;
-            transition: border 0.2s;
-        }
+    .tab-trigger {
+      background: #1F2937;
+      border: 1px solid #374151;
+      color: #D1D5DB;
+      padding: 10px 18px;
+      font-size: 13px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
 
-        .search-input:focus {
-            border-color: var(--safaricom-green);
-        }
+    .tab-trigger:hover {
+      color: var(--pure-white);
+      border-color: var(--safaricom-green);
+      background: #374151;
+    }
 
-        .search-input::placeholder {
-            color: #6B7280;
-        }
+    .tab-trigger.active-panel {
+      background: var(--safaricom-green);
+      color: var(--pure-white);
+      border-color: var(--safaricom-green);
+      box-shadow: 0 0 14px rgba(67, 176, 42, 0.45);
+    }
 
-        /* --- MAIN WORKSPACE --- */
-        main {
-            margin-top: 50px;
-            flex-grow: 1;
-            padding-bottom: 80px;
-            width: 100%;
-        }
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 420px;
+    }
 
-        .workspace-panel {
-            display: none;
-            padding: 30px 2% 60px; /* Reduced horizontal padding */
-            max-width: 100%; /* Overrode the restrictive 1400px constraint to fill pages fully */
-            margin: 0;
-        }
+    .search-input {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 30px;
+      border: 1px solid #374151;
+      background: #111827;
+      color: white;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.2s;
+    }
 
-        .workspace-panel.active-panel {
-            display: block;
-            animation: fadeIn 0.3s ease-in-out;
-        }
+    .search-input:focus {
+      border-color: var(--safaricom-green);
+    }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    .search-input::placeholder {
+      color: #9CA3AF;
+    }
 
-        /* --- HERO BILLBOARD --- */
-        .panel-billboard {
-            background: var(--pure-white);
-            border-radius: 14px;
-            padding: 50px; /* Deep internal dimensions */
-            margin-bottom: 40px;
-            box-shadow: var(--card-shadow);
-            border-top: 6px solid var(--kenyan-red);
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%; /* Expanding horizontal plane */
-        }
+    /* --- MAIN WORKSPACE --- */
+    main {
+      flex-grow: 1;
+      width: 100%;
+      padding-bottom: 60px;
+    }
 
-        .billboard-content {
-            max-width: 65%; /* Allowed text to fill more width space */
-            z-index: 2;
-        }
+    .workspace-panel {
+      display: none;
+      padding: 24px 4% 40px;
+      width: 100%;
+      margin: 0;
+    }
 
-        .panel-billboard h2 {
-            font-size: 3rem; /* Highly striking header scale */
-            font-weight: 900;
-            color: var(--kenyan-black);
-            margin: 0 0 16px 0;
-            text-transform: uppercase;
-            letter-spacing: -1px;
-            line-height: 1.2;
-        }
+    .workspace-panel.active-panel {
+      display: block;
+      animation: fadeIn 0.3s ease-in-out;
+    }
 
-        .panel-billboard p {
-            color: var(--text-secondary);
-            font-size: 1.3rem; /* Amplified content readability */
-            line-height: 1.6;
-            margin: 0;
-        }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-        .billboard-badge {
-            background: rgba(225, 27, 34, 0.1);
-            color: var(--kenyan-red);
-            padding: 8px 18px;
-            border-radius: 25px;
-            font-weight: 800;
-            font-size: 13px;
-            text-transform: uppercase;
-            display: inline-block;
-            margin-bottom: 20px;
-            letter-spacing: 1px;
-        }
+    /* --- HERO BILLBOARD --- */
+    .panel-billboard {
+      background: var(--pure-white);
+      border-radius: 14px;
+      padding: clamp(20px, 4vw, 44px);
+      margin-bottom: 28px;
+      box-shadow: var(--card-shadow);
+      border-top: 6px solid var(--kenyan-red);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      width: 100%;
+    }
 
-        .billboard-graphic {
-            width: 400px; /* Scaled graphic frame width up */
-            height: 220px; /* Scaled graphic frame height up */
-            border-radius: 12px;
-            background-size: cover;
-            background-position: center;
-            border: 2px solid var(--border-color);
-            display: none;
-        }
+    .billboard-content {
+      flex: 1 1 auto;
+      z-index: 2;
+    }
 
-        @media (min-width: 1024px) {
-            .billboard-graphic { display: block; }
-        }
+    .panel-billboard h2 {
+      font-size: clamp(1.5rem, 3.8vw, 2.8rem);
+      font-weight: 900;
+      color: var(--kenyan-black);
+      margin: 0 0 12px 0;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
 
-        /* --- GRID MATRIX & CARDS --- */
-        .grid-matrix {
-            display: grid;
-            /* Auto-fill expands row structures edge-to-edge horizontally */
-            grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); 
-            gap: 35px; /* Enhanced clear paths between matrices */
-            width: 100%;
-        }
+    .panel-billboard p {
+      color: var(--text-secondary);
+      font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+      line-height: 1.6;
+      margin: 0;
+    }
 
-        .forge-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: var(--card-shadow);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            border-top: 5px solid var(--safaricom-green);
-            width: 100%;
-        }
+    .billboard-badge {
+      background: rgba(225, 27, 34, 0.1);
+      color: var(--kenyan-red);
+      padding: 6px 14px;
+      border-radius: 25px;
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
 
-        .forge-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--card-hover-shadow);
-            border-top-color: var(--kenyan-red);
-        }
+    .billboard-graphic {
+      width: 360px;
+      height: 200px;
+      border-radius: 12px;
+      background-size: cover;
+      background-position: center;
+      border: 2px solid var(--border-color);
+      flex-shrink: 0;
+      display: none;
+    }
 
-        .card-header-img {
-            height: 200px; /* Made header card images significantly larger */
-            width: 100%;
-            background-color: #E5E7EB;
-            background-size: cover;
-            background-position: center;
-            position: relative;
-        }
+    @media (min-width: 992px) {
+      .billboard-graphic { display: block; }
+    }
 
-        .card-header-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.7));
-            display: flex;
-            align-items: flex-end;
-            padding: 20px 25px;
-        }
+    /* --- GRID MATRIX & CARDS --- */
+    .grid-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+      gap: 24px;
+      width: 100%;
+    }
 
-        .card-tag {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--pure-white);
-            background: var(--kenyan-black);
-            padding: 6px 14px;
-            border-radius: 5px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-left: 4px solid var(--safaricom-green);
-        }
+    .forge-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-top: 5px solid var(--safaricom-green);
+      width: 100%;
+    }
 
-        .card-body {
-            padding: 35px 35px 20px; /* Expanded description windows */
-            flex-grow: 1;
-        }
+    .forge-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--card-hover-shadow);
+      border-top-color: var(--kenyan-red);
+    }
 
-        .forge-card h3 {
-            font-size: 1.8rem; /* Scaled up module headings */
-            margin: 0 0 16px;
-            font-weight: 800;
-            color: var(--kenyan-black);
-            letter-spacing: -0.5px;
-        }
+    .card-header-img {
+      height: 180px;
+      width: 100%;
+      background-color: #E5E7EB;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
 
-        .forge-card p {
-            color: var(--text-secondary);
-            font-size: 1.1rem; /* Scaled up explanatory text fields */
-            line-height: 1.6;
-            margin-bottom: 25px;
-        }
+    .card-header-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.7));
+      display: flex;
+      align-items: flex-end;
+      padding: 16px 20px;
+    }
 
-        .badge-cluster {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
+    .card-tag {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--pure-white);
+      background: var(--kenyan-black);
+      padding: 5px 12px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      border-left: 4px solid var(--safaricom-green);
+    }
 
-        .spec-badge {
-            font-size: 12px;
-            font-weight: 700;
-            padding: 6px 14px;
-            background: #F3F4F6;
-            color: #374151;
-            border: 1px solid #D1D5DB;
-            border-radius: 25px;
-        }
+    .card-body {
+      padding: 22px 22px 14px;
+      flex-grow: 1;
+    }
 
-        .spec-badge.global-standard {
-            background: rgba(67, 176, 42, 0.1);
-            border-color: var(--safaricom-green);
-            color: var(--safaricom-dark-green);
-        }
+    .forge-card h3 {
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      margin: 0 0 12px;
+      font-weight: 800;
+      color: var(--kenyan-black);
+      letter-spacing: -0.3px;
+    }
 
-        /* --- ACTION TRIGGER BUTTON --- */
-        .card-footer {
-            padding: 20px 35px 35px;
-        }
+    .forge-card p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
 
-        .action-trigger {
-            width: 100%;
-            background: var(--safaricom-green);
-            color: var(--pure-white);
-            padding: 18px; /* Substantially larger activation touchpoint area */
-            text-align: center;
-            font-size: 15px;
-            font-weight: 800;
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-            display: block;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 5px 10px rgba(67, 176, 42, 0.2);
-        }
+    .badge-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
 
-        .forge-card:hover .action-trigger {
-            background: var(--kenyan-red);
-            box-shadow: 0 6px 15px rgba(225, 27, 34, 0.4);
-        }
+    .spec-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      background: #F3F4F6;
+      color: #374151;
+      border: 1px solid #D1D5DB;
+      border-radius: 25px;
+    }
 
-        /* --- FOOTER --- */
-        footer {
-            background: var(--kenyan-black);
-            border-top: 5px solid var(--safaricom-green);
-            padding: 50px 2%; /* Extended to match layout limits */
-            font-size: 14px;
-            color: #9CA3AF;
-            text-align: center;
-            margin-top: auto;
-            width: 100%;
-        }
+    .spec-badge.global-standard {
+      background: rgba(67, 176, 42, 0.1);
+      border-color: var(--safaricom-green);
+      color: var(--safaricom-dark-green);
+    }
 
-        footer strong {
-            color: var(--pure-white);
-        }
+    /* --- ACTION TRIGGER BUTTON --- */
+    .card-footer {
+      padding: 14px 22px 22px;
+    }
 
-        /* --- STABLE RESPONSIVE OVERRIDES --- */
-        @media (max-width: 1024px) {
-            .workspace-tabs-bar {
-                flex-direction: column;
-                gap: 20px;
-                padding: 20px 2%;
-            }
-            .search-box { width: 100%; }
-            body { padding-top: 190px; }
-            .identity-bar { top: 85px; }
-            .workspace-tabs-bar { top: 93px; }
-            .panel-billboard { padding: 30px; }
-            .panel-billboard h2 { font-size: 2.2rem; }
-            .billboard-content { max-width: 100%; }
-            .grid-matrix {
-                grid-template-columns: repeat(auto-fill, minmax(1fr, 1fr));
-            }
-        }
-    </style>
+    .action-trigger {
+      width: 100%;
+      background: var(--safaricom-green);
+      color: var(--pure-white);
+      padding: 14px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      display: block;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 5px 10px rgba(67, 176, 42, 0.2);
+    }
+
+    .forge-card:hover .action-trigger {
+      background: var(--kenyan-red);
+      box-shadow: 0 6px 15px rgba(225, 27, 34, 0.4);
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background: var(--kenyan-black);
+      border-top: 5px solid var(--safaricom-green);
+      padding: 32px 4%;
+      font-size: 14px;
+      color: #9CA3AF;
+      text-align: center;
+      margin-top: auto;
+      width: 100%;
+    }
+
+    footer strong {
+      color: var(--pure-white);
+    }
+
+    /* --- MOBILE & SMALL ANDROID BREAKPOINTS --- */
+    @media (max-width: 768px) {
+      .menu-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      nav.main-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border-color);
+      }
+
+      nav.main-links.open {
+        display: flex;
+      }
+
+      .nav-link {
+        width: 100%;
+        text-align: left;
+      }
+
+      .workspace-tabs-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .tab-group {
+        width: 100%;
+      }
+
+      .tab-trigger {
+        flex: 1 1 calc(50% - 5px);
+        text-align: center;
+        padding: 10px 8px;
+        font-size: 12px;
+      }
+
+      .search-box {
+        max-width: 100%;
+        flex: 1 1 auto;
+      }
+    }
+  </style>
 </head>
 <body>
 
+  <div class="sticky-header-shell">
     <header class="top-nav">
-        <div class="logo-area">
-            <div class="logo-main">UEFI STEM INTEGRATION ENGINE<span class="red-dot">.</span></div>
-        </div>
-        
-        <nav class="main-links">
-            <a href="home.html" class="nav-link">Home</a>
-            <a href="tutor.html" class="nav-link">AI Professor</a>
-            <a href="sl-hub.html" class="nav-link">UEFI Smart Learning</a>
-            <div class="mastery-status"></div>
-        </nav>
+      <div class="logo-area">
+        <div class="logo-main">UEFI STEM INTEGRATION ENGINE<span class="red-dot">.</span></div>
+        <button class="menu-toggle-btn" id="mobileMenuBtn" aria-label="Toggle navigation" onclick="toggleMobileNav()">☰</button>
+      </div>
+      <nav class="main-links" id="mainNavLinks">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="tutor.html" class="nav-link">AI Professor</a>
+        <a href="sl-hub.html" class="nav-link">UEFI Smart Learning</a>
+        <div class="mastery-status"></div>
+      </nav>
     </header>
 
     <div class="identity-bar">
-        <div class="id-black"></div>
-        <div class="id-red"></div>
-        <div class="id-green"></div>
-        <div class="id-white"></div>
+      <div class="id-black"></div>
+      <div class="id-red"></div>
+      <div class="id-green"></div>
+      <div class="id-white"></div>
     </div>
 
     <div class="workspace-tabs-bar">
-        <div class="tab-group">
-            <button class="tab-trigger active-panel" onclick="switchPanel(event, 'grade10-panel')">Grade 10 Pipeline</button>
-            <button class="tab-trigger" onclick="switchPanel(event, 'grade11-panel')">Grade 11 Pipeline</button>
+      <div class="tab-group">
+        <button class="tab-trigger active-panel" onclick="switchPanel(event, 'grade10-panel')">Grade 10 Pipeline</button>
+        <button class="tab-trigger" onclick="switchPanel(event, 'grade11-panel')">Grade 11 Pipeline</button>
+      </div>
+      <div class="search-box">
+        <input type="text" class="search-input" id="courseSearch" placeholder="Search modules, concepts, or topics..." onkeyup="filterCourses()">
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div id="grade10-panel" class="workspace-panel active-panel">
+      <div class="panel-billboard">
+        <div class="billboard-content">
+          <span class="billboard-badge">Foundational Tier</span>
+          <h2>Grade 10 Core STEM Pipeline</h2>
+          <p>Foundational structural frameworks across logic, physical dynamics, biological systems, and circuit electronics designed for early stage technological alignment.</p>
         </div>
-        <div class="search-box">
-            <input type="text" class="search-input" id="courseSearch" placeholder="Search modules, concepts, or topics..." onkeyup="filterCourses()">
+        <div class="billboard-graphic" style="background-image: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80');"></div>
+      </div>
+
+      <div class="grid-matrix" id="grade10-grid">
+        <div class="forge-card course-item" data-title="Essential Mathematics I">
+          <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80');">
+            <div class="card-header-overlay">
+              <span class="card-tag">Grade 10</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Essential Mathematics I</h3>
+            <p>Practical context calculations and mathematical literacy. Focused on ratios, contextual formula usage, metric conversions, and structural map scales.</p>
+            <div class="badge-cluster">
+              <span class="spec-badge global-standard">Estimation &amp; Rounding</span>
+              <span class="spec-badge">Metric Conversions</span>
+              <span class="spec-badge">Scale Drawings</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="course-math10.html?grade=10&type=essential" class="action-trigger">Launch E.MATH I Pod</a>
+          </div>
         </div>
+
+        <div class="forge-card course-item" data-title="Core Mathematics I">
+          <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80');">
+            <div class="card-header-overlay">
+              <span class="card-tag">Grade 10</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Core Mathematics I</h3>
+            <p>Foundational pure mathematics parameters. Covers expression factorization, trinomial expansion, multi-variable linear networks, and introductory hyperbolic/quadratic modeling.</p>
+            <div class="badge-cluster">
+              <span class="spec-badge global-standard">Exponents &amp; Algebra</span>
+              <span class="spec-badge">Simultaneous Equations</span>
+              <span class="spec-badge">Linear &amp; Quadratic Transforms</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="course-math10.html?grade=10&type=core" class="action-trigger">Launch C.MATH I Pod</a>
+          </div>
+        </div>
+
+        <div class="forge-card course-item" data-title="PHYSICS">
+          <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?auto=format&fit=crop&w=600&q=80');">
+            <div class="card-header-overlay">
+              <span class="card-tag">Grade 10</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>PHYSICS</h3>
+            <p>Analysis of physical structures. Quantitative mapping of rectilinear motion, forces, work-energy distributions, and mechanical wave properties.</p>
+            <div class="badge-cluster">
+              <span class="spec-badge global-standard">Kinematics</span>
+              <span class="spec-badge">Newtonian Forces</span>
+              <span class="spec-badge">Wave Mechanics</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="course-physics10.html?grade=10&type=core" class="action-trigger">Launch PHYSICS Pod</a>
+          </div>
+        </div>
+
+        <div class="forge-card course-item" data-title="ELECTRICITY">
+          <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80');">
+            <div class="card-header-overlay">
+              <span class="card-tag">Grade 10</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>ELECTRICITY</h3>
+            <p>Initial exploration of electrostatics, charge distribution, electric fields, and basic direct current (DC) circuit parameters using Ohm's Law.</p>
+            <div class="badge-cluster">
+              <span class="spec-badge global-standard">Electrostatics</span>
+              <span class="spec-badge">Ohm's Law</span>
+              <span class="spec-badge">DC Resistors</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="course-electricity.html?grade=10&type=core" class="action-trigger">Launch ELECTRICITY Pod</a>
+          </div>
+        </div>
+
+        <div class="forge-card course-item" data-title="BIOLOGY">
+          <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=600&q=80');">
+            <div class="card-header-overlay">
+              <span class="card-tag">Grade 10</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>BIOLOGY</h3>
+            <p>Microscopic biological engineering frameworks. Investigating cellular structures, organelle processing, biomolecules, and evolutionary taxonomic sorting.</p>
+            <div class="badge-cluster">
+              <span class="spec-badge global-standard">Cell Structure</span>
+              <span class="spec-badge">Biomolecules</span>
+              <span class="spec-badge">Classification Nodes</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="course-biology10.html?grade=10&type=core" class="action-trigger">Launch BIOLOGY Pod</a>
+          </div>
+        </div>
+
+        <div class="forge-card course-item" data-title="CHEMISTRY">
+          <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?auto=format&fit=crop&w=600&q=80');">
+            <div class="card-header-overlay">
+              <span class="card-tag">Grade 10</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>CHEMISTRY</h3>
+            <p>Chemical engineering frameworks. Investigating cellular structures, organelle processing, biomolecules, and evolutionary taxonomic sorting.</p>
+            <div class="badge-cluster">
+              <span class="spec-badge global-standard">Cell Structure</span>
+              <span class="spec-badge">Organic Chemistry</span>
+              <span class="spec-badge">Bonding and Energy levels</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="course-chemistry10.html?grade=10&type=core" class="action-trigger">Launch CHEMISTRY Pod</a>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <main>
+    <div id="grade11-panel" class="workspace-panel">
+      <div class="panel-billboard" style="border-top-color: var(--safaricom-dark-green);">
+        <div class="billboard-content">
+          <span class="billboard-badge" style="background: rgba(67, 176, 42, 0.15); color: var(--safaricom-dark-green);">Advanced Tier</span>
+          <h2>Grade 11 Core STEM Pipeline</h2>
+          <p>Advanced cross-mapped disciplines optimizing pure functional analysis, multi-stage circuitry, and high-frequency genomic mechanics.</p>
+        </div>
+        <div class="billboard-graphic" style="background-image: url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80');"></div>
+      </div>
 
-        <div id="grade10-panel" class="workspace-panel active-panel">
-            <div class="panel-billboard">
-                <div class="billboard-content">
-                    <span class="billboard-badge">Foundational Tier</span>
-                    <h2>Grade 10 Core STEM Pipeline</h2>
-                    <p>Foundational structural frameworks across logic, physical dynamics, biological systems, and circuit electronics designed for early stage technological alignment.</p>
-                </div>
-                <div class="billboard-graphic" style="background-image: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80');"></div>
+      <div class="grid-matrix" id="grade11-grid">
+        <div class="forge-card course-item" data-title="ESSENTIAL MATH II">
+          <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80');">
+            <div class="card-header-overlay">
+              <span class="card-tag">Grade 11</span>
             </div>
-
-            <div class="grid-matrix" id="grade10-grid">
-                
-                <div class="forge-card course-item" data-title="Essential Mathematics I">
-                    <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80');">
-                        <div class="card-header-overlay">
-                            <span class="card-tag">Grade 10</span>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <h3>Essential Mathematics I</h3>
-                        <p>Practical context calculations and mathematical literacy. Focused on ratios, contextual formula usage, metric conversions, and structural map scales.</p>
-                        <div class="badge-cluster">
-                            <span class="spec-badge global-standard">Estimation & Rounding</span>
-                            <span class="spec-badge">Metric Conversions</span>
-                            <span class="spec-badge">Scale Drawings</span>
-                        </div>
-                    </div>
-                    <div class="card-footer">
-                        <a href="course-math10.html?grade=10&type=essential" class="action-trigger">Launch E.MATH I Pod</a>
-                    </div>
-                </div>
-
-                <div class="forge-card course-item" data-title="Core Mathematics I">
-                    <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80');">
-                        <div class="card-header-overlay">
-                            <span class="card-tag">Grade 10</span>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <h3>Core Mathematics I</h3>
-                        <p>Foundational pure mathematics parameters. Covers expression factorization, trinomial expansion, multi-variable linear networks, and introductory hyperbolic/quadratic modeling.</p>
-                        <div class="badge-cluster">
-                            <span class="spec-badge global-standard">Exponents & Algebra</span>
-                            <span class="spec-badge">Simultaneous Equations</span>
-                            <span class="spec-badge">Linear & Quadratic Transforms</span>
-                        </div>
-                    </div>
-                    <div class="card-footer">
-                        <a href="course-math10.html?grade=10&type=core" class="action-trigger">Launch C.MATH I Pod</a>
-                    </div>
-                </div>
-
-                <div class="forge-card course-item" data-title="PHYSICS">
-                    <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?auto=format&fit=crop&w=600&q=80');">
-                        <div class="card-header-overlay">
-                            <span class="card-tag">Grade 10</span>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <h3>PHYSICS</h3>
-                        <p>Analysis of physical structures. Quantitative mapping of rectilinear motion, forces, work-energy distributions, and mechanical wave properties.</p>
-                        <div class="badge-cluster">
-                            <span class="spec-badge global-standard">Kinematics</span>
-                            <span class="spec-badge">Newtonian Forces</span>
-                            <span class="spec-badge">Wave Mechanics</span>
-                        </div>
-                    </div>
-                    <div class="card-footer">
-                        <a href="course-physics10.html?grade=10&type=core" class="action-trigger">Launch PHYSICS Pod</a>
-                    </div>
-                </div>
-
-                <div class="forge-card course-item" data-title="ELECTRICITY">
-                    <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80');">
-                        <div class="card-header-overlay">
-                            <span class="card-tag">Grade 10</span>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <h3>ELECTRICITY</h3>
-                        <p>Initial exploration of electrostatics, charge distribution, electric fields, and basic direct current (DC) circuit parameters using Ohm's Law.</p>
-                        <div class="badge-cluster">
-                            <span class="spec-badge global-standard">Electrostatics</span>
-                            <span class="spec-badge">Ohm's Law</span>
-                            <span class="spec-badge">DC Resistors</span>
-                        </div>
-                    </div>
-                    <div class="card-footer">
-                        <a href="course-electricity.html?grade=10&type=core" class="action-trigger">Launch ELECTRICITY Pod</a>
-                    </div>
-                </div>
-
-                <div class="forge-card course-item" data-title="BIOLOGY">
-                    <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=600&q=80');">
-                        <div class="card-header-overlay">
-                            <span class="card-tag">Grade 10</span>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <h3>BIOLOGY</h3>
-                        <p>Microscopic biological engineering frameworks. Investigating cellular structures, organelle processing, biomolecules, and evolutionary taxonomic sorting.</p>
-                        <div class="badge-cluster">
-                            <span class="spec-badge global-standard">Cell Structure</span>
-                            <span class="spec-badge">Biomolecules</span>
-                            <span class="spec-badge">Classification Nodes</span>
-                        </div>
-                    </div>
-                    <div class="card-footer">
-                        <a href="course-biology10.html?grade=10&type=core" class="action-trigger">Launch BIOLOGY Pod</a>
-                    </div>
-                </div>
-
-                <div class="forge-card course-item" data-title="CHEMISTRY">
-                    <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?auto=format&fit=crop&w=600&q=80');">
-                        <div class="card-header-overlay">
-                            <span class="card-tag">Grade 10</span>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <h3>CHEMISTRY</h3>
-                        <p>Chemical engineering frameworks. Investigating cellular structures, organelle processing, biomolecules, and evolutionary taxonomic sorting.</p>
-                        <div class="badge-cluster">
-                            <span class="spec-badge global-standard">Cell Structure</span>
-                            <span class="spec-badge">Organic Chemistry</span>
-                            <span class="spec-badge">Bonding and Engery levels</span>
-                        </div>
-                    </div>
-                    <div class="card-footer">
-                        <a href="course-chemistry10.html?grade=10&type=core" class="action-trigger">Launch CHEMISTRY Pod</a>
-                    </div>
-                </div>
-
+          </div>
+          <div class="card-body">
+            <h3>ESSENTIAL MATH II</h3>
+            <p>Advanced application logic. Structuring operational budgets, real-world tax computations, data handling metrics, probability intervals, and basic pattern mapping.</p>
+            <div class="badge-cluster">
+              <span class="spec-badge global-standard">Finance &amp; Tax</span>
+              <span class="spec-badge">Data Handling</span>
+              <span class="spec-badge">Linear Slopes</span>
             </div>
+          </div>
+          <div class="card-footer">
+            <a href="course-math11.html?grade=11&type=essential" class="action-trigger">Launch E.MATH II Pod</a>
+          </div>
         </div>
 
-
-        <div id="grade11-panel" class="workspace-panel">
-            <div class="panel-billboard" style="border-top-color: var(--safaricom-dark-green);">
-                <div class="billboard-content">
-                    <span class="billboard-badge" style="background: rgba(67, 176, 42, 0.15); color: var(--safaricom-dark-green);">Advanced Tier</span>
-                    <h2>Grade 11 Core STEM Pipeline</h2>
-                    <p>Advanced cross-mapped disciplines optimizing pure functional analysis, multi-stage circuitry, and high-frequency genomic mechanics.</p>
-                </div>
-                <div class="billboard-graphic" style="background-image: url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="forge-card course-item" data-title="CORE MATH II">
+          <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80');">
+            <div class="card-header-overlay">
+              <span class="card-tag">Grade 11</span>
             </div>
-
-            <div class="grid-matrix" id="grade11-grid">
-                
-                <div class="forge-card course-item" data-title="ESSENTIAL MATH II">
-                    <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80');">
-                        <div class="card-header-overlay">
-                            <span class="card-tag">Grade 11</span>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <h3>ESSENTIAL MATH II</h3>
-                        <p>Advanced application logic. Structuring operational budgets, real-world tax computations, data handling metrics, probability intervals, and basic pattern mapping.</p>
-                        <div class="badge-cluster">
-                            <span class="spec-badge global-standard">Finance & Tax</span>
-                            <span class="spec-badge">Data Handling</span>
-                            <span class="spec-badge">Linear Slopes</span>
-                        </div>
-                    </div>
-                    <div class="card-footer">
-                        <a href="course-math11.html?grade=11&type=essential" class="action-trigger">Launch E.MATH II Pod</a>
-                    </div>
-                </div>
-
-                <div class="forge-card course-item" data-title="CORE MATH II">
-                    <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80');">
-                        <div class="card-header-overlay">
-                            <span class="card-tag">Grade 11</span>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <h3>CORE MATH II</h3>
-                        <p>Intermediate functional geometry and processing models. Structural reduction formulae, analytical distance matrices, circle equations, and arithmetic/geometric sequences.</p>
-                        <div class="badge-cluster">
-                            <span class="spec-badge global-standard">Trigonometric Identities</span>
-                            <span class="spec-badge">Analytical Geometry</span>
-                            <span class="spec-badge">Sequences & Series</span>
-                        </div>
-                    </div>
-                    <div class="card-footer">
-                        <a href="course-math11.html?grade=11&type=core" class="action-trigger">Launch C.MATH II Pod</a>
-                    </div>
-                </div>
-
-                <div class="forge-card course-item" data-title="PHYSICS II">
-                    <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80');">
-                        <div class="card-header-overlay">
-                            <span class="card-tag">Grade 11</span>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <h3>PHYSICS II</h3>
-                        <p>Analytical quantification of heat distribution, thermodynamic laws, gravitational potentials, and macroscopic vector field systems.</p>
-                        <div class="badge-cluster">
-                            <span class="spec-badge global-standard">Thermodynamics</span>
-                            <span class="spec-badge">Vector Fields</span>
-                            <span class="spec-badge">Ideal Gas Laws</span>
-                        </div>
-                    </div>
-                    <div class="card-footer">
-                        <a href="course-physics11.html?grade=10&type=core" class="action-trigger">Launch PHYSICS Pod</a>
-                    </div>
-                </div>
-
-                <div class="forge-card course-item" data-title="ELECTRICITY II">
-                    <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80');">
-                        <div class="card-header-overlay">
-                            <span class="card-tag">Grade 11</span>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <h3>ELECTRICITY II</h3>
-                        <p>Advanced circuit logic optimization. Investigating electromagnetic induction, Faraday's mechanics, Kirchhoff's network rules, and alternating current (AC) basics.</p>
-                        <div class="badge-cluster">
-                            <span class="spec-badge global-standard">Induction</span>
-                            <span class="spec-badge">Kirchhoff's Laws</span>
-                            <span class="spec-badge">Network Topology</span>
-                        </div>
-                    </div>
-                    <div class="card-footer">
-                        <a href="course-electricty11.html?grade=10&type=core" class="action-trigger">Launch ELECTRICITY Pod</a>
-                    </div>
-                </div>
-
-                <div class="forge-card course-item" data-title="BIOLOGY II">
-                    <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=600&q=80');">
-                        <div class="card-header-overlay">
-                            <span class="card-tag">Grade 11</span>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <h3>BIOLOGY II</h3>
-                        <p>Deep-dive biological processes tracking cellular replication mechanics, DNA transcription, Mendelian genomic matrices, and metabolic energy processing.</p>
-                        <div class="badge-cluster">
-                            <span class="spec-badge global-standard">Genomics</span>
-                            <span class="spec-badge">Metabolism</span>
-                            <span class="spec-badge">Inheritance Frameworks</span>
-                        </div>
-                    </div>
-                    <div class="card-footer">
-                        <a href="course-biology11.html?grade=10&type=core" class="action-trigger">Launch BIOLOGY Pod</a>
-                    </div>
-                </div>
-
-                <div class="forge-card course-item" data-title="CHEMISTRY">
-                    <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=600&q=80');">
-                        <div class="card-header-overlay">
-                            <span class="card-tag">Grade 11</span>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <h3>CHEMISTRY</h3>
-                        <p>Advanced circuit logic optimization. Investigating electromagnetic induction, Faraday's mechanics, Kirchhoff's network rules, and alternating current (AC) basics.</p>
-                        <div class="badge-cluster">
-                            <span class="spec-badge global-standard">Induction</span>
-                            <span class="spec-badge">Kirchhoff's Laws</span>
-                            <span class="spec-badge">Network Topology</span>
-                        </div>
-                    </div>
-                    <div class="card-footer">
-                        <a href="course-chemistry11.html?grade=10&type=core" class="action-trigger">Launch CHEMISTRY Pod</a>
-                    </div>
-                </div>
-
+          </div>
+          <div class="card-body">
+            <h3>CORE MATH II</h3>
+            <p>Intermediate functional geometry and processing models. Structural reduction formulae, analytical distance matrices, circle equations, and arithmetic/geometric sequences.</p>
+            <div class="badge-cluster">
+              <span class="spec-badge global-standard">Trigonometric Identities</span>
+              <span class="spec-badge">Analytical Geometry</span>
+              <span class="spec-badge">Sequences &amp; Series</span>
             </div>
+          </div>
+          <div class="card-footer">
+            <a href="course-math11.html?grade=11&type=core" class="action-trigger">Launch C.MATH II Pod</a>
+          </div>
         </div>
 
-    </main>
+        <div class="forge-card course-item" data-title="PHYSICS II">
+          <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80');">
+            <div class="card-header-overlay">
+              <span class="card-tag">Grade 11</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>PHYSICS II</h3>
+            <p>Analytical quantification of heat distribution, thermodynamic laws, gravitational potentials, and macroscopic vector field systems.</p>
+            <div class="badge-cluster">
+              <span class="spec-badge global-standard">Thermodynamics</span>
+              <span class="spec-badge">Vector Fields</span>
+              <span class="spec-badge">Ideal Gas Laws</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="course-physics11.html?grade=11&type=core" class="action-trigger">Launch PHYSICS Pod</a>
+          </div>
+        </div>
 
-    <footer>
-        <div>&copy; 2026 <strong>UEFI Systems Institute Core Forge</strong>. Focused strictly on Pure STEM Pipelines. All Rights Reserved.</div>
-    </footer>
+        <div class="forge-card course-item" data-title="ELECTRICITY II">
+          <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80');">
+            <div class="card-header-overlay">
+              <span class="card-tag">Grade 11</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>ELECTRICITY II</h3>
+            <p>Advanced circuit logic optimization. Investigating electromagnetic induction, Faraday's mechanics, Kirchhoff's network rules, and alternating current (AC) basics.</p>
+            <div class="badge-cluster">
+              <span class="spec-badge global-standard">Induction</span>
+              <span class="spec-badge">Kirchhoff's Laws</span>
+              <span class="spec-badge">Network Topology</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="course-electricty11.html?grade=11&type=core" class="action-trigger">Launch ELECTRICITY Pod</a>
+          </div>
+        </div>
 
-    <script>
-        // Tab switching logic
-        function switchPanel(event, panelId) {
-            const triggers = document.querySelectorAll('.tab-trigger');
-            triggers.forEach(trigger => trigger.classList.remove('active-panel'));
+        <div class="forge-card course-item" data-title="BIOLOGY II">
+          <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=600&q=80');">
+            <div class="card-header-overlay">
+              <span class="card-tag">Grade 11</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>BIOLOGY II</h3>
+            <p>Deep-dive biological processes tracking cellular replication mechanics, DNA transcription, Mendelian genomic matrices, and metabolic energy processing.</p>
+            <div class="badge-cluster">
+              <span class="spec-badge global-standard">Genomics</span>
+              <span class="spec-badge">Metabolism</span>
+              <span class="spec-badge">Inheritance Frameworks</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="course-biology11.html?grade=11&type=core" class="action-trigger">Launch BIOLOGY Pod</a>
+          </div>
+        </div>
 
-            const panels = document.querySelectorAll('.workspace-panel');
-            panels.forEach(panel => panel.classList.remove('active-panel'));
+        <div class="forge-card course-item" data-title="CHEMISTRY">
+          <div class="card-header-img" style="background-image: url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=600&q=80');">
+            <div class="card-header-overlay">
+              <span class="card-tag">Grade 11</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>CHEMISTRY</h3>
+            <p>Advanced circuit logic optimization. Investigating electromagnetic induction, Faraday's mechanics, Kirchhoff's network rules, and alternating current (AC) basics.</p>
+            <div class="badge-cluster">
+              <span class="spec-badge global-standard">Induction</span>
+              <span class="spec-badge">Kirchhoff's Laws</span>
+              <span class="spec-badge">Network Topology</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="course-chemistry11.html?grade=11&type=core" class="action-trigger">Launch CHEMISTRY Pod</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
 
-            event.currentTarget.classList.add('active-panel');
-            document.getElementById(panelId).classList.add('active-panel');
+  <footer>
+    <div>&copy; 2026 <strong>UEFI Systems Institute Core Forge</strong>. Focused strictly on Pure STEM Pipelines. All Rights Reserved.</div>
+  </footer>
+
+  <script>
+    // Mobile navigation drawer toggle
+    function toggleMobileNav() {
+      const nav = document.getElementById('mainNavLinks');
+      nav.classList.toggle('open');
+    }
+
+    // Tab switching logic
+    function switchPanel(event, panelId) {
+      const triggers = document.querySelectorAll('.tab-trigger');
+      triggers.forEach(trigger => trigger.classList.remove('active-panel'));
+
+      const panels = document.querySelectorAll('.workspace-panel');
+      panels.forEach(panel => panel.classList.remove('active-panel'));
+
+      event.currentTarget.classList.add('active-panel');
+      document.getElementById(panelId).classList.add('active-panel');
+      filterCourses();
+    }
+
+    // Live filtration search tool
+    function filterCourses() {
+      const searchInput = document.getElementById('courseSearch').value.toLowerCase();
+      const activePanel = document.querySelector('.workspace-panel.active-panel');
+      const cards = activePanel.querySelectorAll('.course-item');
+
+      cards.forEach(card => {
+        const title = card.getAttribute('data-title').toLowerCase();
+        const description = card.querySelector('.card-body p').textContent.toLowerCase();
+        if (title.includes(searchInput) || description.includes(searchInput)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
         }
-
-        // Live filtration search tool
-        function filterCourses() {
-            const searchInput = document.getElementById('courseSearch').value.toLowerCase();
-            const activePanel = document.querySelector('.workspace-panel.active-panel');
-            const cards = activePanel.querySelectorAll('.course-item');
-
-            cards.forEach(card => {
-                const title = card.getAttribute('data-title').toLowerCase();
-                const description = card.querySelector('.card-body p').textContent.toLowerCase();
-                
-                if (title.includes(searchInput) || description.includes(searchInput)) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-    </script>
+      });
+    }
+  </script>
 </body>
 </html>
