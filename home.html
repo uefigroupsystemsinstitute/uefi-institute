@@ -2,12 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B0E14">
 <title>UEFI Global // Empowering Africa's Technological Future</title>
 <style>
-/* ==========================================================================
-   1. SYSTEM VARIABLES & DESIGN SYSTEM (SAFARICOM VIBRANCY)
-   ========================================================================== */
+/*
+========================================================================
+1. SYSTEM VARIABLES & DESIGN SYSTEM (SAFARICOM VIBRANCY)
+========================================================================
+*/
 :root {
   --safaricom-green: #00A859;
   --safaricom-green-light: #00E676;
@@ -39,14 +42,20 @@
   --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ==========================================================================
-   2. GLOBAL RESETS & BASE STYLING
-   ========================================================================== */
+/*
+========================================================================
+2. GLOBAL RESETS & BASE STYLING
+========================================================================
+*/
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -54,21 +63,32 @@ body {
   background-color: var(--obsidian-black);
   color: var(--crisp-white);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgba(0, 168, 89, 0.2);
+}
+
+a,
+button,
+.dot-item,
+.video-hole {
+  touch-action: manipulation;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--obsidian-black);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--safaricom-green-dark);
   border-radius: var(--radius-full);
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--safaricom-green);
 }
@@ -78,9 +98,11 @@ a {
   color: inherit;
   transition: all var(--transition-fast);
 }
+
 ul {
   list-style: none;
 }
+
 img {
   max-width: 100%;
   height: auto;
@@ -122,6 +144,7 @@ img {
   align-items: center;
   justify-content: center;
   gap: 10px;
+  min-height: 44px;
   padding: 1rem 2.2rem;
   border-radius: var(--radius-md);
   font-family: var(--font-main);
@@ -170,13 +193,16 @@ img {
   color: var(--safaricom-green-light);
 }
 
-/* ==========================================================================
-   3. SAFARICOM-STYLE TOP EMERGENCY / SYSTEM ANNOUNCEMENT BAR
-   ========================================================================== */
+/*
+========================================================================
+3. SAFARICOM-STYLE TOP EMERGENCY / SYSTEM ANNOUNCEMENT BAR
+========================================================================
+*/
 .top-announce-bar {
   background: linear-gradient(90deg, var(--kenya-red-dark), var(--obsidian-black), var(--safaricom-green-dark));
   color: var(--crisp-white);
   padding: 8px 0;
+  padding-top: calc(8px + env(safe-area-inset-top, 0px));
   font-size: 0.85rem;
   border-bottom: 1px solid var(--border-glass);
   position: relative;
@@ -187,6 +213,7 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
 }
 
 .announce-ticker {
@@ -199,6 +226,7 @@ img {
 .pulse-dot {
   width: 8px;
   height: 8px;
+  flex-shrink: 0;
   background-color: var(--safaricom-green-light);
   border-radius: 50%;
   box-shadow: 0 0 10px var(--safaricom-green-light);
@@ -220,15 +248,18 @@ img {
   color: var(--slate-gray);
   font-size: 0.8rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .top-links a:hover {
   color: var(--safaricom-green-light);
 }
 
-/* ==========================================================================
-   4. MAIN NAVIGATION (EXPERT UI - SAFARICOM STYLE - NO GOOGLE BADGE)
-   ========================================================================== */
+/*
+========================================================================
+4. MAIN NAVIGATION (EXPERT UI - SAFARICOM STYLE - NO GOOGLE BADGE)
+========================================================================
+*/
 header.main-header {
   position: sticky;
   top: 0;
@@ -348,6 +379,7 @@ nav.nav-menu a:hover {
   background: var(--obsidian-card);
   border: 1px solid var(--border-glass);
   color: var(--slate-gray);
+  min-height: 44px;
   padding: 10px 16px;
   border-radius: var(--radius-full);
   font-size: 0.85rem;
@@ -370,18 +402,22 @@ nav.nav-menu a:hover {
   border: 1px solid var(--border-glass);
   color: var(--crisp-white);
   font-size: 1.4rem;
+  min-width: 44px;
+  min-height: 44px;
   padding: 8px 14px;
   border-radius: var(--radius-sm);
   cursor: pointer;
   line-height: 1;
 }
 
-/* ==========================================================================
-   5. DYNAMIC SAFARICOM-STYLE HERO CAROUSEL / SLIDER
-   ========================================================================== */
+/*
+========================================================================
+5. DYNAMIC SAFARICOM-STYLE HERO CAROUSEL / SLIDER
+========================================================================
+*/
 .hero-section {
   position: relative;
-  min-height: 88vh;
+  min-height: 88svh;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -443,7 +479,7 @@ nav.nav-menu a:hover {
 }
 
 .hero-title {
-  font-size: 4.2rem;
+  font-size: clamp(2.2rem, 4.5vw, 4.2rem);
   font-weight: 900;
   line-height: 1.08;
   margin-bottom: 1.5rem;
@@ -462,7 +498,7 @@ nav.nav-menu a:hover {
 }
 
 .hero-description {
-  font-size: 1.25rem;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
   color: var(--slate-light);
   margin-bottom: 2.5rem;
   max-width: 750px;
@@ -489,6 +525,7 @@ nav.nav-menu a:hover {
   border-radius: var(--radius-full);
   border: 1px solid var(--border-glass);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .nav-arrow {
@@ -497,8 +534,8 @@ nav.nav-menu a:hover {
   color: var(--crisp-white);
   font-size: 1.5rem;
   cursor: pointer;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -514,6 +551,7 @@ nav.nav-menu a:hover {
 .dots-container {
   display: flex;
   gap: 10px;
+  align-items: center;
 }
 
 .dot-item {
@@ -532,9 +570,11 @@ nav.nav-menu a:hover {
   box-shadow: 0 0 10px var(--safaricom-green-light);
 }
 
-/* ==========================================================================
-   6. SAFARICOM-STYLE METRIC HIGHLIGHTS STRIP
-   ========================================================================== */
+/*
+========================================================================
+6. SAFARICOM-STYLE METRIC HIGHLIGHTS STRIP
+========================================================================
+*/
 .metric-strip {
   background: var(--obsidian-surface);
   border-top: 1px solid var(--border-glass);
@@ -546,7 +586,7 @@ nav.nav-menu a:hover {
 
 .metrics-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2rem;
 }
 
@@ -568,7 +608,7 @@ nav.nav-menu a:hover {
 }
 
 .metric-number {
-  font-size: 3.2rem;
+  font-size: clamp(2.2rem, 3.2vw, 3.2rem);
   font-weight: 900;
   color: var(--safaricom-green-light);
   line-height: 1;
@@ -594,9 +634,11 @@ nav.nav-menu a:hover {
   color: var(--slate-gray);
 }
 
-/* ==========================================================================
-   7. INTRODUCTORY SECTION: WHAT IS UEFI GLOBAL?
-   ========================================================================== */
+/*
+========================================================================
+7. INTRODUCTORY SECTION: WHAT IS UEFI GLOBAL?
+========================================================================
+*/
 .intro-section {
   padding: 8rem 0;
   background: var(--obsidian-black);
@@ -605,13 +647,13 @@ nav.nav-menu a:hover {
 
 .intro-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 5rem;
   align-items: center;
 }
 
 .intro-text-block h2 {
-  font-size: 3rem;
+  font-size: clamp(2rem, 3.2vw, 3rem);
   font-weight: 900;
   line-height: 1.15;
   margin-bottom: 1.8rem;
@@ -628,7 +670,7 @@ nav.nav-menu a:hover {
 .feature-check-list {
   margin-top: 2rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.2rem;
 }
 
@@ -681,6 +723,7 @@ nav.nav-menu a:hover {
   right: 30px;
   background: rgba(18, 24, 36, 0.9);
   backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
   border: 1px solid var(--safaricom-green);
   padding: 1.8rem;
   border-radius: var(--radius-md);
@@ -692,9 +735,11 @@ nav.nav-menu a:hover {
   margin-bottom: 0.4rem;
 }
 
-/* ==========================================================================
-   8. EMPIRICAL SOCIETAL GROUNDING // NAROK PROTOCOL
-   ========================================================================== */
+/*
+========================================================================
+8. EMPIRICAL SOCIETAL GROUNDING // NAROK PROTOCOL
+========================================================================
+*/
 .narok-section {
   padding: 8rem 0;
   background: var(--obsidian-surface);
@@ -709,7 +754,7 @@ nav.nav-menu a:hover {
 }
 
 .section-header-center h2 {
-  font-size: 3.2rem;
+  font-size: clamp(2.1rem, 3.5vw, 3.2rem);
   font-weight: 900;
   text-transform: uppercase;
   margin-bottom: 1.2rem;
@@ -723,7 +768,7 @@ nav.nav-menu a:hover {
 
 .narok-cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.5rem;
 }
 
@@ -754,7 +799,7 @@ nav.nav-menu a:hover {
 }
 
 .stat-huge {
-  font-size: 4.5rem;
+  font-size: clamp(3.2rem, 4.5vw, 4.5rem);
   font-weight: 900;
   line-height: 1;
   margin-bottom: 1rem;
@@ -794,9 +839,11 @@ nav.nav-menu a:hover {
   border-color: var(--kenya-red);
 }
 
-/* ==========================================================================
-   9. DUAL CURRICULUM ARCHITECTURE (CBE & IB EXPLORER)
-   ========================================================================== */
+/*
+========================================================================
+9. DUAL CURRICULUM ARCHITECTURE (CBE & IB EXPLORER)
+========================================================================
+*/
 .curriculum-section {
   padding: 8rem 0;
   background: var(--obsidian-black);
@@ -805,6 +852,7 @@ nav.nav-menu a:hover {
 .curriculum-tab-nav {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 1.5rem;
   margin-bottom: 4rem;
 }
@@ -813,6 +861,7 @@ nav.nav-menu a:hover {
   background: var(--obsidian-card);
   border: 1px solid var(--border-glass);
   color: var(--slate-gray);
+  min-height: 48px;
   padding: 1.2rem 2.8rem;
   border-radius: var(--radius-full);
   font-size: 1.1rem;
@@ -835,14 +884,14 @@ nav.nav-menu a:hover {
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-lg);
   padding: 4rem;
-  animation: fadeln 0.5s ease forwards;
+  animation: fadeIn 0.5s ease forwards;
 }
 
 .curriculum-content-pane.active {
   display: block;
 }
 
-@keyframes fadeln {
+@keyframes fadeIn {
   from { opacity: 0; transform: translateY(15px); }
   to { opacity: 1; transform: translateY(0); }
 }
@@ -855,7 +904,7 @@ nav.nav-menu a:hover {
 }
 
 .pane-details h3 {
-  font-size: 2.5rem;
+  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
   font-weight: 900;
   margin-bottom: 1.5rem;
   color: var(--safaricom-green-light);
@@ -870,7 +919,7 @@ nav.nav-menu a:hover {
 
 .curriculum-feature-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
 }
 
@@ -900,9 +949,11 @@ nav.nav-menu a:hover {
   border: 1px solid var(--border-glass);
 }
 
-/* ==========================================================================
-   10. INITIATIVES & CORE PILLARS GRID
-   ========================================================================== */
+/*
+========================================================================
+10. INITIATIVES & CORE PILLARS GRID
+========================================================================
+*/
 .initiatives-section {
   padding: 8rem 0;
   background: var(--obsidian-surface);
@@ -911,7 +962,7 @@ nav.nav-menu a:hover {
 
 .pillars-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2rem;
 }
 
@@ -942,6 +993,7 @@ nav.nav-menu a:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top;
   transition: transform 0.5s ease;
 }
 
@@ -982,17 +1034,19 @@ nav.nav-menu a:hover {
 }
 
 /* Specific Color Accents for Initiatives */
-.pillar-card.anthonina h3 { color: #FF69B4; }
+.pillar-card.anthonina h3,
 .pillar-card.anthonina .pillar-action-link { color: #FF69B4; }
-.pillar-card.alal h3 { color: #38BDF8; }
+.pillar-card.alal h3,
 .pillar-card.alal .pillar-action-link { color: #38BDF8; }
 .pillar-card.cyber h3 { color: var(--safaricom-green-light); }
-.pillar-card.quant h3 { color: #F59E0B; }
+.pillar-card.quant h3,
 .pillar-card.quant .pillar-action-link { color: #F59E0B; }
 
-/* ==========================================================================
-   11. INTERACTIVE CROSS-SUBSIDIZATION STRATEGY & VIDEO CUTOUT
-   ========================================================================== */
+/*
+========================================================================
+11. INTERACTIVE CROSS-SUBSIDIZATION STRATEGY & VIDEO CUTOUT
+========================================================================
+*/
 .strategy-section {
   padding: 8rem 0;
   background: var(--obsidian-black);
@@ -1008,13 +1062,13 @@ nav.nav-menu a:hover {
 
 .strategy-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 5rem;
   align-items: center;
 }
 
 .strategy-info h2 {
-  font-size: 3rem;
+  font-size: clamp(2rem, 3.2vw, 3rem);
   font-weight: 900;
   line-height: 1.15;
   margin-bottom: 1.5rem;
@@ -1027,9 +1081,9 @@ nav.nav-menu a:hover {
   margin-bottom: 2rem;
 }
 
-/* ----------------------------------------------------
-   NEW VIDEO HOLE/CUTOUT STYLES 
-   ---------------------------------------------------- */
+/*
+NEW VIDEO HOLE/CUTOUT STYLES
+*/
 .wall-cutout-container {
   width: 100%;
   display: flex;
@@ -1077,8 +1131,8 @@ nav.nav-menu a:hover {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%);
-  box-shadow: inset 0 0 30px rgba(0,0,0,0.9);
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.8) 100%);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9);
 }
 
 .glowing-play-btn {
@@ -1091,7 +1145,7 @@ nav.nav-menu a:hover {
   align-items: center;
   justify-content: center;
   box-shadow: 0 0 25px rgba(0, 168, 89, 0.8),
-              inset 0 2px 4px rgba(255,255,255,0.4);
+              inset 0 2px 4px rgba(255, 255, 255, 0.4);
   transition: transform 0.3s ease, background 0.3s ease;
 }
 
@@ -1112,7 +1166,7 @@ nav.nav-menu a:hover {
   font-weight: 700;
   letter-spacing: 2px;
   color: #fff;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 }
 
 .video-hole iframe {
@@ -1121,10 +1175,11 @@ nav.nav-menu a:hover {
   border: none;
 }
 
-
-/* ==========================================================================
-   12. INSTITUTIONAL ALLIANCES & PARTNER NODES
-   ========================================================================== */
+/*
+========================================================================
+12. INSTITUTIONAL ALLIANCES & PARTNER NODES
+========================================================================
+*/
 .partners-section {
   padding: 6rem 0;
   background: var(--obsidian-surface);
@@ -1133,7 +1188,7 @@ nav.nav-menu a:hover {
 }
 
 .partners-section h2 {
-  font-size: 2rem;
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
   font-weight: 900;
   margin-bottom: 3.5rem;
   text-transform: uppercase;
@@ -1154,7 +1209,7 @@ nav.nav-menu a:hover {
   gap: 1rem;
   opacity: 0.75;
   transition: all var(--transition-fast);
-  text-decoration: none; /* added for cleaner links */
+  text-decoration: none;
 }
 
 .partner-node:hover {
@@ -1194,13 +1249,16 @@ nav.nav-menu a:hover {
   color: var(--crisp-white);
 }
 
-/* ==========================================================================
-   13. SAFARICOM-INSPIRED MEGA FOOTER
-   ========================================================================== */
+/*
+========================================================================
+13. SAFARICOM-INSPIRED MEGA FOOTER
+========================================================================
+*/
 footer.main-footer {
   background: #06080C;
   border-top: 3px solid var(--safaricom-green);
   padding: 6rem 0 2rem 0;
+  padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
   position: relative;
 }
 
@@ -1222,7 +1280,7 @@ footer.main-footer {
   color: var(--safaricom-green);
 }
 
-.footer-brand p{
+.footer-brand p {
   color: var(--slate-gray);
   font-size: 0.95rem;
   line-height: 1.7;
@@ -1271,11 +1329,13 @@ footer.main-footer {
 }
 
 .newsletter-form input {
+  min-height: 48px;
   padding: 0.9rem 1.2rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-glass);
   background: var(--obsidian-card);
   color: var(--crisp-white);
+  font-size: 16px;
   font-family: var(--font-main);
   outline: none;
 }
@@ -1294,91 +1354,141 @@ footer.main-footer {
   color: var(--slate-gray);
 }
 
-/* ==========================================================================
-   14. RESPONSIVE BREAKPOINTS 
-   ========================================================================== */
+/*
+========================================================================
+14. RESPONSIVE BREAKPOINTS
+========================================================================
+*/
 @media (max-width: 1320px) {
   .mobile-menu-btn {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
+
   nav.nav-menu {
     display: none;
     position: absolute;
     top: 80px;
     left: 0;
     width: 100%;
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
     background: rgba(18, 24, 36, 0.98);
     border-bottom: 2px solid var(--safaricom-green);
     padding: 1.5rem 5%;
     z-index: 999;
   }
+
   nav.nav-menu.open {
     display: block;
   }
+
   nav.nav-menu ul {
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
   }
+
+  nav.nav-menu a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
 }
+
 @media (max-width: 1200px) {
-  .hero-title { font-size: 3.5rem; }
-  .metrics-grid, .pillars-grid { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-  .narok-cards-grid, .strategy-grid, .pane-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-title {
+    font-size: 3.5rem;
+  }
+
+  .metrics-grid,
+  .pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .narok-cards-grid,
+  .strategy-grid,
+  .pane-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
 }
+
 @media (max-width: 768px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+
   /* 1. Fix Top Announcement Bar Overlap */
   .announce-content {
     flex-direction: column;
     gap: 10px;
     padding: 10px 5px;
   }
+
   .announce-ticker {
     font-size: 0.75rem;
     justify-content: center;
     text-align: center;
   }
+
   .top-links {
     flex-wrap: wrap;
     justify-content: center;
     gap: 15px;
   }
+
   /* 2. Fix Main Header Structure */
   header.main-header {
     padding: 0 1rem;
   }
+
   .nav-wrapper {
     height: 70px;
     padding: 0 2%;
   }
+
   nav.nav-menu {
     top: 70px;
+    max-height: calc(100dvh - 70px);
   }
+
   .quick-search-trigger {
     display: none;
   }
+
   /* 3. Fix Hero Text & Button Alignments */
   .hero-title {
     font-size: 2.2rem;
     text-align: center;
   }
+
   .hero-description {
     font-size: 1rem;
     text-align: center;
     margin-bottom: 1.5rem;
   }
+
   .badge-tag {
     margin: 0 auto 1rem auto;
     display: flex;
     width: max-content;
+    max-width: 100%;
   }
+
   .hero-buttons {
     justify-content: center;
   }
+
   .hero-content-wrapper {
     padding: 2rem 1.5rem 110px 1.5rem;
   }
+
   /* 4. Fix Slider Controls Colliding with Buttons */
   .slider-navigation {
     bottom: 20px;
@@ -1386,41 +1496,93 @@ footer.main-footer {
     transform: translateX(50%);
     padding: 8px 16px;
     gap: 10px;
+    width: max-content;
+    max-width: 94vw;
   }
+
   .dot-item {
     width: 10px;
     height: 10px;
   }
+
   .dot-item.active {
     width: 24px;
   }
+
   /* 5. Stack Remaining Grids */
-  .metrics-grid, .intro-grid, .pillars-grid, .footer-grid, .curriculum-feature-grid, .feature-check-list {
+  .metrics-grid,
+  .intro-grid,
+  .pillars-grid,
+  .footer-grid,
+  .curriculum-feature-grid,
+  .feature-check-list {
     grid-template-columns: 1fr;
   }
+
+  .intro-section,
+  .narok-section,
+  .curriculum-section,
+  .initiatives-section,
+  .strategy-section,
+  .partners-section,
+  footer.main-footer {
+    padding: 4.5rem 0 2rem 0;
+  }
+
+  .intro-visual-card img {
+    height: 320px;
+  }
+
   .curriculum-tab-nav {
     flex-direction: column;
     align-items: stretch;
   }
+
   .curriculum-content-pane {
     padding: 2rem 1.5rem;
   }
+
   .strategy-wrapper {
     padding: 2.5rem 1.5rem;
   }
+
   .stat-huge {
     font-size: 3.5rem;
   }
+
   .footer-bottom-bar {
     flex-direction: column;
     gap: 1rem;
     text-align: center;
   }
 }
+
+@media (max-width: 480px) {
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .partners-flex {
+    gap: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 </style>
 </head>
 <body>
-
 <!-- TOP ANNOUNCEMENT/EMERGENCY STRIP (SAFARICOM STYLE) -->
 <div class="top-announce-bar">
 <div class="container announce-content">
@@ -1435,7 +1597,6 @@ footer.main-footer {
 </div>
 </div>
 </div>
-
 <!-- MAIN NAVIGATION HEADER -->
 <header class="main-header">
 <div class="nav-wrapper">
@@ -1446,7 +1607,6 @@ footer.main-footer {
 <h1>UEFI <span> GLOBAL</span></h1>
 </div>
 </a>
-
 <!-- Navigation Links -->
 <nav class="nav-menu" id="mainNavMenu">
 <ul>
@@ -1460,61 +1620,60 @@ footer.main-footer {
 <li><a href="premium.html" class="active">ENROLL!</a></li>
 </ul>
 </nav>
-
 <!-- Nav Actions -->
 <div class="nav-actions">
-<button class="quick-search-trigger" onclick="alert('Search node active. Type to filter UEFI modules.')">
+<button type="button" class="quick-search-trigger" onclick="alert('Search node active. Type to filter UEFI modules.')">
 <span>&#128269;</span> Search Node...
 </button>
 <a href="enroll.html" class="btn btn-safaricom" style="padding: 0.7rem 1.5rem; font-size: 0.88rem;">Enroll Portal</a>
-<button class="mobile-menu-btn" aria-label="Toggle Menu" onclick="document.getElementById('mainNavMenu').classList.toggle('open')">
+<button type="button" class="mobile-menu-btn" aria-label="Toggle Menu"
+onclick="document.getElementById('mainNavMenu').classList.toggle('open')">
 &#9776;
 </button>
 </div>
 </div>
 </header>
-
 <!-- DYNAMIC HERO SLIDER SECTION -->
 <section class="hero-section">
 <div class="hero-slider" id="heroSlider">
 <!-- Slide 1 -->
 <div class="hero-slide">
-<img src="assets/ICT GURU.png" alt="UEFI GURU" class="slide-bg-img">
+<img src="assets/ICT GURU.png" alt="UEFI GURU" class="slide-bg-img" decoding="async">
 <div class="hero-overlay"></div>
 </div>
 <!-- Slide 2 -->
 <div class="hero-slide active">
-<img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1920&q=80" alt="African Engineers Collaborating" class="slide-bg-img">
+<img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1920&q=80" alt="African Engineers Collaborating" class="slide-bg-img" decoding="async">
 <div class="hero-overlay"></div>
 </div>
 <!-- Slide 3 -->
 <div class="hero-slide">
-<img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=80" alt="Cyber Security Lab" class="slide-bg-img">
+<img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=80" alt="Cyber Security Lab" class="slide-bg-img" loading="lazy" decoding="async">
 <div class="hero-overlay"></div>
 </div>
 <!-- Slide 4 -->
 <div class="hero-slide">
-<img src="assets/D10.png" alt="UEFI Node 10" class="slide-bg-img">
+<img src="assets/D10.png" alt="UEFI Node 10" class="slide-bg-img" loading="lazy" decoding="async">
 <div class="hero-overlay"></div>
 </div>
 <!-- Slide 5 -->
 <div class="hero-slide">
-<img src="assets/D1.png" alt="UEFI Node 1" class="slide-bg-img">
+<img src="assets/D1.png" alt="UEFI Node 1" class="slide-bg-img" loading="lazy" decoding="async">
 <div class="hero-overlay"></div>
 </div>
 <!-- Slide 6 -->
 <div class="hero-slide">
-<img src="assets/D15.png" alt="UEFI Node 15" class="slide-bg-img">
+<img src="assets/D15.png" alt="UEFI Node 15" class="slide-bg-img" loading="lazy" decoding="async">
 <div class="hero-overlay"></div>
 </div>
 <!-- Slide 7 -->
 <div class="hero-slide">
-<img src="assets/D12.png" alt="UEFI Node 12" class="slide-bg-img">
+<img src="assets/D12.png" alt="UEFI Node 12" class="slide-bg-img" loading="lazy" decoding="async">
 <div class="hero-overlay"></div>
 </div>
 <!-- Slide 8 -->
 <div class="hero-slide">
-<img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1920&q=80" alt="African Tech Woman Engineer" class="slide-bg-img">
+<img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1920&q=80" alt="African Tech Woman Engineer" class="slide-bg-img" loading="lazy" decoding="async">
 <div class="hero-overlay"></div>
 </div>
 </div>
@@ -1528,8 +1687,7 @@ Africa's <span class="highlight-green">Digital</span> <br>
 <span class="highlight-red">Intellect.</span>
 </h1>
 <p class="hero-description">
-UEFI Global is Kenya's high-performance technological institute. We merge elite international computer science with localized social
-engineering to transform rural potential into global computation power.
+UEFI Global is Kenya's high-performance technological institute. We merge elite international computer science with localized social engineering to transform rural potential into global computation power.
 </p>
 <div class="hero-buttons">
 <a href="uefi-core-os.html" class="btn btn-safaricom">Explore Syllabus</a>
@@ -1539,7 +1697,7 @@ engineering to transform rural potential into global computation power.
 </div>
 <!-- Slider Navigation Controls -->
 <div class="slider-navigation">
-<button class="nav-arrow" id="prevSlide" aria-label="Previous Slide">&lt;</button>
+<button type="button" class="nav-arrow" id="prevSlide" aria-label="Previous Slide">&lt;</button>
 <div class="dots-container" id="dotsContainer">
 <div class="dot-item active" data-index="0"></div>
 <div class="dot-item" data-index="1"></div>
@@ -1549,10 +1707,9 @@ engineering to transform rural potential into global computation power.
 <div class="dot-item" data-index="5"></div>
 <div class="dot-item" data-index="6"></div>
 </div>
-<button class="nav-arrow" id="nextSlide" aria-label="Next Slide">&gt;</button>
+<button type="button" class="nav-arrow" id="nextSlide" aria-label="Next Slide">&gt;</button>
 </div>
 </section>
-
 <!-- SAFARICOM-STYLE METRIC HIGHLIGHTS STRIP -->
 <section class="metric-strip">
 <div class="container metrics-grid">
@@ -1578,7 +1735,6 @@ engineering to transform rural potential into global computation power.
 </div>
 </div>
 </section>
-
 <!-- INTRODUCTORY OVERVIEW: WHAT IS UEFI GLOBAL? -->
 <section id="about" class="intro-section">
 <div class="container intro-grid">
@@ -1586,12 +1742,10 @@ engineering to transform rural potential into global computation power.
 <div class="badge-tag">Institutional Mission</div>
 <h2>Not Just A School. <br><span style="color: var(--safaricom-green-light);">An Intellectual Forge.</span></h2>
 <p>
-UEFI Global was built to solve a critical structural breakdown: the massive gap between raw rural talent in remote Kenyan counties like Narok
-and access to high-tier computational hardware.
+UEFI Global was built to solve a critical structural breakdown: the massive gap between raw rural talent in remote Kenyan counties like Narok and access to high-tier computational hardware.
 </p>
 <p>
-We operate physical hardware hubs powered by zero-cost mesh networks, bringing university-level quantitative software engineering,
-machine learning ethics, and psychological fortitude directly to youth who need it most.
+We operate physical hardware hubs powered by zero-cost mesh networks, bringing university-level quantitative software engineering, machine learning ethics, and psychological fortitude directly to youth who need it most.
 </p>
 <div class="feature-check-list">
 <div class="check-item"><div class="check-icon">&#10003;</div> CBE Curriculum Aligned</div>
@@ -1601,24 +1755,21 @@ machine learning ethics, and psychological fortitude directly to youth who need 
 </div>
 </div>
 <div class="intro-visual-card">
-<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80" alt="Students in Hardware Lab">
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80" alt="Students in Hardware Lab" loading="lazy" decoding="async">
 <div class="visual-overlay-badge">
 <h4>Mesh-Net Hardware Deployed</h4>
-<p style="margin: 0; font-size: 0.88rem; color: var(--slate-gray);">Local servers operating inside Narok rural hubs without internet
-dependence.</p>
+<p style="margin: 0; font-size: 0.88rem; color: var(--slate-gray);">Local servers operating inside Narok rural hubs without internet dependence.</p>
 </div>
 </div>
 </div>
 </section>
-
 <!-- EMPIRICAL SOCIETAL GROUNDING // NAROK COUNTY PROTOCOL -->
 <section id="narok" class="narok-section">
 <div class="container">
 <div class="section-header-center">
 <div class="badge-tag red">Empirical Societal Grounding</div>
 <h2>Why Narok County? Why Now?</h2>
-<p>Our technology hubs are engineered as a structural safety framework against vulnerable cultural exit vectors, replacing system
-displacement with remote intellectual opportunities.</p>
+<p>Our technology hubs are engineered as a structural safety framework against vulnerable cultural exit vectors, replacing system displacement with remote intellectual opportunities.</p>
 </div>
 <div class="narok-cards-grid">
 <!-- KNBS STAT CARD -->
@@ -1626,8 +1777,7 @@ displacement with remote intellectual opportunities.</p>
 <div>
 <div class="stat-huge" style="color: var(--kenya-red);">28%</div>
 <h3>Adolescent Pregnancy Crisis</h3>
-<p>According to data processed by the Kenya National Bureau of Statistics (KNBS), baseline drop-out vulnerabilities map heavily to system
-disruption risks. UEFI scales up physical tracking parameters to establish robust intervention pathways.</p>
+<p>According to data processed by the Kenya National Bureau of Statistics (KNBS), baseline drop-out vulnerabilities map heavily to system disruption risks. UEFI scales up physical tracking parameters to establish robust intervention pathways.</p>
 </div>
 <a href="https://www.knbs.or.ke" target="_blank" rel="noopener noreferrer" class="source-anchor red-source">
 SOURCE // KNBS.OR.KE
@@ -1636,11 +1786,9 @@ SOURCE // KNBS.OR.KE
 <!-- NACONEK STAT CARD -->
 <div class="narok-card red-alert-card">
 <div>
-<div class="stat-huge" style="color: var(--kenya-red); ">30,000+</div>
+<div class="stat-huge" style="color: var(--kenya-red);">30,000+</div>
 <h3>Out-Of-School Cohorts</h3>
-<p>National tracking records managed via the National Council for Nomadic Education in Kenya (NACONEK) show severe drop-out
-numbers driven by structural economic shifts. We actively intercept these brilliant minds, routing them directly into high-tier computation
-metrics.</p>
+<p>National tracking records managed via the National Council for Nomadic Education in Kenya (NACONEK) show severe drop-out numbers driven by structural economic shifts. We actively intercept these brilliant minds, routing them directly into high-tier computation metrics.</p>
 </div>
 <a href="http://www.naconek.ke" target="_blank" rel="noopener noreferrer" class="source-anchor red-source">
 SOURCE // NACONEK DATA
@@ -1651,8 +1799,7 @@ SOURCE // NACONEK DATA
 <div>
 <div class="stat-huge" style="color: var(--safaricom-green-light);">MESH</div>
 <h3>Offline-First Infrastructure</h3>
-<p>To completely beat data cost limitations, our learning modules run on zero-cost local networks deployed inside rural hardware hubs. Zero
-internet obligations for our scholars. Fully decoupled from cellular data costs.</p>
+<p>To completely beat data cost limitations, our learning modules run on zero-cost local networks deployed inside rural hardware hubs. Zero internet obligations for our scholars. Fully decoupled from cellular data costs.</p>
 </div>
 <span class="source-anchor" style="cursor: default;">
 INTERNAL ARCHITECTURE DEPLOYED
@@ -1661,28 +1808,25 @@ INTERNAL ARCHITECTURE DEPLOYED
 </div>
 </div>
 </section>
-
 <!-- DUAL CURRICULUM ARCHITECTURE -->
 <section id="curriculum" class="curriculum-section">
 <div class="container">
 <div class="section-header-center">
 <div class="badge-tag">Academic Framework</div>
 <h2>World-Class Curriculum Engines</h2>
-<p>We blend Kenya's Competency Based Education (CBE) with International Baccalaureate (IB) rigor to form an unbeatable dual-engine
-syllabus.</p>
+<p>We blend Kenya's Competency Based Education (CBE) with International Baccalaureate (IB) rigor to form an unbeatable dual-engine syllabus.</p>
 </div>
 <!-- Tab Navigation Buttons -->
 <div class="curriculum-tab-nav">
-<button class="tab-btn active" onclick="switchTab('cbe-pane', this)">Competency-Based Education (CBE)</button>
-<button class="tab-btn" onclick="switchTab('ib-pane', this)">International Baccalaureate (IB)</button>
+<button type="button" class="tab-btn active" onclick="switchTab('cbe-pane', this)">Competency-Based Education (CBE)</button>
+<button type="button" class="tab-btn" onclick="switchTab('ib-pane', this)">International Baccalaureate (IB)</button>
 </div>
 <!-- CBE PANE -->
 <div id="cbe-pane" class="curriculum-content-pane active">
 <div class="pane-grid">
 <div class="pane-details">
 <h3>CBE Framework Integration</h3>
-<p>Aligned with Kenya's modern education vision, our CBE track focuses on practical skill mastery, continuous algorithmic tracking, and
-project-based software engineering.</p>
+<p>Aligned with Kenya's modern education vision, our CBE track focuses on practical skill mastery, continuous algorithmic tracking, and project-based software engineering.</p>
 <div class="curriculum-feature-grid">
 <div class="curr-box">
 <h4>Hands-On Coding</h4>
@@ -1703,7 +1847,7 @@ project-based software engineering.</p>
 </div>
 </div>
 <div class="pane-media">
-<img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80" alt="Students learning in group">
+<img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80" alt="Students learning in group" loading="lazy" decoding="async">
 </div>
 </div>
 </div>
@@ -1712,8 +1856,7 @@ project-based software engineering.</p>
 <div class="pane-grid">
 <div class="pane-details">
 <h3>IB Global Academic Standard</h3>
-<p>For scholars aiming at global university scholarships and international engineering positions, our IB module installs hyper-rigorous
-analytical thinking.</p>
+<p>For scholars aiming at global university scholarships and international engineering positions, our IB module installs hyper-rigorous analytical thinking.</p>
 <div class="curriculum-feature-grid">
 <div class="curr-box">
 <h4>Theory of Knowledge</h4>
@@ -1734,13 +1877,12 @@ analytical thinking.</p>
 </div>
 </div>
 <div class="pane-media">
-<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Global Scholar Working">
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Global Scholar Working" loading="lazy" decoding="async">
 </div>
 </div>
 </div>
 </div>
 </section>
-
 <!-- INITIATIVES & CORE PILLARS GRID -->
 <section id="initiatives" class="initiatives-section">
 <div class="container">
@@ -1753,13 +1895,12 @@ analytical thinking.</p>
 <!-- ANTHONINA CARE -->
 <div class="pillar-card anthonina">
 <div class="pillar-img-wrap">
-<img src="assets/Anto.PNG" alt="Anthonina Care">
+<img src="assets/Anto.PNG" alt="Anthonina Care" loading="lazy" decoding="async">
 </div>
 <div class="pillar-body">
 <div>
 <h3>Anthonina Care</h3>
-<p>Dedicated holistic transformation for young women entering computational fields. Mental wellness, health guidance, leadership
-coaching, and maternal support.</p>
+<p>Dedicated holistic transformation for young women entering computational fields. Mental wellness, health guidance, leadership coaching, and maternal support.</p>
 </div>
 <a href="anthoninas-initiative.html" class="pillar-action-link">EXPLORE SANCTUARY &rarr;</a>
 </div>
@@ -1767,13 +1908,12 @@ coaching, and maternal support.</p>
 <!-- THE ALAL CARE -->
 <div class="pillar-card alal">
 <div class="pillar-img-wrap">
-<img src="assets/Wilson.PNG" alt="The Alal Care">
+<img src="assets/Wilson.PNG" alt="The Alal Care" loading="lazy" decoding="async">
 </div>
 <div class="pillar-body">
 <div>
 <h3>The Alal Care</h3>
-<p>Wilson Lead Core framework for young men at risk. Building psychological resilience, emotional intelligence, financial literacy, and elite
-software craftsmanship.</p>
+<p>Wilson Lead Core framework for young men at risk. Building psychological resilience, emotional intelligence, financial literacy, and elite software craftsmanship.</p>
 </div>
 <a href="wilsons-initiative.html" class="pillar-action-link">EXPLORE BROTHERHOOD &rarr;</a>
 </div>
@@ -1781,13 +1921,12 @@ software craftsmanship.</p>
 <!-- CYBER SECURITY -->
 <div class="pillar-card cyber">
 <div class="pillar-img-wrap">
-<img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" alt="Cyber Security Shield">
+<img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" alt="Cyber Security Shield" loading="lazy" decoding="async">
 </div>
 <div class="pillar-body">
 <div>
 <h3>Cyber Security</h3>
-<p>Digital wellbeing and defense modules. Teaching defensive threat modeling, encrypted privacy habits, ethical hacking, and online
-psychological protection.</p>
+<p>Digital wellbeing and defense modules. Teaching defensive threat modeling, encrypted privacy habits, ethical hacking, and online psychological protection.</p>
 </div>
 <a href="uefi-d.academy.html" class="pillar-action-link">INITIALIZE DEFENSE &rarr;</a>
 </div>
@@ -1795,13 +1934,12 @@ psychological protection.</p>
 <!-- QUANT FORGE -->
 <div class="pillar-card quant">
 <div class="pillar-img-wrap">
-<img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80" alt="Quant Physics & Math">
+<img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80" alt="Quant Physics & Math" loading="lazy" decoding="async">
 </div>
 <div class="pillar-body">
 <div>
 <h3>Microsoft Utilities</h3>
-<p>High-level mathematical modeling, financial quantitative simulations, and deep algorithmic development engineered for world-class
-technical competitions.</p>
+<p>High-level mathematical modeling, financial quantitative simulations, and deep algorithmic development engineered for world-class technical competitions.</p>
 </div>
 <a href="tech-lab.html" class="pillar-action-link">OPEN TERMINAL &rarr;</a>
 </div>
@@ -1809,7 +1947,6 @@ technical competitions.</p>
 </div>
 </div>
 </section>
-
 <!-- INTERACTIVE CROSS-SUBSIDIZATION STRATEGY & VIDEO HOLE -->
 <section id="strategy" class="strategy-section">
 <div class="container">
@@ -1819,56 +1956,54 @@ technical competitions.</p>
 <div class="badge-tag">The Social Engine</div>
 <h2>Cross-Subsidization Strategy: Buy One, Empower One.</h2>
 <p>
-Every commercial enrollment from international or corporate students triggers an immediate physical hardware allocation and mentorship
-package for a scholar in rural Kenya.
+Every commercial enrollment from international or corporate students triggers an immediate physical hardware allocation and mentorship package for a scholar in rural Kenya.
 </p>
 <p>
 Your educational journey directly funds a national digital transformation.
 </p>
 <a href="support-us.html" class="btn btn-safaricom">Support The Mission</a>
 </div>
-
 <!-- THE "HOLE" IN THE WALL VIDEO PLAYER (REPLACED CALCULATOR) -->
 <div class="wall-cutout-container">
-  <div class="video-hole" data-video-id="_1hwFG8uyOU" onclick="playCutoutVideo(this)">
-    <img src="https://img.youtube.com/vi/DebokJj9Ta4/hqdefault.jpg" alt="Mission Video" class="hole-thumbnail">
-    
-    <div class="hole-overlay">
-      <div class="glowing-play-btn">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-      </div>
-      <span class="watch-label">WATCH THE IMPACT</span>
-    </div>
-  </div>
+<div class="video-hole" data-video-id="_1hwFG8uyOU" onclick="playCutoutVideo(this)">
+<img src="https://img.youtube.com/vi/DebokJj9Ta4/hqdefault.jpg" alt="Mission Video"
+class="hole-thumbnail" loading="lazy" decoding="async">
+<div class="hole-overlay">
+<div class="glowing-play-btn">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
 </div>
-
+<span class="watch-label">WATCH THE IMPACT</span>
+</div>
+</div>
+</div>
 </div>
 </div>
 </div>
 </section>
-
 <!-- INSTITUTIONAL ALLIANCES & SYSTEM NODES -->
 <section class="partners-section">
 <div class="container">
 <div class="badge-tag red">Institutional Network</div>
 <h2>System Nodes &amp; Ecosystem Alliances</h2>
 <div class="partners-flex">
-<a href="https://youtube.com/@quantforgeacademy?si=K0QnqU7dEJr1Ru1-" target="_blank" rel="noopener noreferrer" class="partner-node">
-<img src="assets/quantforge-logo.png" alt="QuantForge Academy" class="partner-avatar">
+<a href="https://youtube.com/@quantforgeacademy?si=K0QnqU7dEJr1Ru1-" target="_blank"
+rel="noopener noreferrer" class="partner-node">
+<img src="assets/quantforge-logo.png" alt="QuantForge Academy" class="partner-avatar" loading="lazy" decoding="async">
 <span>QuantForge Academy</span>
 </a>
-<a href="https://ecultureskenya.github.io/eCultures-Kenya-/home.html" target="_blank" rel="noopener noreferrer" class="partner-node">
-<img src="assets/ecultures-logo.png" alt="eCultures Kenya" class="partner-avatar">
+<a href="https://ecultureskenya.github.io/eCultures-Kenya-/home.html" target="_blank"
+rel="noopener noreferrer" class="partner-node">
+<img src="assets/ecultures-logo.png" alt="eCultures Kenya" class="partner-avatar" loading="lazy" decoding="async">
 <span>eCultures Kenya</span>
 </a>
-<a href="https://jengamaliyouthflow.github.io/Jenga-Mali-Youth-Flow-/home.html" target="_blank" rel="noopener noreferrer" class="partner-node">
-<img src="assets/jengamali-logo.png" alt="JengaMali Youth Flow" class="partner-avatar">
+<a href="https://jengamaliyouthflow.github.io/Jenga-Mali-Youth-Flow-/home.html"
+target="_blank" rel="noopener noreferrer" class="partner-node">
+<img src="assets/jengamali-logo.png" alt="JengaMali Youth Flow" class="partner-avatar" loading="lazy" decoding="async">
 <span>JengaMali Youth Flow</span>
 </a>
 </div>
 </div>
 </section>
-
 <!-- SAFARICOM-INSPIRED MEGA FOOTER -->
 <footer class="main-footer">
 <div class="container">
@@ -1877,8 +2012,7 @@ Your educational journey directly funds a national digital transformation.
 <div class="footer-brand">
 <h3>UEFI <span> GLOBAL</span></h3>
 <p>
-Building Africa's next generation of software architects, data scientists, and ethical technology leaders from Narok County to the global
-stage.
+Building Africa's next generation of software architects, data scientists, and ethical technology leaders from Narok County to the global stage.
 </p>
 <div class="badge-tag" style="margin-bottom: 0;">Kenya Core</div>
 </div>
@@ -1915,7 +2049,7 @@ stage.
 <h4>Stay Connected</h4>
 <p>Receive live dispatch updates on rural mesh deployments.</p>
 <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to UEFI Global Dispatch.');">
-<input type="email" placeholder="Enter your email" required>
+<input type="email" placeholder="Enter your email" autocomplete="email" required>
 <button type="submit" class="btn btn-safaricom" style="padding: 0.8rem;">Subscribe</button>
 </form>
 </div>
@@ -1925,7 +2059,6 @@ stage.
 </div>
 </div>
 </footer>
-
 <!-- JAVASCRIPT CONTROLLER -->
 <script>
 /* 1. CONTINUOUS HERO SLIDER ENGINE */
@@ -1971,23 +2104,25 @@ if (nextBtn && prevBtn) {
 dots.forEach((dot, idx) => {
   dot.addEventListener('click', () => { goToSlide(idx); resetTimer(); });
 });
+
 startTimer();
 
 /* 2. TAB SWITCHER (CBE vs IB) */
 function switchTab(panelId, btnElement) {
   document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
   document.querySelectorAll('.curriculum-content-pane').forEach(pane => pane.classList.remove('active'));
-  btnElement.classList.add('active');
-  document.getElementById(panelId).classList.add('active');
+  if (btnElement) btnElement.classList.add('active');
+  const targetPane = document.getElementById(panelId);
+  if (targetPane) targetPane.classList.add('active');
 }
 
 /* 3. VIDEO CUTOUT LOGIC (REPLACED CALCULATOR) */
 function playCutoutVideo(element) {
   const videoId = element.getAttribute('data-video-id');
-  element.innerHTML = `<iframe 
-    src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0" 
-    title="YouTube video player" 
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+  element.innerHTML = `<iframe
+    src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0"
+    title="YouTube video player"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
     allowfullscreen>
   </iframe>`;
 }
@@ -1996,6 +2131,7 @@ function playCutoutVideo(element) {
 const observerOptions = {
   threshold: 0.5
 };
+
 const counterObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -2005,7 +2141,7 @@ const counterObserver = new IntersectionObserver((entries) => {
         card.classList.add('counted');
         const target = parseInt(numElement.getAttribute('data-target'), 10);
         if (target && target >= 1000) {
-          animateValue(numElement, 0, target, 2000, "k+");
+          animateValue(numElement, 0, target, 2000, 'k+');
         }
       }
     }
@@ -2016,7 +2152,7 @@ document.querySelectorAll('.metric-card').forEach(card => {
   counterObserver.observe(card);
 });
 
-function animateValue(obj, start, end, duration, suffix = "") {
+function animateValue(obj, start, end, duration, suffix = '') {
   let startTimestamp = null;
   const step = (timestamp) => {
     if (!startTimestamp) startTimestamp = timestamp;
@@ -2032,3 +2168,4 @@ function animateValue(obj, start, end, duration, suffix = "") {
 </script>
 </body>
 </html>
+```[cite: 52, 53, 83, 86, 98, 99, 100]
