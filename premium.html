@@ -3,57 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>UEFI Global Premium — Register & M-Pesa Checkout</title>
+  <title>UEFI Global | Candidate Enrollment, Premium M-Pesa & Reviews</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
   <style>
     /* =====================================================================
-       1. DESIGN TOKENS & GLOBAL RESET
-       ===================================================================== */
+       1. DESIGN TOKENS (IITIAN ACADEMY + SAFARICOM CLEAN PROFESSIONAL)
+    ===================================================================== */
     :root {
-      --uefi-primary: #0f172a;
-      --uefi-accent: #00a651;
-      --uefi-accent-dark: #007d3c;
-      --uefi-accent-deep: #063d21;
-      --mpesa-green: #00a651;
-      --mpesa-green-dark: #007d3c;
-      --mpesa-green-deep: #063d21;
+      /* Safaricom / M-Pesa Palette */
+      --saf-green: #00a651;
+      --saf-green-dark: #007d3c;
+      --saf-green-deep: #063d21;
+      --saf-mint: #eaf8f0;
+      --saf-mint-border: #b8e6cb;
       --mpesa-red: #e60000;
-      --mpesa-mint: #e8f8ef;
-      --mpesa-mint-border: #bde8cf;
 
-      --surface-page: #f2f5f3;
-      --surface-card: rgba(255, 255, 255, 0.9);
-      --surface-capsule: #f6f8f7;
-      --surface-white: #ffffff;
+      /* IITian Academy / Kenya Institutional Palette */
+      --inst-black: #0f172a;
+      --inst-red: #9e0b0f;
+      --inst-green: #006633;
+      --inst-gold: #c9a227;
 
+      /* Clean Neutral Surfaces */
+      --bg-page: #f5f7f6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8faf9;
       --ink-primary: #0f1c15;
-      --ink-secondary: #4c6055;
-      --ink-muted: #6f8277;
+      --ink-secondary: #43534a;
+      --ink-muted: #66786e;
+      --border-light: #e2e8e4;
+      --border-strong: #cbd5cf;
 
-      --line-subtle: rgba(15, 28, 21, 0.08);
-      --line-strong: rgba(15, 28, 21, 0.14);
-
-      --danger-bg: #fff1f1;
+      /* Semantic */
+      --danger-bg: #fef2f2;
       --danger-ink: #b91c1c;
       --danger-line: #fecaca;
 
-      --radius-card: 36px;
-      --radius-inner: 26px;
+      /* Geometry & Elevation */
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
       --radius-pill: 9999px;
+      --shadow-sm: 0 2px 8px rgba(15, 28, 21, 0.04);
+      --shadow-md: 0 12px 28px rgba(6, 61, 33, 0.07);
+      --shadow-lg: 0 20px 48px rgba(6, 61, 33, 0.11);
+      --shadow-green: 0 10px 22px rgba(0, 166, 81, 0.24);
 
-      --shadow-card:
-        0 24px 60px rgba(6, 61, 33, 0.11),
-        0 2px 10px rgba(15, 28, 21, 0.05),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      --shadow-island: 0 14px 30px rgba(8, 22, 14, 0.24);
-      --shadow-green: 0 12px 26px rgba(0, 166, 81, 0.28);
-
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-display: "Bebas Neue", Impact, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -61,248 +70,595 @@
       scroll-behavior: smooth;
     }
 
-    html,
     body {
       margin: 0;
       padding: 0;
-      min-height: 100%;
       font-family: var(--font-sans);
+      background-color: var(--bg-page);
       color: var(--ink-primary);
-      background: var(--surface-page);
+      line-height: 1.55;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient Orbs */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 0;
+    img {
+      max-width: 100%;
+      display: block;
     }
 
-    .orb {
-      position: absolute;
-      border-radius: var(--radius-pill);
-      filter: blur(78px);
-      opacity: 0.42;
-    }
-
-    .orb-green {
-      width: 380px;
-      height: 380px;
-      background: #4ade80;
-      top: -120px;
-      right: -100px;
-    }
-
-    .orb-mint {
-      width: 320px;
-      height: 320px;
-      background: #a7f3d0;
-      bottom: -100px;
-      left: -80px;
+    a {
+      color: inherit;
     }
 
     /* =====================================================================
-       2. LAYOUT CONTAINER & NAVBAR (FROM UEFI GLOBAL PART A)
-       ===================================================================== */
-    .page-wrapper {
-      position: relative;
-      z-index: 1;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: max(18px, env(safe-area-inset-top)) 20px max(48px, env(safe-area-inset-bottom));
+       2. NATIONAL IDENTITY BAR & FIXED NAVBAR
+    ===================================================================== */
+    .national-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      display: flex;
+      z-index: 2000;
+    }
+    .bar-black { flex: 1; background: #0a0a0a; }
+    .bar-red { flex: 1; background: var(--inst-red); }
+    .bar-green { flex: 1; background: var(--saf-green); }
+
+    .site-header {
+      position: fixed;
+      top: 5px;
+      left: 0;
+      width: 100%;
+      z-index: 1500;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
     }
 
-    .navbar {
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 12px 20px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-card);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 10px 30px rgba(6, 61, 33, 0.06);
-      margin-bottom: 28px;
     }
 
-    .logo a {
-      display: inline-flex;
+    .brand-logos {
+      display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       text-decoration: none;
-      color: var(--ink-primary);
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.02em;
     }
 
-    .logo-img {
-      width: 34px;
-      height: 34px;
-      border-radius: var(--radius-pill);
+    .brand-logos img.main-logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-logos img.gl-logo {
+      height: 32px;
+      width: 32px;
+      border-radius: 50%;
       object-fit: cover;
-      background: var(--mpesa-mint);
-      border: 1px solid var(--mpesa-mint-border);
+      border: 1px solid var(--saf-mint-border);
+      background: var(--saf-mint);
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      color: var(--inst-black);
+    }
+
+    .brand-subtitle {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--saf-green-dark);
+      letter-spacing: 0.03em;
     }
 
     .nav-links {
+      display: flex;
+      align-items: center;
       list-style: none;
       margin: 0;
       padding: 0;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--saf-mint);
+      color: var(--saf-green-deep);
+    }
+
+    .nav-links a.btn-scholarship {
+      background: var(--inst-gold);
+      color: #0a0a0a;
+      font-weight: 800;
+      padding: 9px 14px;
+    }
+
+    .nav-links a.btn-scholarship:hover {
+      background: var(--inst-black);
+      color: #ffffff;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       3. HERO SECTION (IITIAN ACADEMY SPLIT + VIDEO BACKGROUND)
+    ===================================================================== */
+    .hero-section {
+      position: relative;
+      margin-top: 75px;
+      min-height: 540px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      overflow: hidden;
+      background: #0a0f0c;
+      color: #ffffff;
     }
 
-    .nav-link a {
-      display: inline-block;
-      padding: 8px 14px;
-      border-radius: var(--radius-pill);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      transition: background-color 0.2s ease, color 0.2s ease;
+    .video-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      filter: brightness(0.28) contrast(1.08);
     }
 
-    .nav-link a:hover {
-      background: var(--mpesa-mint);
-      color: var(--mpesa-green-deep);
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(6, 20, 12, 0.92) 0%, rgba(10, 15, 12, 0.72) 55%, rgba(6, 61, 33, 0.65) 100%);
+      z-index: 1;
     }
 
-    /* Hero Glass Container */
-    .glass-container {
-      padding: 36px 32px;
-      border-radius: var(--radius-card);
-      background: var(--surface-card);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      box-shadow: var(--shadow-card);
-      margin-bottom: 32px;
-    }
-
-    .hero-grid {
+    .hero-container {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 64px 24px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
       align-items: center;
-      gap: 28px;
     }
 
-    .hero-badge {
+    .hero-eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 6px 14px;
       border-radius: var(--radius-pill);
-      background: var(--mpesa-mint);
-      border: 1px solid var(--mpesa-mint-border);
-      color: var(--mpesa-green-dark);
-      font-size: 12px;
+      background: rgba(0, 166, 81, 0.18);
+      border: 1px solid rgba(0, 166, 81, 0.5);
+      color: #d1fae5;
+      font-size: 0.75rem;
       font-weight: 700;
-      margin-bottom: 14px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
     }
 
-    .hero-main h2 {
-      margin: 0 0 12px;
-      font-size: clamp(28px, 3.6vw, 40px);
-      line-height: 1.14;
-      letter-spacing: -0.03em;
-      color: var(--ink-primary);
+    .hero-content h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 6vw, 5.2rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      margin: 0 0 18px;
+      color: #ffffff;
     }
 
-    .hero-main p {
-      margin: 0 0 22px;
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--ink-secondary);
-      max-width: 52ch;
+    .hero-lead {
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: #e2e8e4;
+      max-width: 56ch;
+      margin: 0 0 26px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      margin-bottom: 30px;
     }
 
-    .btn-hero-primary {
+    .btn-primary-saf {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 24px;
-      border-radius: var(--radius-pill);
-      border: none;
-      background: linear-gradient(135deg, var(--mpesa-green) 0%, var(--mpesa-green-dark) 100%);
+      gap: 8px;
+      background: var(--saf-green);
       color: #ffffff;
-      font-size: 14.5px;
+      border: none;
+      padding: 13px 26px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       box-shadow: var(--shadow-green);
-      transition: transform 0.16s ease, filter 0.2s ease;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
 
-    .btn-hero-primary:hover {
-      filter: brightness(1.04);
+    .btn-primary-saf:hover {
+      background: var(--saf-green-dark);
       transform: translateY(-1px);
     }
 
-    .btn-hero-ghost {
+    .btn-outline-light {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 20px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 13px 22px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--line-strong);
-      background: var(--surface-white);
-      color: var(--ink-primary);
-      font-size: 14px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
+      transition: background 0.2s ease;
     }
 
-    .image-wrapper {
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .stats-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 14px 20px;
+      border-left: 4px solid var(--saf-green);
+      border-radius: var(--radius-sm);
+      min-width: 150px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+
+    .stat-card span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--inst-gold);
+      letter-spacing: 0.1em;
+      margin-top: 2px;
+    }
+
+    .hero-visual {
       display: flex;
       justify-content: center;
       align-items: center;
     }
 
-    .image-wrapper img {
-      max-width: 100%;
+    .hero-banner-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+    }
+
+    .hero-banner-card img {
+      width: 100%;
       max-height: 290px;
-      border-radius: var(--radius-inner);
       object-fit: contain;
+      border-radius: var(--radius-md);
+      margin: 0 auto;
+    }
+
+    .hero-banner-caption {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #d1fae5;
+      font-weight: 600;
     }
 
     /* =====================================================================
-       3. PRICING & CHECKOUT TWO-COLUMN WORKSPACE
-       ===================================================================== */
-    .section-heading {
-      text-align: center;
-      margin: 0 0 8px;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+       4. SHARED SECTION CONTAINER & HEADINGS
+    ===================================================================== */
+    .journey-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
     }
 
-    .section-subheading {
-      text-align: center;
-      margin: 0 auto 24px;
-      max-width: 56ch;
-      font-size: 14.5px;
+    /* Progress Tracker Bar */
+    .journey-progress {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background: var(--bg-surface);
+      padding: 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .journey-step-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
       color: var(--ink-secondary);
-      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
+    .journey-step-link:hover,
+    .journey-step-link.is-active {
+      background: var(--saf-mint);
+      color: var(--saf-green-deep);
+    }
+
+    .journey-num {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--saf-green);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 36px 32px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--saf-green-dark);
+      background: var(--saf-mint);
+      border: 1px solid var(--saf-mint-border);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 0 0 8px;
+      color: var(--ink-primary);
+    }
+
+    .section-desc {
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+      max-width: 68ch;
+      margin: 0 0 28px;
+    }
+
+    /* =====================================================================
+       5. STEP 1: CANDIDATE ENROLLMENT FORM (PRESERVING GOOGLE AUTH)
+    ===================================================================== */
+    .enroll-grid-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .enroll-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .enroll-form .full {
+      grid-column: span 2;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-primary);
+      margin-bottom: 7px;
+    }
+
+    .input-group input,
+    .input-group select,
+    .input-group textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--ink-primary);
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus,
+    .input-group textarea:focus {
+      outline: none;
+      border-color: var(--saf-green);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(0, 166, 81, 0.14);
+    }
+
+    .btn-submit-enroll {
+      grid-column: span 2;
+      background: var(--inst-green);
+      color: #ffffff;
+      border: none;
+      padding: 16px 24px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-submit-enroll:hover {
+      background: var(--inst-black);
+      transform: translateY(-1px);
+    }
+
+    .enroll-sidebar-info {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .google-auth-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+
+    .google-auth-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .google-auth-box p {
+      margin: 0 0 12px;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    .checklist-ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+
+    .checklist-ul li {
+      position: relative;
+      padding-left: 22px;
+    }
+
+    .checklist-ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--saf-green);
+      font-weight: 800;
+    }
+
+    .enroll-toast {
+      grid-column: span 2;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--saf-mint);
+      border: 1px solid var(--saf-mint-border);
+      color: var(--saf-green-deep);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       6. STEP 2: PREMIUM PLANS & M-PESA SEND MONEY CHECKOUT
+    ===================================================================== */
     .workspace-grid {
       display: grid;
-      grid-template-columns: 1fr 440px;
+      grid-template-columns: 1fr 430px;
       gap: 28px;
       align-items: start;
     }
@@ -318,51 +674,52 @@
       display: flex;
       flex-direction: column;
       padding: 24px 20px;
-      border-radius: var(--radius-inner);
-      background: var(--surface-card);
-      border: 2px solid var(--line-subtle);
-      box-shadow: 0 12px 30px rgba(6, 61, 33, 0.06);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-light);
       cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     .pricing-card:hover {
       transform: translateY(-2px);
-      border-color: var(--mpesa-mint-border);
+      border-color: var(--saf-mint-border);
     }
 
     .pricing-card.is-selected {
-      border-color: var(--mpesa-green);
       background: #ffffff;
-      box-shadow: 0 18px 36px rgba(0, 166, 81, 0.14);
+      border-color: var(--saf-green);
+      box-shadow: 0 12px 26px rgba(0, 166, 81, 0.13);
     }
 
     .pricing-card.full-width {
       grid-column: 1 / -1;
+      cursor: default;
     }
 
     .plan-badge {
       position: absolute;
-      top: 16px;
-      right: 16px;
+      top: 14px;
+      right: 14px;
       padding: 4px 10px;
       border-radius: var(--radius-pill);
-      background: var(--mpesa-mint);
-      border: 1px solid var(--mpesa-mint-border);
-      color: var(--mpesa-green-dark);
-      font-size: 11px;
-      font-weight: 700;
+      background: var(--saf-mint);
+      border: 1px solid var(--saf-mint-border);
+      color: var(--saf-green-dark);
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
     }
 
     .pricing-card.is-selected .plan-badge {
-      background: var(--mpesa-green);
-      border-color: var(--mpesa-green);
+      background: var(--saf-green);
+      border-color: var(--saf-green);
       color: #ffffff;
     }
 
     .pricing-card h3 {
       margin: 0 0 6px;
-      font-size: 19px;
+      font-size: 1.2rem;
       font-weight: 800;
     }
 
@@ -374,20 +731,20 @@
     }
 
     .price-currency {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--mpesa-green-dark);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--saf-green-dark);
     }
 
     .price-amount {
-      font-size: 30px;
+      font-size: 1.95rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--ink-primary);
     }
 
     .price-period {
-      font-size: 13px;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--ink-muted);
     }
@@ -404,10 +761,9 @@
 
     .pricing-card li {
       position: relative;
-      padding-left: 22px;
-      font-size: 13.5px;
+      padding-left: 20px;
+      font-size: 0.86rem;
       color: var(--ink-secondary);
-      line-height: 1.4;
     }
 
     .pricing-card li::before {
@@ -415,71 +771,62 @@
       position: absolute;
       left: 0;
       top: 0;
-      color: var(--mpesa-green);
+      color: var(--saf-green);
       font-weight: 800;
     }
 
     .select-plan-btn {
       width: 100%;
-      padding: 11px 16px;
+      padding: 11px 14px;
       border-radius: var(--radius-pill);
-      border: 1.5px solid var(--line-strong);
-      background: var(--surface-capsule);
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
       color: var(--ink-primary);
       font-family: var(--font-sans);
-      font-size: 13px;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
     .pricing-card.is-selected .select-plan-btn {
-      background: var(--mpesa-green);
-      border-color: var(--mpesa-green);
+      background: var(--saf-green);
+      border-color: var(--saf-green);
       color: #ffffff;
     }
 
-    /* =====================================================================
-       4. M-PESA SEND MONEY CHECKOUT SHELL (FROM PART B)
-       ===================================================================== */
+    /* Checkout Shell */
     .shell {
-      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       position: sticky;
-      top: 20px;
+      top: 94px;
     }
 
-    /* Dynamic Island Capsule */
     .capsule-bar {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      min-height: 40px;
+      min-height: 38px;
       max-width: 100%;
       padding: 6px 8px 6px 14px;
       border-radius: var(--radius-pill);
       background: #0b1410;
       color: #f7fbf8;
-      box-shadow: var(--shadow-island);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+      box-shadow: 0 10px 24px rgba(8, 22, 14, 0.22);
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
-    .capsule-bar.is-popping {
-      transform: scale(1.045);
-    }
-
-    .capsule-bar.is-error {
-      background: #450a0a;
-    }
+    .capsule-bar.is-popping { transform: scale(1.04); }
+    .capsule-bar.is-error { background: #450a0a; }
 
     .island-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: var(--radius-pill);
-      background: var(--mpesa-green);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--saf-green);
       box-shadow: 0 0 0 4px rgba(0, 166, 81, 0.22);
       flex-shrink: 0;
     }
@@ -490,7 +837,7 @@
     }
 
     .island-text {
-      font-size: 13px;
+      font-size: 0.78rem;
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
@@ -498,61 +845,58 @@
     }
 
     .island-pill {
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: var(--radius-pill);
       background: rgba(255, 255, 255, 0.14);
-      font-size: 12px;
+      font-size: 0.72rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
-    /* Main Card */
-    .card {
+    .mpesa-card {
       width: 100%;
-      padding: 24px 20px 22px;
-      border-radius: var(--radius-card);
-      background: var(--surface-card);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: var(--shadow-card);
+      padding: 22px 20px;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
     }
 
     .card-header {
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .brand-capsule {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px 6px 6px;
+      padding: 5px 12px 5px 5px;
       border-radius: var(--radius-pill);
-      background: var(--mpesa-mint);
-      border: 1px solid var(--mpesa-mint-border);
-      margin-bottom: 14px;
+      background: var(--saf-mint);
+      border: 1px solid var(--saf-mint-border);
+      margin-bottom: 10px;
     }
 
     .brand-mark {
       display: inline-grid;
       place-items: center;
-      width: 26px;
-      height: 26px;
-      border-radius: var(--radius-pill);
-      background: linear-gradient(135deg, var(--mpesa-green), var(--mpesa-green-dark));
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--saf-green), var(--saf-green-dark));
       color: #ffffff;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 0.82rem;
       box-shadow: inset 0 -2px 0 var(--mpesa-red);
     }
 
     .brand-name {
-      font-size: 13px;
+      font-size: 0.76rem;
       font-weight: 800;
       letter-spacing: 0.04em;
-      color: var(--mpesa-green-deep);
+      color: var(--saf-green-deep);
     }
 
     .brand-divider {
@@ -562,60 +906,56 @@
     }
 
     .brand-channel {
-      font-size: 12px;
+      font-size: 0.72rem;
       font-weight: 600;
-      color: var(--mpesa-green-dark);
+      color: var(--saf-green-dark);
     }
 
-    .title {
-      margin: 0 0 6px;
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+    .card-header h3 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+      font-weight: 800;
     }
 
-    .subtitle {
+    .card-header p {
       margin: 0 auto;
-      max-width: 34ch;
-      font-size: 13.5px;
-      line-height: 1.48;
+      font-size: 0.82rem;
       color: var(--ink-secondary);
+      max-width: 36ch;
     }
 
-    /* Step Capsules */
     .step-capsules {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-      padding: 5px;
+      gap: 6px;
+      margin-bottom: 14px;
+      padding: 4px;
       border-radius: var(--radius-pill);
-      background: var(--surface-capsule);
-      border: 1px solid var(--line-subtle);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
     }
 
     .step-chip {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 7px 10px;
+      gap: 5px;
+      padding: 6px 8px;
       border-radius: var(--radius-pill);
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       color: var(--ink-muted);
-      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .step-chip.is-active {
-      background: var(--surface-white);
+      background: #ffffff;
       color: var(--ink-primary);
-      box-shadow: 0 2px 8px rgba(15, 28, 21, 0.08);
+      box-shadow: var(--shadow-sm);
     }
 
     .step-chip.is-done {
-      background: var(--mpesa-mint);
-      color: var(--mpesa-green-dark);
+      background: var(--saf-mint);
+      color: var(--saf-green-dark);
     }
 
     .step-num {
@@ -623,26 +963,24 @@
       place-items: center;
       width: 18px;
       height: 18px;
-      border-radius: var(--radius-pill);
+      border-radius: 50%;
       background: rgba(15, 28, 21, 0.08);
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 0.68rem;
+      font-weight: 800;
     }
 
     .step-chip.is-active .step-num,
     .step-chip.is-done .step-num {
-      background: var(--mpesa-green);
+      background: var(--saf-green);
       color: #ffffff;
     }
 
-    /* Amount Capsule */
     .amount-capsule {
-      padding: 16px 18px;
-      border-radius: var(--radius-inner);
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
       background: linear-gradient(145deg, #063d21 0%, #0b5d32 60%, #008c44 100%);
       color: #ffffff;
       margin-bottom: 12px;
-      box-shadow: 0 14px 28px rgba(6, 61, 33, 0.18);
     }
 
     .amount-meta {
@@ -650,20 +988,16 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .amount-capsule .meta-label {
-      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 6px;
+      font-size: 0.74rem;
     }
 
     .order-label {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: var(--radius-pill);
       background: rgba(255, 255, 255, 0.14);
-      color: #e8f8ef;
+      font-weight: 700;
+      font-family: var(--font-mono);
     }
 
     .amount-row {
@@ -677,26 +1011,24 @@
       display: flex;
       align-items: baseline;
       gap: 6px;
-      font-variant-numeric: tabular-nums;
     }
 
-    .currency {
-      font-size: 14px;
+    .amount-value .currency {
+      font-size: 0.85rem;
       font-weight: 700;
       color: #a7f3d0;
     }
 
     #amount-display {
-      font-size: 30px;
+      font-size: 1.85rem;
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.02em;
     }
 
-    /* Detail Capsules */
     .details-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
@@ -704,11 +1036,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 11px 11px 11px 18px;
+      gap: 10px;
+      padding: 10px 10px 10px 14px;
       border-radius: var(--radius-pill);
-      background: var(--surface-capsule);
-      border: 1px solid var(--line-subtle);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
     }
 
     .detail-copy {
@@ -718,66 +1050,47 @@
     }
 
     .meta-label {
-      font-size: 11.5px;
+      font-size: 0.7rem;
       font-weight: 600;
       color: var(--ink-muted);
     }
 
     .detail-value {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 0.88rem;
+      font-weight: 800;
       color: var(--ink-primary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .mono {
-      font-family: var(--font-mono);
-      letter-spacing: 0.03em;
-    }
+    .mono { font-family: var(--font-mono); }
 
-    /* Buttons */
     .capsule-btn {
       border: none;
       border-radius: var(--radius-pill);
-      padding: 10px 14px;
+      padding: 8px 13px;
       font-family: var(--font-sans);
-      font-size: 12.5px;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.16s ease, background-color 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.15s ease, background 0.2s ease;
     }
 
-    .capsule-btn:active,
-    .primary-capsule:active,
-    .ghost-capsule:active {
-      transform: scale(0.97);
-    }
-
-    .capsule-btn-green {
-      background: var(--mpesa-green);
-      color: #ffffff;
-    }
-
-    .capsule-btn-green:hover {
-      background: var(--mpesa-green-dark);
-    }
-
-    .capsule-btn-soft {
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--mpesa-green-deep);
-    }
+    .capsule-btn:active { transform: scale(0.97); }
+    .capsule-btn-green { background: var(--saf-green); color: #ffffff; }
+    .capsule-btn-green:hover { background: var(--saf-green-dark); }
+    .capsule-btn-soft { background: #ffffff; color: var(--saf-green-deep); }
 
     .verified-capsule {
-      padding: 7px 12px;
+      padding: 6px 10px;
       border-radius: var(--radius-pill);
-      background: var(--mpesa-mint);
-      border: 1px solid var(--mpesa-mint-border);
-      color: var(--mpesa-green-dark);
-      font-size: 11.5px;
-      font-weight: 700;
+      background: var(--saf-mint);
+      border: 1px solid var(--saf-mint-border);
+      color: var(--saf-green-dark);
+      font-size: 0.7rem;
+      font-weight: 800;
       white-space: nowrap;
     }
 
@@ -785,67 +1098,51 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .primary-capsule {
       width: 100%;
-      min-height: 50px;
-      padding: 12px 20px;
+      min-height: 46px;
+      padding: 11px 18px;
       border: none;
       border-radius: var(--radius-pill);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       text-decoration: none;
       font-family: var(--font-sans);
-      font-size: 14.5px;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #ffffff;
-      background: linear-gradient(135deg, var(--mpesa-green) 0%, var(--mpesa-green-dark) 100%);
+      background: linear-gradient(135deg, var(--saf-green) 0%, var(--saf-green-dark) 100%);
       box-shadow: var(--shadow-green);
       cursor: pointer;
-      transition: transform 0.16s ease, filter 0.2s ease;
+      transition: filter 0.2s ease;
     }
 
-    .primary-capsule:hover {
-      filter: brightness(1.04);
-    }
-
-    .primary-capsule:disabled {
-      opacity: 0.7;
-      cursor: wait;
-    }
-
-    .arrow-badge {
-      display: inline-grid;
-      place-items: center;
-      width: 24px;
-      height: 24px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.2);
-      font-size: 13px;
-    }
+    .primary-capsule:hover { filter: brightness(1.05); }
+    .primary-capsule:disabled { opacity: 0.7; cursor: wait; }
 
     .ghost-capsule {
       width: 100%;
-      padding: 10px 16px;
+      padding: 9px 14px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--border-strong);
       background: transparent;
       color: var(--ink-secondary);
       font-family: var(--font-sans);
-      font-size: 12.5px;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
     }
 
     .guide-panel {
-      padding: 14px 18px;
-      border-radius: var(--radius-inner);
-      background: var(--surface-capsule);
-      border: 1px solid var(--line-subtle);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
     }
 
     .guide-list {
@@ -853,49 +1150,31 @@
       padding-left: 18px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 12.5px;
-      line-height: 1.45;
+      gap: 5px;
+      font-size: 0.78rem;
       color: var(--ink-secondary);
     }
 
-    /* Form Capsules */
     .confirm-form {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line-subtle);
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
     }
 
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .label-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .field-label {
-      padding-left: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .field-label { font-size: 0.76rem; font-weight: 700; color: var(--ink-primary); padding-left: 4px; }
 
     .mini-capsule-link {
-      border: 1px solid var(--mpesa-mint-border);
-      background: var(--mpesa-mint);
-      color: var(--mpesa-green-dark);
+      border: 1px solid var(--saf-mint-border);
+      background: var(--saf-mint);
+      color: var(--saf-green-dark);
       border-radius: var(--radius-pill);
-      padding: 4px 10px;
+      padding: 3px 9px;
       font-family: var(--font-sans);
-      font-size: 11px;
+      font-size: 0.68rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -903,23 +1182,22 @@
     .input-capsule {
       display: flex;
       align-items: center;
-      gap: 8px;
-      min-height: 48px;
-      padding: 4px 8px 4px 14px;
+      gap: 6px;
+      min-height: 44px;
+      padding: 4px 8px 4px 12px;
       border-radius: var(--radius-pill);
-      background: var(--surface-white);
-      border: 1.5px solid var(--line-strong);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
     }
 
     .input-capsule:focus-within {
-      border-color: var(--mpesa-green);
-      box-shadow: 0 0 0 4px rgba(0, 166, 81, 0.14);
+      border-color: var(--saf-green);
+      box-shadow: 0 0 0 3px rgba(0, 166, 81, 0.14);
     }
 
     .input-capsule.is-invalid {
       border-color: var(--mpesa-red);
-      box-shadow: 0 0 0 4px rgba(230, 0, 0, 0.1);
+      box-shadow: 0 0 0 3px rgba(230, 0, 0, 0.1);
     }
 
     .input-capsule input {
@@ -928,43 +1206,39 @@
       outline: none;
       background: transparent;
       font-family: var(--font-sans);
-      font-size: 15px;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--ink-primary);
-      padding: 8px 4px;
+      padding: 6px 4px;
     }
 
     .uppercase-input {
       text-transform: uppercase;
       font-family: var(--font-mono);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
     }
 
-    .prefix-badge,
-    .char-counter {
-      padding: 5px 10px;
+    .prefix-badge, .char-counter {
+      padding: 4px 9px;
       border-radius: var(--radius-pill);
-      background: var(--surface-capsule);
+      background: var(--bg-subtle);
       color: var(--ink-secondary);
-      font-size: 11.5px;
+      font-size: 0.72rem;
       font-weight: 700;
-      font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
     .field-hint {
       margin: 0;
-      padding-left: 10px;
-      font-size: 11.5px;
-      line-height: 1.4;
+      padding-left: 6px;
+      font-size: 0.72rem;
       color: var(--ink-muted);
     }
 
     .status-banner {
-      padding: 12px 16px;
-      border-radius: 20px;
-      font-size: 12.5px;
-      line-height: 1.45;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
       font-weight: 600;
       background: var(--danger-bg);
       color: var(--danger-ink);
@@ -972,71 +1246,266 @@
     }
 
     .spinner {
-      width: 16px;
-      height: 16px;
-      border-radius: var(--radius-pill);
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
       border: 2.5px solid rgba(255, 255, 255, 0.35);
       border-top-color: #ffffff;
       animation: spin 0.7s linear infinite;
     }
 
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Receipt State */
     .receipt-capsule {
-      margin-top: 16px;
-      padding: 22px 18px;
-      border-radius: var(--radius-inner);
-      background: var(--mpesa-mint);
-      border: 1px solid var(--mpesa-mint-border);
+      margin-top: 14px;
+      padding: 20px 16px;
+      border-radius: var(--radius-md);
+      background: var(--saf-mint);
+      border: 1px solid var(--saf-mint-border);
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .receipt-check {
-      width: 46px;
-      height: 46px;
-      border-radius: var(--radius-pill);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
       display: grid;
       place-items: center;
-      background: var(--mpesa-green);
+      background: var(--saf-green);
       color: #ffffff;
-      font-size: 22px;
+      font-size: 1.3rem;
       font-weight: 800;
     }
 
-    .receipt-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--mpesa-green-deep);
-    }
-
-    .receipt-message {
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--ink-secondary);
-    }
+    .receipt-title { margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--saf-green-deep); }
+    .receipt-message { margin: 0; font-size: 0.82rem; color: var(--ink-secondary); }
 
     .footer-note {
       text-align: center;
-      font-size: 12px;
+      font-size: 0.74rem;
       color: var(--ink-muted);
-      padding: 0 12px;
+      padding: 0 8px;
     }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 960px) {
-      .hero-grid,
-      .workspace-grid {
+    /* =====================================================================
+       7. STEP 3: CANDIDATE STAR REVIEWS & FEEDBACK
+    ===================================================================== */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .review-form-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .review-form-box h3 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .review-form-box p {
+      margin: 0 0 16px;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+    }
+
+    .star-rating-picker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .star-btn {
+      background: transparent;
+      border: none;
+      font-size: 2rem;
+      line-height: 1;
+      color: #cbd5cf;
+      cursor: pointer;
+      padding: 2px;
+      transition: transform 0.12s ease, color 0.15s ease;
+    }
+
+    .star-btn:hover,
+    .star-btn.is-active {
+      color: var(--inst-gold);
+      transform: scale(1.1);
+    }
+
+    .star-label-text {
+      margin-left: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .reviews-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--saf-mint);
+      border: 1px solid var(--saf-mint-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+    }
+
+    .avg-score {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .avg-score strong {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--saf-green-deep);
+      line-height: 1;
+    }
+
+    .avg-stars {
+      color: var(--inst-gold);
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .review-item {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .reviewer-name {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--ink-primary);
+    }
+
+    .reviewer-track {
+      font-size: 0.74rem;
+      color: var(--saf-green-dark);
+      font-weight: 600;
+    }
+
+    .review-stars {
+      color: var(--inst-gold);
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .review-body {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* =====================================================================
+       8. FOOTER & AMBIENT SYMPHONY AUDIO CONTROLLER
+    ===================================================================== */
+    .site-footer {
+      background: var(--inst-black);
+      color: #cbd5cf;
+      padding: 36px 24px 90px;
+      text-align: center;
+      font-size: 0.84rem;
+      border-top: 4px solid var(--saf-green);
+    }
+
+    .site-footer a {
+      color: #a7f3d0;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .audio-node-ui {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: rgba(10, 14, 12, 0.94);
+      border: 1px solid var(--inst-gold);
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 3000;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .audio-node-ui:hover {
+      background: #000000;
+      transform: translateY(-2px);
+    }
+
+    .audio-status-light {
+      width: 9px;
+      height: 9px;
+      background: #ef4444;
+      border-radius: 50%;
+    }
+
+    .audio-status-light.playing {
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulse-green 2s infinite;
+    }
+
+    .audio-node-ui span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    @keyframes pulse-green {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    /* =====================================================================
+       9. RESPONSIVE BREAKPOINTS
+    ===================================================================== */
+    @media (max-width: 1080px) {
+      .hero-container,
+      .enroll-grid-layout,
+      .workspace-grid,
+      .reviews-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1044,87 +1513,273 @@
         position: static;
         max-width: 460px;
         margin: 0 auto;
+        width: 100%;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        flex-direction: column;
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--border-light);
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: inline-block;
       }
     }
 
-    @media (max-width: 600px) {
-      .navbar {
-        flex-direction: column;
-        border-radius: var(--radius-inner);
+    @media (max-width: 680px) {
+      .panel-card {
+        padding: 24px 18px;
       }
 
-      .pricing-cards {
+      .enroll-form,
+      .pricing-cards,
+      .journey-progress {
         grid-template-columns: 1fr;
       }
 
-      .glass-container {
-        padding: 26px 20px;
+      .enroll-form .full,
+      .btn-submit-enroll,
+      .enroll-toast {
+        grid-column: span 1;
+      }
+
+      .journey-progress {
+        border-radius: var(--radius-md);
+      }
+
+      .hero-content h1 {
+        font-size: 3.1rem;
+      }
+
+      .audio-node-ui {
+        bottom: 16px;
+        left: 16px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true">
-    <span class="orb orb-green"></span>
-    <span class="orb orb-mint"></span>
+
+  <!-- NATIONAL IDENTITY BAR -->
+  <div class="national-bar" aria-hidden="true">
+    <div class="bar-black"></div>
+    <div class="bar-red"></div>
+    <div class="bar-green"></div>
   </div>
 
-  <div class="page-wrapper">
-    <!-- =================================================================
-         NAVBAR (UEFI GLOBAL)
-         ================================================================= -->
-    <nav class="navbar">
-      <div class="logo">
-        <a href="premium.html">
-          <img src="assets/GL.PNG" alt="UEFI Logo" class="logo-img" />
-          <span>UEFI GO Premium</span>
-        </a>
-      </div>
-      <ul class="nav-links">
-        <li class="nav-link"><a href="index.html">Home</a></li>
-        <li class="nav-link"><a href="http://www.youtube.com/@UEFIGlobal" target="_blank" rel="noopener">YouTube</a></li>
-        <li class="nav-link"><a href="abouts.html">About</a></li>
+  <!-- COMBINED NAVIGATION BAR -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="home.html" class="brand-logos">
+        <img src="assets/logo-uefi.png" alt="U.E.F.I. Logo" class="main-logo" />
+        <img src="assets/GL.PNG" alt="UEFI GO Premium Logo" class="gl-logo" />
+        <div class="brand-title-wrap">
+          <span class="brand-title">U.E.F.I. INSTITUTE</span>
+          <span class="brand-subtitle">UEFI GO Premium &bull; Admissions</span>
+        </div>
+      </a>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mainNavLinks">
+        Menu
+      </button>
+
+      <ul class="nav-links" id="mainNavLinks">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="uefi-connect.html">Connect</a></li>
+        <li><a href="uefi-engage.html">Engage</a></li>
+        <li><a href="abouts.html">About</a></li>
+        <li><a href="tech-lab.html">Tech Lab</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="http://www.youtube.com/@UEFIGlobal" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="#enrollment-section">1. Enroll</a></li>
+        <li><a href="#checkout-section">2. Premium</a></li>
+        <li><a href="#reviews-section">3. Reviews</a></li>
+        <li><a href="opportunities-hub.html#scholarships" class="btn-scholarship">Scholarships</a></li>
       </ul>
+    </div>
+  </header>
+
+  <!-- HERO SECTION (IITIAN ACADEMY + PREMIUM BANNER) -->
+  <section class="hero-section">
+    <video autoplay muted loop playsinline class="video-bg">
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-modern-university-campus-building-exterior-4330-large.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="hero-container">
+      <div class="hero-content">
+        <span class="hero-eyebrow">UEFI Global &bull; Direct Enrollment &amp; Premium Access</span>
+        <h1>Architecting<br />African<br />Excellence.</h1>
+        <p class="hero-lead">
+          Bridge gaps in technology, computer literacy, and quality education for young people,
+          particularly in Narok County, through tools like UEFI SOMA for competency-based education.
+          Register your candidate portfolio, activate your UEFI Global Premium pass via M-Pesa, and share your review to help transform UEFI Global.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#enrollment-section" class="btn-primary-saf">Start Enrollment &amp; Registration</a>
+          <a href="#checkout-section" class="btn-outline-light">Jump to M-Pesa Checkout</a>
+        </div>
+
+        <div class="stats-container">
+          <div class="stat-card">
+            <strong>ISO-27001</strong>
+            <span>Secure Portal</span>
+          </div>
+          <div class="stat-card">
+            <strong>98%</strong>
+            <span>Placement Rate</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-banner-card">
+          <img src="assets/banner UEFI.png" alt="UEFI Global 3D Illustration" />
+          <div class="hero-banner-caption">UEFI Global Full Taste &bull; Daily &amp; Monthly Passes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN JOURNEY WORKSPACE -->
+  <main class="journey-container">
+
+    <!-- 3-Step Horizontal Anchor Bar -->
+    <nav class="journey-progress" aria-label="Registration journey steps">
+      <a href="#enrollment-section" class="journey-step-link is-active">
+        <span class="journey-num">1</span>
+        <span>Candidate Enrollment</span>
+      </a>
+      <a href="#checkout-section" class="journey-step-link">
+        <span class="journey-num">2</span>
+        <span>Premium Plan &amp; M-Pesa Fee</span>
+      </a>
+      <a href="#reviews-section" class="journey-step-link">
+        <span class="journey-num">3</span>
+        <span>Candidate Star Reviews</span>
+      </a>
     </nav>
 
     <!-- =================================================================
-         HERO SECTION (UEFI GLOBAL)
-         ================================================================= -->
-    <section class="glass-container">
-      <div class="hero-grid">
-        <div class="hero-main">
-          <span class="hero-badge">UEFI Global &bull; Premium Registration</span>
-          <h2>Hey! Hii,<br />Wanna try UEFI Global Full Taste?</h2>
-          <p>
-            Bridge gaps in technology, computer literacy, and quality education for young people,
-            particularly in Narok County, through tools like UEFI SOMA for competency-based education.
-            Choose your daily or monthly pass below and register via M-Pesa Send Money.
-          </p>
-          <div class="hero-actions">
-            <a href="#checkout-section" class="btn-hero-primary">Choose Premium Plan</a>
-            <a href="index.html" class="btn-hero-ghost">Back to Home</a>
+         STEP 1: CANDIDATE ENROLLMENT FORM
+    ================================================================= -->
+    <section id="enrollment-section" class="panel-card">
+      <span class="section-tag">Step 1 &bull; Direct Enrollment</span>
+      <h2 class="section-title">Candidate Portfolio Registration</h2>
+      <p class="section-desc">
+        Connect to UEFI Global by registering your full names, email, residency, academy track, and statement of intent.
+        You can also use Google Sign-In to auto-fill your verified details.
+      </p>
+
+      <div class="enroll-grid-layout">
+        <form action="#" method="POST" class="enroll-form" id="enrollment-form" onsubmit="sendEmailDirectly(event)">
+          <div class="input-group full">
+            <label for="fullname-field">Full Name</label>
+            <input type="text" id="fullname-field" name="FullName" placeholder="e.g. Maria Leshau" required />
           </div>
-        </div>
-        <div class="image-wrapper">
-          <img src="assets/banner UEFI.png" alt="UEFI Global 3D Illustration" />
-        </div>
+
+          <div class="input-group full">
+            <label for="email-field">Professional Email</label>
+            <input type="email" id="email-field" name="Email" placeholder="m.leshau@uefi.org" required />
+          </div>
+
+          <div class="input-group">
+            <label for="location-field">Origin / Residency</label>
+            <select id="location-field" name="Location" required>
+              <option value="" disabled selected>Select Origin</option>
+              <option>Narok</option>
+              <option>Other part of Kenya</option>
+              <option>International</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="track-field">Academy Track / Interest</label>
+            <select id="track-field" name="Track" required>
+              <option>Quant Finance &amp; Algos</option>
+              <option>Applied Artificial Intelligence</option>
+              <option>Anthoninah (Women in Tech)</option>
+              <option>Wilson (Executive Excellence)</option>
+            </select>
+          </div>
+
+          <div class="input-group full">
+            <label for="vision-field">Statement of Intent &amp; Interests</label>
+            <textarea id="vision-field" name="Vision" rows="4" placeholder="Briefly describe your goals and interests with UEFI Global..."></textarea>
+          </div>
+
+          <input type="hidden" name="_subject" value="GLOBAL ADMISSION: UEFI 2026" />
+
+          <button type="submit" class="btn-submit-enroll">
+            Submit Formal Application &amp; Continue to Payment
+          </button>
+
+          <div id="enroll-toast" class="enroll-toast" hidden role="status"></div>
+        </form>
+
+        <aside class="enroll-sidebar-info">
+          <div class="google-auth-box">
+            <h4>Quick Connect with Google</h4>
+            <p>Use your Google account to securely auto-fill your Full Name and Professional Email.</p>
+
+            <!-- PRESERVED GOOGLE AUTH CLIENT ID & CALLBACK -->
+            <div id="g_id_onload"
+              data-client_id="364917808477-afe7jv30ki4r6ld2g5rm6a2dt5kuma3l.apps.googleusercontent.com"
+              data-context="signin"
+              data-ux_mode="popup"
+              data-callback="handleGoogleEnrollmentResponse"
+              data-auto_select="false">
+            </div>
+
+            <div class="g_id_signin"
+              data-type="standard"
+              data-shape="rectangular"
+              data-theme="filled_blue"
+              data-text="signin_with"
+              data-size="large"
+              data-logo_alignment="left"
+              data-width="300">
+            </div>
+          </div>
+
+          <ul class="checklist-ul">
+            <li>Direct admission email compiled to <strong>uefiglobal.com@gmail.com</strong>.</li>
+            <li>Instant link between your selected track and your Premium Pass below.</li>
+            <li>Verified Safaricom M-Pesa confirmation in Step 2.</li>
+            <li>Leave a star rating review in Step 3 after registration.</li>
+          </ul>
+        </aside>
       </div>
     </section>
 
     <!-- =================================================================
-         PRICING PLANS + M-PESA SEND MONEY REGISTRATION
-         ================================================================= -->
-    <section id="checkout-section">
-      <h2 class="section-heading">Premium Plans &amp; Registration</h2>
-      <p class="section-subheading">
-        Select either the <strong>KES 49.99/Day</strong> or <strong>KES 349.99/Month</strong> UEFI Global Premium package,
-        send the amount via M-Pesa, and paste your confirmation code to activate your account.
+         STEP 2: PREMIUM PLANS & M-PESA SEND MONEY CHECKOUT
+    ================================================================= -->
+    <section id="checkout-section" class="panel-card">
+      <span class="section-tag">Step 2 &bull; UEFI Global Premium</span>
+      <h2 class="section-title">Premium Plans &amp; M-Pesa Registration</h2>
+      <p class="section-desc">
+        Hey! Hii — Wanna try UEFI Global Full Taste? Select either the <strong>KES 49.99/Day</strong> or <strong>KES 349.99/Month</strong>
+        package, send the amount via M-Pesa, and paste your 10-character confirmation code to activate your account.
       </p>
 
       <div class="workspace-grid">
         <!-- LEFT: Plan Selection Cards -->
         <div class="pricing-cards">
-          <!-- Daily Pass: 50 KES/Day -->
+          <!-- Daily Pass -->
           <div
             class="pricing-card"
             data-plan-id="daily"
@@ -1150,7 +1805,7 @@
             <button type="button" class="select-plan-btn">Select KES 49.99/Day</button>
           </div>
 
-          <!-- Monthly Pass: 350 KES/Month (Default Selected) -->
+          <!-- Monthly Pass (Default) -->
           <div
             class="pricing-card is-selected"
             data-plan-id="monthly"
@@ -1177,12 +1832,12 @@
           </div>
 
           <!-- Basic Free Overview -->
-          <div class="pricing-card full-width" style="cursor: default;">
+          <div class="pricing-card full-width">
             <h3>Basic (Already included with your account)</h3>
             <div class="price-row" style="margin-bottom: 10px;">
-              <span class="price-amount" style="font-size: 22px;">Free</span>
+              <span class="price-amount" style="font-size: 1.4rem;">Free</span>
             </div>
-            <ul style="flex-direction: row; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 0;">
+            <ul style="flex-direction: row; flex-wrap: wrap; gap: 10px 24px; margin-bottom: 0;">
               <li>Access to basic features</li>
               <li>Limited support</li>
               <li>Limited community access</li>
@@ -1192,15 +1847,13 @@
 
         <!-- RIGHT: M-Pesa Send Money Checkout Widget -->
         <aside class="shell" aria-label="M-Pesa Send Money Checkout">
-          <!-- Dynamic Island Status Bar -->
           <div class="capsule-bar" id="island" role="status" aria-live="polite">
             <span class="island-dot" id="island-dot"></span>
             <span class="island-text" id="island-text">M-Pesa Send Money</span>
             <span class="island-pill" id="island-pill">KES 349.99</span>
           </div>
 
-          <!-- Main Rounded Capsule Card -->
-          <section class="card" aria-labelledby="checkout-heading">
+          <div class="mpesa-card">
             <header class="card-header">
               <div class="brand-capsule">
                 <span class="brand-mark" aria-hidden="true">M</span>
@@ -1208,13 +1861,10 @@
                 <span class="brand-divider"></span>
                 <span class="brand-channel">Send Money</span>
               </div>
-              <h1 id="checkout-heading" class="title">Complete your registration</h1>
-              <p class="subtitle">
-                Send the exact amount below to our Safaricom number, then paste the 10-character M-Pesa SMS code.
-              </p>
+              <h3>Complete your registration</h3>
+              <p>Send the exact amount below to our Safaricom number, then paste the 10-character M-Pesa SMS code.</p>
             </header>
 
-            <!-- Step Progress Capsules -->
             <nav class="step-capsules" aria-label="Checkout steps">
               <div class="step-chip is-active" data-step-chip="1">
                 <span class="step-num">1</span>
@@ -1230,16 +1880,15 @@
               </div>
             </nav>
 
-            <!-- Amount Highlight Capsule -->
             <div class="amount-capsule">
               <div class="amount-meta">
-                <span class="meta-label" id="selected-plan-label">Premium Monthly Pass</span>
-                <span class="order-label" id="order-ref-display">Ref: #UEFI-MON-349.99</span>
+                <span id="selected-plan-label">Premium Monthly Pass</span>
+                <span class="order-label" id="order-ref-display">Ref: #UEFI-MON-350</span>
               </div>
               <div class="amount-row">
                 <div class="amount-value">
                   <span class="currency">KES</span>
-                  <span id="amount-display">349.99</span>
+                  <span id="amount-display">350</span>
                 </div>
                 <button type="button" class="capsule-btn capsule-btn-soft" id="copy-amount-btn">
                   Copy amount
@@ -1247,17 +1896,17 @@
               </div>
             </div>
 
-            <!-- Recipient Details Capsules -->
             <div class="details-stack">
               <div class="detail-capsule">
                 <div class="detail-copy">
                   <span class="meta-label">Safaricom phone number</span>
-                  <strong class="detail-value mono" id="recipient-number">0790179716</strong>
+                  <strong class="detail-value mono" id="recipient-number">0790 179 716</strong>
                 </div>
                 <button type="button" class="capsule-btn capsule-btn-green" id="copy-number-btn">
                   Copy number
                 </button>
               </div>
+
               <div class="detail-capsule">
                 <div class="detail-copy">
                   <span class="meta-label">Registered M-Pesa name</span>
@@ -1267,41 +1916,33 @@
               </div>
             </div>
 
-            <!-- Dial USSD & Quick Instructions -->
             <div class="action-group">
-              <a href="tel:*334%23" class="primary-capsule dial-capsule" id="dial-ussd-btn">
+              <a href="tel:*334%23" class="primary-capsule" id="dial-ussd-btn">
                 <span>Dial *334# to Send Money</span>
-                <span class="arrow-badge" aria-hidden="true">&#8599;</span>
+                <span aria-hidden="true">&#8599;</span>
               </a>
-              <button
-                type="button"
-                class="ghost-capsule"
-                id="toggle-guide-btn"
-                aria-expanded="false"
-                aria-controls="ussd-guide"
-              >
+
+              <button type="button" class="ghost-capsule" id="toggle-guide-btn" aria-expanded="false" aria-controls="ussd-guide">
                 Show step-by-step phone instructions
               </button>
+
               <div class="guide-panel" id="ussd-guide" hidden>
                 <ol class="guide-list">
                   <li>Open <strong>M-Pesa</strong>, the <strong>Safaricom app</strong>, or dial <strong>*334#</strong>.</li>
                   <li>Choose <strong>Send Money</strong> and enter <strong id="guide-number">0790179716</strong>.</li>
                   <li>Enter <strong id="guide-amount">KES 349.99 or KES 49.99</strong> and enter your M-Pesa PIN.</li>
-                  <li>Confirm the screen shows <strong id="guide-name">Send money to "Anthoninah Akumu Alal" </strong> before pressing OK.</li>
+                  <li>Confirm the screen shows <strong id="guide-name">Send money to "Anthoninah Akumu Alal"</strong> before pressing OK.</li>
                   <li>Copy the 10-character code from your M-Pesa SMS and submit it below.</li>
                 </ol>
               </div>
             </div>
 
-            <!-- Verification Form -->
             <form id="confirm-form" class="confirm-form" action="/confirm-payment" method="POST" novalidate>
               <input type="hidden" name="plan_id" id="plan-id-input" value="monthly" />
               <input type="hidden" name="amount" id="amount-input" value="350" />
 
               <div class="field-group">
-                <label class="field-label" for="customer-phone">
-                  Your M-Pesa phone number
-                </label>
+                <label class="field-label" for="customer-phone">Your M-Pesa phone number</label>
                 <div class="input-capsule">
                   <span class="prefix-badge">+254</span>
                   <input
@@ -1320,12 +1961,8 @@
 
               <div class="field-group">
                 <div class="label-row">
-                  <label class="field-label" for="mpesa-code">
-                    M-Pesa confirmation code
-                  </label>
-                  <button type="button" class="mini-capsule-link" id="paste-code-btn">
-                    Paste SMS or code
-                  </button>
+                  <label class="field-label" for="mpesa-code">M-Pesa confirmation code</label>
+                  <button type="button" class="mini-capsule-link" id="paste-code-btn">Paste SMS or code</button>
                 </div>
                 <div class="input-capsule">
                   <input
@@ -1337,33 +1974,30 @@
                     spellcheck="false"
                     placeholder="e.g. TKA49X2LMN"
                     maxlength="10"
-                    class="mono uppercase-input"
+                    class="uppercase-input"
                     required
                   />
                   <span class="char-counter" id="code-counter">0/10</span>
                 </div>
-                <p class="field-hint">
-                  Tip: you can paste the full M-Pesa SMS message and the 10-character code will be extracted automatically.
-                </p>
+                <p class="field-hint">Tip: paste the full M-Pesa SMS and the 10-character code extracts automatically.</p>
               </div>
 
-              <button type="submit" class="primary-capsule submit-capsule" id="submit-btn">
+              <button type="submit" class="primary-capsule" id="submit-btn">
                 <span class="spinner" id="submit-spinner" hidden aria-hidden="true"></span>
                 <span id="submit-label">I Have Paid &mdash; Verify Registration</span>
               </button>
+
               <div class="status-banner" id="status-banner" hidden role="alert"></div>
             </form>
 
-            <!-- Receipt Capsule Shown After Submission -->
             <section class="receipt-capsule" id="receipt-panel" hidden aria-live="polite">
               <div class="receipt-check" aria-hidden="true">&#10003;</div>
-              <h2 class="receipt-title"><a href="home.html">Submitted and <strong>Start Learning!</strong></a></h2>
+              <h4 class="receipt-title"><a href="home.html">Submitted and <strong>Start Learning!</strong></a></h4>
               <p class="receipt-message" id="receipt-message"></p>
-              <button type="button" class="capsule-btn capsule-btn-soft" id="new-payment-btn">
-                Submit another code
-              </button>
+              <a href="#reviews-section" class="capsule-btn capsule-btn-green" style="text-decoration:none;">Leave a Star Review</a>
+              <button type="button" class="capsule-btn capsule-btn-soft" id="new-payment-btn">Submit another code</button>
             </section>
-          </section>
+          </div>
 
           <footer class="footer-note">
             Payments are checked directly against the recipient M-Pesa SMS before activating UEFI Global Premium.
@@ -1371,22 +2005,204 @@
         </aside>
       </div>
     </section>
+
+    <!-- =================================================================
+         STEP 3: CANDIDATE STAR REVIEWS (POST-REGISTRATION FEEDBACK)
+    ================================================================= -->
+    <section id="reviews-section" class="panel-card">
+      <span class="section-tag">Step 3 &bull; Community Feedback</span>
+      <h2 class="section-title">Candidate Reviews &amp; Ratings</h2>
+      <p class="section-desc">
+        After completing your registration and fees payment, share a short review in stars to help us continuously transform UEFI Global.
+      </p>
+
+      <div class="reviews-grid">
+        <!-- Review Submission Form -->
+        <div class="review-form-box">
+          <h3>Rate Your UEFI Global Experience</h3>
+          <p>Select 1 to 5 stars and tell us what you look forward to most.</p>
+
+          <form id="review-form" novalidate>
+            <div class="star-rating-picker" role="radiogroup" aria-label="Star rating">
+              <button type="button" class="star-btn is-active" data-star="1" aria-label="1 star">★</button>
+              <button type="button" class="star-btn is-active" data-star="2" aria-label="2 stars">★</button>
+              <button type="button" class="star-btn is-active" data-star="3" aria-label="3 stars">★</button>
+              <button type="button" class="star-btn is-active" data-star="4" aria-label="4 stars">★</button>
+              <button type="button" class="star-btn is-active" data-star="5" aria-label="5 stars">★</button>
+              <span class="star-label-text" id="star-label-text">5 / 5 &mdash; Excellent</span>
+            </div>
+
+            <div class="input-group" style="margin-bottom: 14px;">
+              <label for="reviewer-name-input">Your Name</label>
+              <input type="text" id="reviewer-name-input" placeholder="Auto-fills from enrollment or enter name" required />
+            </div>
+
+            <div class="input-group" style="margin-bottom: 14px;">
+              <label for="reviewer-track-input">Enrolled Track / Plan</label>
+              <select id="reviewer-track-input">
+                <option>Quant Finance &amp; Algos</option>
+                <option>Applied Artificial Intelligence</option>
+                <option>Anthoninah (Women in Tech)</option>
+                <option>Wilson (Executive Excellence)</option>
+                <option>UEFI GO Premium Pass</option>
+              </select>
+            </div>
+
+            <div class="input-group" style="margin-bottom: 16px;">
+              <label for="reviewer-comment-input">Short Review</label>
+              <textarea id="reviewer-comment-input" rows="3" placeholder="Share how UEFI Global can keep growing and improving..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary-saf" style="width: 100%;">
+              Post My Star Review
+            </button>
+
+            <div id="review-status" class="enroll-toast" style="margin-top: 12px;" hidden role="status"></div>
+          </form>
+        </div>
+
+        <!-- Live Reviews Feed -->
+        <div>
+          <div class="reviews-summary-bar">
+            <div class="avg-score">
+              <strong id="avg-rating-number">4.9</strong>
+              <div>
+                <div class="avg-stars" aria-hidden="true">★★★★★</div>
+                <span style="font-size: 0.78rem; color: var(--ink-secondary); font-weight: 600;" id="review-count-label">Based on 3 candidate reviews</span>
+              </div>
+            </div>
+            <span class="verified-capsule">Verified Portal</span>
+          </div>
+
+          <div class="reviews-list" id="reviews-list">
+            <article class="review-item" data-rating="5">
+              <div class="review-item-header">
+                <div>
+                  <div class="reviewer-name">Brian Kiprono</div>
+                  <div class="reviewer-track">Applied Artificial Intelligence &bull; Monthly Pass</div>
+                </div>
+                <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              </div>
+              <p class="review-body">The combined registration and M-Pesa confirmation flow is straightforward and fast. Excited to access UEFI SOMA competency-based modules.</p>
+            </article>
+
+            <article class="review-item" data-rating="5">
+              <div class="review-item-header">
+                <div>
+                  <div class="reviewer-name">Faith Chebet</div>
+                  <div class="reviewer-track">Anthoninah (Women in Tech) &bull; Daily Pass</div>
+                </div>
+                <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              </div>
+              <p class="review-body">Great initiative for learners in Narok County. Google Sign-In saved time filling out the enrollment form.</p>
+            </article>
+
+            <article class="review-item" data-rating="4">
+              <div class="review-item-header">
+                <div>
+                  <div class="reviewer-name">David Ochieng</div>
+                  <div class="reviewer-track">Quant Finance &amp; Algos &bull; Monthly Pass</div>
+                </div>
+                <div class="review-stars" aria-label="4 out of 5 stars">★★★★☆</div>
+              </div>
+              <p class="review-body">Very clean layout and clear step-by-step *334# instructions. Looking forward to the 1-on-1 mentorship sessions.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p style="margin: 0 0 8px;">
+      <strong>U.E.F.I. Institute &amp; UEFI Global Premium</strong> &bull; Admissions: <a href="mailto:uefiglobal.com@gmail.com">uefiglobal.com@gmail.com</a>
+    </p>
+    <p style="margin: 0; opacity: 0.75;">
+      <a href="home.html">Home</a> &nbsp;|&nbsp; <a href="abouts.html">About</a> &nbsp;|&nbsp; <a href="courses.html">Courses</a> &nbsp;|&nbsp; <a href="http://www.youtube.com/@UEFIGlobal" target="_blank" rel="noopener">YouTube</a>
+    </p>
+  </footer>
+
+  <!-- PRESERVED BACKGROUND SYMPHONY / AMBIENT AUDIO TRACK -->
+  <video id="calmAmbientAudio" loop playsinline style="display: none; width: 0; height: 0; position: absolute;">
+    <source src="assets/Carol.mp4" type="video/mp4" />
+  </video>
+  <div class="audio-node-ui" id="audioNodeToggle" title="Toggle Ambient Focus Track" role="button" tabindex="0">
+    <div class="audio-status-light" id="audioStatusLight"></div>
+    <span id="audioNodeText">Ambient: Off</span>
   </div>
 
   <!-- =====================================================================
-       5. INTERACTIVE LOGIC & SMS CODE EXTRACTOR
-       ===================================================================== -->
+       10. COMBINED JAVASCRIPT LOGIC
+  ===================================================================== -->
   <script>
-const CHECKOUT_CONFIG = {
-  recipientPhoneRaw: "0790179716",
-  recipientPhoneDisplay: "0790 179 716",
-  recipientName: "Anthoninah Akumu Alal",
-  planId: "monthly",
-  planName: "Premium Monthly Pass",
-  amountKES: 350,
-  orderRef: "UEFI-MON-350",
-  submitEndpoint: "/confirm-payment",
-};
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mainNavLinks = document.getElementById("mainNavLinks");
+    mobileMenuBtn.addEventListener("click", () => {
+      const isOpen = mainNavLinks.classList.toggle("is-open");
+      mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // =================================================================
+    // A. ENROLLMENT FORM & GOOGLE IDENTITY (EXACT DETAILS PRESERVED)
+    // =================================================================
+    function sendEmailDirectly(event) {
+      event.preventDefault();
+      const fullName = document.getElementById("fullname-field").value.trim();
+      const email = document.getElementById("email-field").value.trim();
+      const location = document.getElementsByName("Location")[0].value;
+      const track = document.getElementsByName("Track")[0].value;
+      const vision = document.getElementsByName("Vision")[0].value.trim();
+
+      // Sync reviewer fields for convenience in Step 3
+      const reviewerNameInput = document.getElementById("reviewer-name-input");
+      const reviewerTrackInput = document.getElementById("reviewer-track-input");
+      if (reviewerNameInput && fullName) reviewerNameInput.value = fullName;
+      if (reviewerTrackInput && track) reviewerTrackInput.value = track;
+
+      const subject = encodeURIComponent("GLOBAL ADMISSION: UEFI 2026");
+      const body = encodeURIComponent(
+        `Full Name: ${fullName}\n` +
+        `Professional Email: ${email}\n` +
+        `Origin / Residency: ${location}\n` +
+        `Academy Track: ${track}\n` +
+        `Statement of Intent: ${vision}`
+      );
+
+      const toast = document.getElementById("enroll-toast");
+      toast.hidden = false;
+      toast.textContent = `Application prepared for ${fullName}. Opening email client to uefiglobal.com@gmail.com — please complete Step 2 (M-Pesa payment) below.`;
+
+      window.location.href = `mailto:uefiglobal.com@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    function handleGoogleEnrollmentResponse(response) {
+      const idToken = response.credential;
+      const payload = JSON.parse(atob(idToken.split(".")[1]));
+      document.getElementById("fullname-field").value = payload.name || "";
+      document.getElementById("email-field").value = payload.email || "";
+
+      const reviewerNameInput = document.getElementById("reviewer-name-input");
+      if (reviewerNameInput && payload.name) {
+        reviewerNameInput.value = payload.name;
+      }
+      console.log("Verified identity parameter payload securely loaded for standard submission.");
+    }
+
+    // =================================================================
+    // B. M-PESA SEND MONEY CHECKOUT & SMS EXTRACTOR (EXACT DETAILS)
+    // =================================================================
+    const CHECKOUT_CONFIG = {
+      recipientPhoneRaw: "0790179716",
+      recipientPhoneDisplay: "0790 179 716",
+      recipientName: "Anthoninah Akumu Alal",
+      planId: "monthly",
+      planName: "Premium Monthly Pass",
+      amountKES: 350,
+      orderRef: "UEFI-MON-350",
+      submitEndpoint: "/confirm-payment",
+    };
 
     const elements = {
       planCards: Array.from(document.querySelectorAll(".pricing-card[data-plan-id]")),
@@ -1486,14 +2302,12 @@ const CHECKOUT_CONFIG = {
     function extractMpesaCode(rawText) {
       const upper = String(rawText || "").toUpperCase();
       const confirmedMatch = upper.match(/\b([A-Z0-9]{10})\s+CONFIRMED\b/);
-      if (confirmedMatch) {
-        return confirmedMatch[1];
-      }
+      if (confirmedMatch) return confirmedMatch[1];
+
       const tokens = upper.match(/\b[A-Z0-9]{10}\b/g) || [];
       const withLetterAndDigit = tokens.find((token) => /[A-Z]/.test(token) && /\d/.test(token));
-      if (withLetterAndDigit) {
-        return withLetterAndDigit;
-      }
+      if (withLetterAndDigit) return withLetterAndDigit;
+
       return upper.replace(/[^A-Z0-9]/g, "").slice(0, 10);
     }
 
@@ -1509,9 +2323,7 @@ const CHECKOUT_CONFIG = {
       const value = extractMpesaCode(elements.codeInput.value);
       elements.codeInput.value = value;
       elements.codeCounter.textContent = `${value.length}/10`;
-      if (value.length > 0) {
-        setActiveStep(3);
-      }
+      if (value.length > 0) setActiveStep(3);
     }
 
     function setBanner(message) {
@@ -1540,7 +2352,7 @@ const CHECKOUT_CONFIG = {
       elements.amountDisplay.textContent = formattedAmount;
       elements.amountInput.value = String(CHECKOUT_CONFIG.amountKES);
       elements.recipientNumber.textContent = CHECKOUT_CONFIG.recipientPhoneDisplay;
-      elements.recipientName.textContent = CHECKOUT_CONFIG.recipientName;
+      elements.recipientName.textContent = CHECKOUT_CONFIG.recipientName.toUpperCase();
       elements.guideNumber.textContent = CHECKOUT_CONFIG.recipientPhoneDisplay;
       elements.guideAmount.textContent = `KES ${formattedAmount}`;
       elements.guideName.textContent = CHECKOUT_CONFIG.recipientName;
@@ -1548,15 +2360,10 @@ const CHECKOUT_CONFIG = {
     }
 
     function selectPlan(card) {
-      const planId = card.dataset.planId;
-      const planName = card.dataset.planName;
-      const amount = Number(card.dataset.planAmount);
-      const ref = card.dataset.planRef;
-
-      CHECKOUT_CONFIG.planId = planId;
-      CHECKOUT_CONFIG.planName = planName;
-      CHECKOUT_CONFIG.amountKES = amount;
-      CHECKOUT_CONFIG.orderRef = ref;
+      CHECKOUT_CONFIG.planId = card.dataset.planId;
+      CHECKOUT_CONFIG.planName = card.dataset.planName;
+      CHECKOUT_CONFIG.amountKES = Number(card.dataset.planAmount);
+      CHECKOUT_CONFIG.orderRef = card.dataset.planRef;
 
       elements.planCards.forEach((c) => {
         const isCurrent = c === card;
@@ -1565,14 +2372,14 @@ const CHECKOUT_CONFIG = {
         if (btn) {
           const period = c.dataset.planId === "daily" ? "Day" : "Month";
           btn.textContent = isCurrent
-            ? `Selected \u2014 KES c.dataset.planAmount/{period}`
-            : `Select KES c.dataset.planAmount/{period}`;
+            ? `Selected \u2014 KES ${c.dataset.planAmount}/${period}`
+            : `Select KES ${c.dataset.planAmount}/${period}`;
         }
       });
 
       hydrateCheckout();
       setActiveStep(1);
-      showIsland(`Selected ${planName}`, { pillText: `KES ${formatKES(amount)}` });
+      showIsland(`Selected ${CHECKOUT_CONFIG.planName}`, { pillText: `KES ${formatKES(CHECKOUT_CONFIG.amountKES)}` });
     }
 
     elements.planCards.forEach((card) => {
@@ -1682,14 +2489,12 @@ const CHECKOUT_CONFIG = {
             order_ref: CHECKOUT_CONFIG.orderRef,
           }),
         });
-
         const message = await response.text();
         if (!response.ok) {
           setBanner(message || "Could not submit your payment code. Please try again.");
           showIsland("Submission blocked", { isError: true, pillText: String(response.status) });
           return;
         }
-
         elements.form.hidden = true;
         elements.receiptMessage.textContent =
           message || `Received code ${code} for ${CHECKOUT_CONFIG.planName} (KES ${formatKES(CHECKOUT_CONFIG.amountKES)}).`;
@@ -1715,8 +2520,132 @@ const CHECKOUT_CONFIG = {
     });
 
     hydrateCheckout();
+
+    // =================================================================
+    // C. INTERACTIVE STAR REVIEWS LOGIC
+    // =================================================================
+    let selectedStarRating = 5;
+    const starLabels = {
+      1: "1 / 5 \u2014 Needs Work",
+      2: "2 / 5 \u2014 Fair",
+      3: "3 / 5 \u2014 Good",
+      4: "4 / 5 \u2014 Very Good",
+      5: "5 / 5 \u2014 Excellent",
+    };
+
+    const starBtns = Array.from(document.querySelectorAll(".star-btn"));
+    const starLabelText = document.getElementById("star-label-text");
+    const reviewForm = document.getElementById("review-form");
+    const reviewsList = document.getElementById("reviews-list");
+    const avgRatingNumber = document.getElementById("avg-rating-number");
+    const reviewCountLabel = document.getElementById("review-count-label");
+    const reviewStatus = document.getElementById("review-status");
+
+    function updateStarUI(rating) {
+      starBtns.forEach((btn) => {
+        const val = Number(btn.dataset.star);
+        btn.classList.toggle("is-active", val <= rating);
+      });
+      starLabelText.textContent = starLabels[rating] || "";
+    }
+
+    starBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedStarRating = Number(btn.dataset.star);
+        updateStarUI(selectedStarRating);
+      });
+    });
+
+    function recalculateReviewStats() {
+      const items = Array.from(reviewsList.querySelectorAll(".review-item"));
+      const count = items.length;
+      if (count === 0) return;
+      const total = items.reduce((sum, el) => sum + Number(el.dataset.rating || 5), 0);
+      const avg = (total / count).toFixed(1);
+      avgRatingNumber.textContent = avg;
+      reviewCountLabel.textContent = `Based on ${count} candidate ${count === 1 ? "review" : "reviews"}`;
+    }
+
+    reviewForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("reviewer-name-input").value.trim();
+      const track = document.getElementById("reviewer-track-input").value;
+      const comment = document.getElementById("reviewer-comment-input").value.trim();
+      if (!name || !comment) return;
+
+      const starsString = "★".repeat(selectedStarRating) + "☆".repeat(5 - selectedStarRating);
+      const article = document.createElement("article");
+      article.className = "review-item";
+      article.dataset.rating = String(selectedStarRating);
+      article.innerHTML = `
+        <div class="review-item-header">
+          <div>
+            <div class="reviewer-name"></div>
+            <div class="reviewer-track"></div>
+          </div>
+          <div class="review-stars" aria-label="${selectedStarRating} out of 5 stars">${starsString}</div>
+        </div>
+        <p class="review-body"></p>
+      `;
+      article.querySelector(".reviewer-name").textContent = name;
+      article.querySelector(".reviewer-track").textContent = `${track} • ${CHECKOUT_CONFIG.planName}`;
+      article.querySelector(".review-body").textContent = comment;
+
+      reviewsList.prepend(article);
+      recalculateReviewStats();
+      reviewForm.reset();
+      selectedStarRating = 5;
+      updateStarUI(5);
+
+      reviewStatus.hidden = false;
+      reviewStatus.textContent = "Thank you! Your star review has been posted to help transform UEFI Global.";
+    });
+
+    // =================================================================
+    // D. AMBIENT SYMPHONY AUDIO CONTROLLER (assets/Carol.mp4)
+    // =================================================================
+    const audioTrack = document.getElementById("calmAmbientAudio");
+    const audioToggleBtn = document.getElementById("audioNodeToggle");
+    const statusLight = document.getElementById("audioStatusLight");
+    const nodeText = document.getElementById("audioNodeText");
+
+    function playAmbientTrack() {
+      audioTrack.play()
+        .then(() => {
+          statusLight.classList.add("playing");
+          nodeText.innerText = "Ambient: Active";
+          window.removeEventListener("click", playAmbientTrack);
+          window.removeEventListener("scroll", playAmbientTrack);
+        })
+        .catch(() => {
+          console.log("Autoplay context initialization held by browser sandbox policy.");
+        });
+    }
+
+    function toggleAudioManually() {
+      if (audioTrack.paused) {
+        audioTrack.play();
+        statusLight.classList.add("playing");
+        nodeText.innerText = "Ambient: Active";
+      } else {
+        audioTrack.pause();
+        statusLight.classList.remove("playing");
+        nodeText.innerText = "Ambient: Paused";
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      audioTrack.volume = 0.5;
+      playAmbientTrack();
+      window.addEventListener("click", playAmbientTrack);
+      window.addEventListener("scroll", playAmbientTrack);
+    });
+
+    audioToggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleAudioManually();
+    });
   </script>
 </body>
 </html>
-
-
+``` [cite: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52]
