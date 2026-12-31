@@ -264,7 +264,7 @@ header.main-header {
   position: sticky;
   top: 0;
   width: 100%;
-  background: rgba(18, 24, 36, 0.92);
+  background: rgba(18, 24, 36, 0.94);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 2px solid var(--safaricom-green);
@@ -307,7 +307,7 @@ header.main-header {
 }
 
 .logo-text h1 {
-  font-size: 1.4rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
   font-weight: 900;
   letter-spacing: -0.5px;
   line-height: 1;
@@ -399,7 +399,7 @@ nav.nav-menu a:hover {
 .mobile-menu-btn {
   display: none;
   background: var(--obsidian-card);
-  border: 1px solid var(--border-glass);
+  border: 1px solid var(--safaricom-green);
   color: var(--crisp-white);
   font-size: 1.4rem;
   min-width: 44px;
@@ -408,6 +408,19 @@ nav.nav-menu a:hover {
   border-radius: var(--radius-sm);
   cursor: pointer;
   line-height: 1;
+}
+
+.nav-drawer-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 998;
+}
+
+.nav-drawer-backdrop.open {
+  display: block;
 }
 
 /*
@@ -441,8 +454,8 @@ nav.nav-menu a:hover {
   height: 100%;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 1s ease-in-out, transform 8s ease;
-  transform: scale(1.08);
+  transition: opacity 0.8s ease-in-out, transform 8s ease;
+  transform: scale(1.06);
 }
 
 .hero-slide.active {
@@ -479,7 +492,7 @@ nav.nav-menu a:hover {
 }
 
 .hero-title {
-  font-size: clamp(2.2rem, 4.5vw, 4.2rem);
+  font-size: clamp(2.1rem, 4.5vw, 4.2rem);
   font-weight: 900;
   line-height: 1.08;
   margin-bottom: 1.5rem;
@@ -520,7 +533,7 @@ nav.nav-menu a:hover {
   display: flex;
   align-items: center;
   gap: 20px;
-  background: rgba(18, 24, 36, 0.8);
+  background: rgba(18, 24, 36, 0.85);
   padding: 12px 24px;
   border-radius: var(--radius-full);
   border: 1px solid var(--border-glass);
@@ -608,7 +621,7 @@ nav.nav-menu a:hover {
 }
 
 .metric-number {
-  font-size: clamp(2.2rem, 3.2vw, 3.2rem);
+  font-size: clamp(2.1rem, 3.2vw, 3.2rem);
   font-weight: 900;
   color: var(--safaricom-green-light);
   line-height: 1;
@@ -721,7 +734,7 @@ nav.nav-menu a:hover {
   bottom: 30px;
   left: 30px;
   right: 30px;
-  background: rgba(18, 24, 36, 0.9);
+  background: rgba(18, 24, 36, 0.92);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
   border: 1px solid var(--safaricom-green);
@@ -1356,7 +1369,7 @@ footer.main-footer {
 
 /*
 ========================================================================
-14. RESPONSIVE BREAKPOINTS
+14. RESPONSIVE BREAKPOINTS (LEFT DRAWER + MULTI-DEVICE ANDROID FRAMES)
 ========================================================================
 */
 @media (max-width: 1320px) {
@@ -1366,34 +1379,45 @@ footer.main-footer {
     justify-content: center;
   }
 
+  /* Left-side slide-out drawer so mobile/Android navigation is always visible and accessible */
   nav.nav-menu {
-    display: none;
-    position: absolute;
-    top: 80px;
+    display: block;
+    position: fixed;
+    top: 0;
     left: 0;
-    width: 100%;
-    max-height: calc(100dvh - 80px);
+    width: min(82vw, 330px);
+    height: 100dvh;
+    max-height: 100dvh;
     overflow-y: auto;
-    background: rgba(18, 24, 36, 0.98);
-    border-bottom: 2px solid var(--safaricom-green);
-    padding: 1.5rem 5%;
+    background: #101622;
+    border-right: 2px solid var(--safaricom-green);
+    padding: 5.5rem 1.4rem 2.5rem 1.4rem;
     z-index: 999;
+    transform: translateX(-100%);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 12px 0 36px rgba(0, 0, 0, 0.65);
   }
 
   nav.nav-menu.open {
-    display: block;
+    transform: translateX(0);
   }
 
   nav.nav-menu ul {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  nav.nav-menu ul li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
 
   nav.nav-menu a {
-    min-height: 44px;
-    display: inline-flex;
+    min-height: 46px;
+    padding: 10px 6px;
+    display: flex;
     align-items: center;
+    font-size: 0.92rem;
   }
 }
 
@@ -1421,14 +1445,14 @@ footer.main-footer {
 
 @media (max-width: 768px) {
   .container {
-    padding: 0 1.25rem;
+    padding: 0 1.15rem;
   }
 
   /* 1. Fix Top Announcement Bar Overlap */
   .announce-content {
     flex-direction: column;
-    gap: 10px;
-    padding: 10px 5px;
+    gap: 8px;
+    padding: 8px 4px;
   }
 
   .announce-ticker {
@@ -1440,31 +1464,46 @@ footer.main-footer {
   .top-links {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 15px;
+    gap: 14px;
   }
 
-  /* 2. Fix Main Header Structure */
+  /* 2. Fix Main Header Structure & Left Navigation Visibility */
   header.main-header {
-    padding: 0 1rem;
+    padding: 0 0.75rem;
   }
 
   .nav-wrapper {
-    height: 70px;
+    height: 68px;
     padding: 0 2%;
+    gap: 10px;
+  }
+
+  .brand-logo {
+    gap: 10px;
+  }
+
+  .logo-image {
+    width: 42px !important;
+    height: 42px !important;
   }
 
   nav.nav-menu {
-    top: 70px;
-    max-height: calc(100dvh - 70px);
+    width: min(84vw, 320px);
+    padding-top: 5rem;
   }
 
   .quick-search-trigger {
     display: none;
   }
 
+  .nav-actions .btn-safaricom {
+    padding: 0.6rem 1rem !important;
+    font-size: 0.78rem !important;
+  }
+
   /* 3. Fix Hero Text & Button Alignments */
   .hero-title {
-    font-size: 2.2rem;
+    font-size: 2.15rem;
     text-align: center;
   }
 
@@ -1479,6 +1518,7 @@ footer.main-footer {
     display: flex;
     width: max-content;
     max-width: 100%;
+    text-align: center;
   }
 
   .hero-buttons {
@@ -1486,18 +1526,24 @@ footer.main-footer {
   }
 
   .hero-content-wrapper {
-    padding: 2rem 1.5rem 110px 1.5rem;
+    padding: 2rem 1rem 106px 1rem;
   }
 
   /* 4. Fix Slider Controls Colliding with Buttons */
   .slider-navigation {
-    bottom: 20px;
+    bottom: 18px;
     right: 50%;
     transform: translateX(50%);
-    padding: 8px 16px;
-    gap: 10px;
+    padding: 6px 14px;
+    gap: 8px;
     width: max-content;
     max-width: 94vw;
+  }
+
+  .nav-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 1.2rem;
   }
 
   .dot-item {
@@ -1526,11 +1572,11 @@ footer.main-footer {
   .strategy-section,
   .partners-section,
   footer.main-footer {
-    padding: 4.5rem 0 2rem 0;
+    padding: 4.2rem 0 2rem 0;
   }
 
   .intro-visual-card img {
-    height: 320px;
+    height: 300px;
   }
 
   .curriculum-tab-nav {
@@ -1539,15 +1585,15 @@ footer.main-footer {
   }
 
   .curriculum-content-pane {
-    padding: 2rem 1.5rem;
+    padding: 1.75rem 1.25rem;
   }
 
   .strategy-wrapper {
-    padding: 2.5rem 1.5rem;
+    padding: 2.2rem 1.25rem;
   }
 
   .stat-huge {
-    font-size: 3.5rem;
+    font-size: 3.3rem;
   }
 
   .footer-bottom-bar {
@@ -1557,9 +1603,32 @@ footer.main-footer {
   }
 }
 
-@media (max-width: 480px) {
+/* Compact Android frames (e.g. 360px - 420px wide screens like Neon Ultra 2) */
+@media (max-width: 420px) {
+  .logo-text h1 {
+    font-size: 0.95rem;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .nav-actions .btn-safaricom {
+    padding: 0.55rem 0.75rem !important;
+    font-size: 0.72rem !important;
+  }
+
+  .mobile-menu-btn {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 6px 10px;
+    font-size: 1.2rem;
+  }
+
   .hero-buttons .btn {
     width: 100%;
+    padding: 0.85rem 1.2rem;
+    font-size: 0.88rem;
   }
 
   .partners-flex {
@@ -1626,13 +1695,13 @@ footer.main-footer {
 <span>&#128269;</span> Search Node...
 </button>
 <a href="enroll.html" class="btn btn-safaricom" style="padding: 0.7rem 1.5rem; font-size: 0.88rem;">Enroll Portal</a>
-<button type="button" class="mobile-menu-btn" aria-label="Toggle Menu"
-onclick="document.getElementById('mainNavMenu').classList.toggle('open')">
+<button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mainNavMenu">
 &#9776;
 </button>
 </div>
 </div>
 </header>
+<div class="nav-drawer-backdrop" id="navDrawerBackdrop"></div>
 <!-- DYNAMIC HERO SLIDER SECTION -->
 <section class="hero-section">
 <div class="hero-slider" id="heroSlider">
@@ -2061,6 +2130,43 @@ Building Africa's next generation of software architects, data scientists, and e
 </footer>
 <!-- JAVASCRIPT CONTROLLER -->
 <script>
+/* 0. LEFT DRAWER NAVIGATION CONTROLLER */
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mainNavMenu = document.getElementById('mainNavMenu');
+const navDrawerBackdrop = document.getElementById('navDrawerBackdrop');
+
+function setNavDrawer(isOpen) {
+  if (!mainNavMenu) return;
+  mainNavMenu.classList.toggle('open', isOpen);
+  if (navDrawerBackdrop) {
+    navDrawerBackdrop.classList.toggle('open', isOpen);
+  }
+  if (mobileMenuBtn) {
+    mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+  }
+}
+
+if (mobileMenuBtn && mainNavMenu) {
+  mobileMenuBtn.addEventListener('click', () => {
+    const isOpen = !mainNavMenu.classList.contains('open');
+    setNavDrawer(isOpen);
+  });
+
+  mainNavMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => setNavDrawer(false));
+  });
+}
+
+if (navDrawerBackdrop) {
+  navDrawerBackdrop.addEventListener('click', () => setNavDrawer(false));
+}
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 1320) {
+    setNavDrawer(false);
+  }
+});
+
 /* 1. CONTINUOUS HERO SLIDER ENGINE */
 const slides = document.querySelectorAll('.hero-slide');
 const dots = document.querySelectorAll('.dot-item');
@@ -2168,4 +2274,4 @@ function animateValue(obj, start, end, duration, suffix = '') {
 </script>
 </body>
 </html>
-```[cite: 52, 53, 83, 86, 98, 99, 100]
+```[cite: 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149]
