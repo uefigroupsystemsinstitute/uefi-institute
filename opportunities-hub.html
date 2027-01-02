@@ -2,233 +2,482 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Institutional Directory | National UEFI Hub</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            /* Official Safaricom Premium Brand Color Palette */
-            --safaricom-green: #43B02A;
-            --safaricom-red: #E4002B;
-            --safaricom-dark: #141414;
-            --safaricom-grey-light: #F2F4F7;
-            --safaricom-text-main: #1C1C1C;
-            
-            --navy-deep: var(--safaricom-dark);
-            --navy-surface: #FFFFFF;
-            --accent-gold: var(--safaricom-green);
-            --slate-100: var(--safaricom-grey-light);
-            --slate-200: #E4E7EC;
-            --slate-300: #98A2B3;
-            --slate-800: #344054;
-            --white: #ffffff;
-            
-            /* Tier Colors re-mapped to high-fidelity Safaricom Brand variants */
-            --public-clr: var(--safaricom-green); 
-            --private-clr: var(--safaricom-text-main);
-            --tvet-clr: var(--safaricom-red); 
-            --external-clr: #667085; 
-            --continental-clr: var(--safaricom-green); 
-            --scholarship-clr: var(--safaricom-red); 
-        }
+<style>
+:root {
+  /* Official Safaricom Premium Brand Color Palette */
+  --safaricom-green: #43B02A;
+  --safaricom-red: #E4002B;
+  --safaricom-dark: #141414;
+  --safaricom-grey-light: #F2F4F7;
+  --safaricom-text-main: #1C1C1C;
+  --navy-deep: var(--safaricom-dark);
+  --navy-surface: #FFFFFF;
+  --accent-gold: var(--safaricom-green);
+  --slate-100: var(--safaricom-grey-light);
+  --slate-200: #E4E7EC;
+  --slate-300: #98A2B3;
+  --slate-800: #344054;
+  --white: #ffffff;
 
-        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
-        
-        body { 
-            font-family: 'Inter', sans-serif; 
-            background: var(--slate-100); 
-            color: var(--safaricom-text-main); 
-            line-height: 1.6;
-        }
+  /* Tier Colors re-mapped to high-fidelity Safaricom Brand variants */
+  --public-clr: var(--safaricom-green);
+  --private-clr: var(--safaricom-text-main);
+  --tvet-clr: var(--safaricom-red);
+  --external-clr: #667085;
+  --continental-clr: var(--safaricom-green);
+  --scholarship-clr: var(--safaricom-red);
+}
 
-        /* Solid National Identity Strip */
-        .national-accent {
-            height: 6px;
-            width: 100%;
-            background: linear-gradient(90deg, 
-                #000000 0% 25%, 
-                #BB0000 25% 50%, 
-                #006600 50% 75%, 
-                #ffffff 75% 100%);
-            position: fixed;
-            top: 0;
-            z-index: 2000;
-        }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
 
-        /* Reconciled & Upgraded Navigation Styling */
-        header {
-            background: var(--white);
-            position: sticky;
-            top: 6px;
-            z-index: 1000;
-            border-bottom: 2px solid var(--slate-200);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-        }
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+  background: var(--slate-100);
+  color: var(--safaricom-text-main);
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
 
-        header nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 5%;
-            height: 75px;
-        }
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
 
-        .logo { 
-            display: flex; 
-            align-items: center; 
-            gap: 12px; 
-            text-decoration: none;
-        }
-        
-        .logo img { 
-            height: 36px; 
-            width: auto; 
-            object-fit: contain; 
-            display: block; 
-        }
-        
-        .logo span { 
-            font-family: 'Inter', sans-serif; 
-            font-weight: 800; 
-            font-size: 1.1rem; 
-            letter-spacing: -0.5px; 
-            color: var(--safaricom-green); 
-        }
+/* Solid National Identity Strip */
+.national-accent {
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg,
+    #000000 0% 25%,
+    #BB0000 25% 50%,
+    #006600 50% 75%,
+    #ffffff 75% 100%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+}
 
-        .nav-links {
-            display: flex;
-            align-items: center;
-            list-style: none;
-            gap: 8px;
-        }
+/* Upgraded Responsive Navigation Styling */
+header {
+  background: var(--white);
+  position: sticky;
+  top: 6px;
+  z-index: 1000;
+  border-bottom: 2px solid var(--slate-200);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  width: 100%;
+}
 
-        .nav-links entertainment-node {
-            display: inline-block;
-        }
+header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 5%;
+  min-height: 75px;
+}
 
-        .nav-links a { 
-            text-decoration: none; 
-            color: var(--safaricom-text-main); 
-            font-size: 0.75rem; 
-            font-weight: 700; 
-            text-transform: uppercase; 
-            letter-spacing: 0.5px; 
-            padding: 10px 16px; 
-            border-radius: 6px;
-            transition: all 0.2s ease-in-out;
-            display: inline-block;
-        }
-        
-        .nav-links a:hover { 
-            background: var(--safaricom-grey-light); 
-            color: var(--safaricom-green);
-        }
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
 
-        /* Styled 'Enroll Now' button to fit the premium theme */
-        .btn-nav {
-            border: 2px solid var(--safaricom-green) !important;
-            background: transparent !important;
-            color: var(--safaricom-green) !important;
-        }
-        .btn-nav:hover {
-            background: var(--safaricom-green) !important;
-            color: var(--white) !important;
-        }
+.logo img {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
 
-        /* Solid Hero Section */
-        .page-header { 
-            padding: 100px 10% 80px; 
-            background: var(--safaricom-dark); 
-            color: var(--white); 
-            text-align: center;
-            border-bottom: 5px solid var(--safaricom-green);
-            position: relative;
-        }
-        .page-header h1 { font-size: 3.8rem; font-weight: 800; margin-bottom: 15px; letter-spacing: -2px; line-height: 1.1; }
-        .page-header p { font-size: 1.15rem; color: var(--slate-300); max-width: 650px; margin: 0 auto; font-weight: 400; }
+.logo span {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+  letter-spacing: -0.5px;
+  color: var(--safaricom-green);
+  white-space: nowrap;
+}
 
-        /* Quick Jump Navigation Bar */
-        .sponsor-marquee {
-            background: var(--white);
-            padding: 16px 0;
-            border-bottom: 2px solid var(--slate-200);
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            align-items: center;
-        }
-        .sponsor-marquee a { 
-            font-family: 'Inter', sans-serif; 
-            font-weight: 700; 
-            font-size: 0.8rem; 
-            color: var(--safaricom-text-main); 
-            text-decoration: none;
-            padding: 10px 20px;
-            border: 1px solid var(--slate-200);
-            border-radius: 30px;
-            transition: all 0.2s ease;
-        }
-        .sponsor-marquee a:hover {
-            background: var(--safaricom-green);
-            color: var(--white);
-            border-color: var(--safaricom-green);
-        }
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 8px;
+}
 
-        /* Section Styling */
-        .section-container { padding: 80px 8%; }
-        .category-label { margin-bottom: 40px; border-left: 10px solid var(--safaricom-green); padding-left: 20px;}
-        .category-label h2 { font-size: 2.4rem; font-weight: 800; letter-spacing: -1px; color: var(--safaricom-dark); }
-        
-        .sub-bar-label {
-            font-size: 0.9rem; font-weight: 800; color: var(--white); text-transform: uppercase;
-            letter-spacing: 1.5px; margin: 50px 0 25px; padding: 14px 24px;
-            display: inline-flex; align-items: center; gap: 15px;
-            background: var(--safaricom-dark);
-            border-left: 6px solid var(--safaricom-green);
-            border-radius: 0 8px 8px 0;
-        }
+.nav-links li {
+  display: inline-block;
+}
 
-        .badge { font-family: 'JetBrains Mono'; font-size: 0.65rem; padding: 6px 14px; color: white; font-weight: 700; margin-bottom: 12px; display: inline-block; border-radius: 4px; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--safaricom-text-main);
+  font-size: clamp(0.7rem, 1.8vw, 0.75rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  transition: all 0.2s ease-in-out;
+  display: inline-block;
+  white-space: nowrap;
+}
 
-        .dense-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 24px;
-        }
+.nav-links a:hover {
+  background: var(--safaricom-grey-light);
+  color: var(--safaricom-green);
+}
 
-        .uni-card {
-            background: var(--white);
-            border: 2px solid var(--slate-200);
-            border-radius: 8px;
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: all 0.2s ease-in-out;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-        }
-        .uni-card:hover { 
-            border-color: var(--safaricom-green); 
-            transform: translateY(-2px);
-            box-shadow: 0 12px 20px rgba(0,0,0,0.05);
-        }
-        .uni-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; color: var(--safaricom-dark); }
-        .uni-card p { font-size: 0.9rem; color: var(--slate-800); margin-bottom: 24px; font-weight: 500; }
+/* Styled 'Enroll Now' / 'UEFI Impact Story' button */
+.btn-nav {
+  border: 2px solid var(--safaricom-green) !important;
+  background: transparent !important;
+  color: var(--safaricom-green) !important;
+}
 
-        .card-meta { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; border-top: 2px solid var(--slate-100); }
-        .meta-tag { font-family: 'JetBrains Mono'; font-size: 0.7rem; font-weight: 700; color: var(--safaricom-dark); background: var(--safaricom-grey-light); padding: 4px 8px; border-radius: 4px; }
-        .btn-mini { font-size: 0.7rem; font-weight: 800; text-decoration: none; color: white; padding: 10px 18px; text-transform: uppercase; border-radius: 6px; transition: opacity 0.2s; }
-        .btn-mini:hover { opacity: 0.9; }
+.btn-nav:hover {
+  background: var(--safaricom-green) !important;
+  color: var(--white) !important;
+}
 
-        /* Card Tier Identifiers mapping smoothly to branding weights */
-        .public-card { border-top: 6px solid var(--safaricom-green); }
-        .private-card { border-top: 6px solid var(--safaricom-dark); }
-        .tvet-card { border-top: 6px solid var(--safaricom-red); }
-        .continental-card { border-top: 6px solid var(--safaricom-green); }
+/* Solid Hero Section */
+.page-header {
+  padding: clamp(60px, 10vw, 100px) 6% clamp(50px, 8vw, 80px);
+  background: var(--safaricom-dark);
+  color: var(--white);
+  text-align: center;
+  border-bottom: 5px solid var(--safaricom-green);
+  position: relative;
+}
 
-        footer { background: var(--safaricom-dark); color: white; padding: 60px 10%; text-align: center; border-top: 10px solid var(--safaricom-green); }
-        .footer-tag { font-family: 'JetBrains Mono'; font-size: 0.7rem; opacity: 0.6; margin-top: 20px; display: block; letter-spacing: 2px; }
-    </style>
+.page-header h1 {
+  font-size: clamp(2rem, 6vw, 3.8rem);
+  font-weight: 800;
+  margin-bottom: 15px;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+.page-header p {
+  font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+  color: var(--slate-300);
+  max-width: 650px;
+  margin: 0 auto;
+  font-weight: 400;
+}
+
+/* Quick Jump Navigation Bar */
+.sponsor-marquee {
+  background: var(--white);
+  padding: 14px 5%;
+  border-bottom: 2px solid var(--slate-200);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.sponsor-marquee a {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.75rem, 2vw, 0.85rem);
+  color: var(--safaricom-text-main);
+  text-decoration: none;
+  padding: 10px 18px;
+  border: 1px solid var(--slate-200);
+  border-radius: 30px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.sponsor-marquee a:hover {
+  background: var(--safaricom-green);
+  color: var(--white);
+  border-color: var(--safaricom-green);
+}
+
+/* Section Styling */
+.section-container {
+  padding: clamp(45px, 7vw, 80px) clamp(16px, 5vw, 8%);
+}
+
+.category-label {
+  margin-bottom: clamp(24px, 4vw, 40px);
+  border-left: 8px solid var(--safaricom-green);
+  padding-left: 16px;
+}
+
+.category-label h2 {
+  font-size: clamp(1.5rem, 4.5vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  color: var(--safaricom-dark);
+  overflow-wrap: break-word;
+}
+
+.sub-bar-label {
+  font-size: clamp(0.78rem, 2vw, 0.9rem);
+  font-weight: 800;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: clamp(32px, 5vw, 50px) 0 20px;
+  padding: 12px 18px;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 100%;
+  background: var(--safaricom-dark);
+  border-left: 6px solid var(--safaricom-green);
+  border-radius: 0 8px 8px 0;
+  overflow-wrap: break-word;
+}
+
+.badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  padding: 5px 12px;
+  color: white;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: inline-block;
+  border-radius: 4px;
+}
+
+/* Responsive Card Grid */
+.dense-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: clamp(14px, 2.5vw, 24px);
+}
+
+.uni-card {
+  background: var(--white);
+  border: 2px solid var(--slate-200);
+  border-radius: 8px;
+  padding: clamp(18px, 3vw, 30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+  width: 100%;
+  min-width: 0;
+}
+
+.uni-card:hover {
+  border-color: var(--safaricom-green);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.05);
+}
+
+.uni-card h3 {
+  font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--safaricom-dark);
+  overflow-wrap: break-word;
+}
+
+.uni-card p {
+  font-size: clamp(0.85rem, 2vw, 0.9rem);
+  color: var(--slate-800);
+  margin-bottom: 20px;
+  font-weight: 500;
+  overflow-wrap: break-word;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 2px solid var(--slate-100);
+}
+
+.meta-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--safaricom-dark);
+  background: var(--safaricom-grey-light);
+  padding: 5px 8px;
+  border-radius: 4px;
+  word-break: break-word;
+}
+
+.btn-mini {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: white;
+  padding: 10px 16px;
+  text-transform: uppercase;
+  border-radius: 6px;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-mini:hover {
+  opacity: 0.9;
+}
+
+/* Card Tier Identifiers */
+.public-card { border-top: 6px solid var(--safaricom-green); }
+.private-card { border-top: 6px solid var(--safaricom-dark); }
+.tvet-card { border-top: 6px solid var(--safaricom-red); }
+.continental-card { border-top: 6px solid var(--safaricom-green); }
+.external-card { border-top: 6px solid var(--external-clr); }
+.scholar-card { border-top: 6px solid var(--scholarship-clr); }
+
+/* Responsive Image Container */
+.image-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.image-container img {
+  width: 100%;
+  height: clamp(180px, 35vw, 380px);
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+footer {
+  background: var(--safaricom-dark);
+  color: white;
+  padding: clamp(32px, 6vw, 60px) 6%;
+  text-align: center;
+  border-top: 8px solid var(--safaricom-green);
+}
+
+.logo-text {
+  font-size: clamp(0.85rem, 2.2vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  overflow-wrap: break-word;
+}
+
+.footer-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  opacity: 0.6;
+  margin-top: 20px;
+  display: block;
+  letter-spacing: 2px;
+}
+
+/* Tablet Adjustments */
+@media (max-width: 900px) {
+  header nav {
+    justify-content: center;
+    padding: 12px 4%;
+  }
+
+  .nav-links {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* Android & Small Phone Adjustments */
+@media (max-width: 600px) {
+  header nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 4%;
+  }
+
+  .logo {
+    justify-content: center;
+  }
+
+  .logo img {
+    height: 30px;
+  }
+
+  .nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    width: 100%;
+  }
+
+  .nav-links li,
+  .nav-links a {
+    width: 100%;
+    text-align: center;
+    padding: 10px 8px;
+  }
+
+  .sponsor-marquee {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 12px 4%;
+  }
+
+  .sponsor-marquee::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sub-bar-label {
+    display: flex;
+    width: 100%;
+    border-radius: 6px;
+  }
+
+  .dense-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-meta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .meta-tag {
+    text-align: center;
+  }
+
+  .btn-mini {
+    width: 100%;
+    padding: 12px 16px;
+  }
+}
+</style>
 </head>
 <body>
 
@@ -1547,12 +1796,12 @@
         </div>
         <div class="uni-card" style="border-top: 6px solid var(--safaricom-red);">
             <h3>York University: Global Leader of Tomorrow Scholarship</h3>
-            <p>Awards $80,000 ($20k x 4 years) to high school applicants with A-averages and demonstrated leadership in arts, sports, or community service applying to select undergraduate faculties.</p>
+            <p>Awards 80,000(20k x 4 years) to high school applicants with A-averages and demonstrated leadership in arts, sports, or community service applying to select undergraduate faculties.</p>
             <div class="card-meta"><span class="meta-tag">$80,000 MERIT AWARD</span><a href="https://futurestudents.yorku.ca/funding" target="_blank" class="btn-mini" style="background: var(--safaricom-red);">Apply</a></div>
         </div>
         <div class="uni-card" style="border-top: 6px solid var(--safaricom-red);">
             <h3>York University: International Entrance Scholarship</h3>
-            <p>Awards $140,000 ($35k x 4 years) for international study permit holders entering directly from high school with excellent academic records and exceptional community leadership.</p>
+            <p>Awards 140,000(35k x 4 years) for international study permit holders entering directly from high school with excellent academic records and exceptional community leadership.</p>
             <div class="card-meta"><span class="meta-tag">$140,000 ENTRANCE AID</span><a href="https://futurestudents.yorku.ca/funding" target="_blank" class="btn-mini" style="background: var(--safaricom-red);">Apply</a></div>
         </div>
     </div>
@@ -1701,15 +1950,15 @@
 </section>    
 </section>
 <div class="image-container">
-                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" alt="Real Estate">
-                    <div class="play-overlay"></div>
-                </div>
+  <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" alt="Real Estate">
+  <div class="play-overlay"></div>
+</div>
 <footer>
-    <div class="logo-text" style="color: var(--white);">U.E.F.I GLOBAL GROUP SYSTEMS INSTITUTE-2026</div>
+  <div class="logo-text" style="color: var(--white);">U.E.F.I GLOBAL GROUP SYSTEMS INSTITUTE-2026</div>
 </footer>
-
 </body>
 </html>
+
 
 
 
