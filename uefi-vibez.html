@@ -1,1028 +1,2564 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>VibeZ | Immersive Cinematic Feed</title>
-    
-    <!-- External Libraries: FontAwesome & Google Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@600;800&family=Outfit:wght@300;400;600;800&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-        /* ==========================================================================
-           1. CORE ARCHITECTURE & CSS VARIABLES
-           ========================================================================== */
-        :root {
-            --brand-cyan: #00ffcc;
-            --brand-magenta: #ff007f;
-            --brand-glow: rgba(0, 255, 204, 0.4);
-            --bg-deep: #050505;
-            --danger: #ff2a5f;
-            --success: #00e676;
-            --text-main: #ffffff;
-            --font-art: 'Syne', sans-serif;
-            --font-ui: 'Outfit', sans-serif;
-            --font-handwriting: 'Caveat', cursive;
-            --font-classic: 'Cinzel', serif;
-            
-            /* Diary Book Palette */
-            --parchment: #fcf8ec;
-            --parchment-dark: #ebd9b8;
-            --ink: #1a1512;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>UEFI VibeZ | Immersive Cinematic Feed</title>
+<!-- External Libraries: FontAwesome & Google Fonts -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@600;800&family=Outfit:wght@300;400;600;800&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+========================================================================
+1. CORE ARCHITECTURE & CSS VARIABLES
+========================================================================
+*/
+:root {
+  /* Brand Palette */
+  --brand-cyan: #00ffcc;
+  --brand-cyan-dim: rgba(0, 255, 204, 0.18);
+  --brand-magenta: #ff007f;
+  --brand-magenta-dim: rgba(255, 0, 127, 0.18);
+  --brand-gold: #f1c40f;
+  --brand-blue: #3498db;
+  --brand-purple: #9b59b6;
+  --brand-glow: rgba(0, 255, 204, 0.4);
 
-        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        
-        body, html {
-            height: 100vh; width: 100vw;
-            background-color: var(--bg-deep);
-            color: var(--text-main);
-            font-family: var(--font-ui);
-            overflow: hidden; 
-            cursor: none; /* Custom laser cursor active */
-        }
+  /* Surface Colors */
+  --bg-deep: #050505;
+  --bg-surface: #0b0e14;
+  --bg-surface-elevated: #121722;
+  --bg-nav-solid: rgba(8, 11, 18, 0.94);
+  --bg-card-dark: #10141e;
 
-        /* ==========================================================================
-           2. MULTI-COLOR LASER CURSOR ENGINE
-           ========================================================================== */
-        .laser-cursor {
-            position: fixed;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 99999;
-            transform: translate(-50%, -50%);
-            box-shadow: 0 0 12px currentColor, 0 0 24px currentColor, 0 0 36px currentColor;
-            transition: width 0.1s, height: 0.1s;
-            mix-blend-mode: screen;
-        }
+  /* Status Colors */
+  --danger: #ff2a5f;
+  --danger-glow: rgba(255, 42, 95, 0.5);
+  --success: #00e676;
+  --success-glow: rgba(0, 230, 118, 0.5);
+  --warning: #ffab00;
+  --info: #00b0ff;
 
-        .laser-trail {
-            position: fixed;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 99998;
-            transform: translate(-50%, -50%);
-            opacity: 0.65;
-            box-shadow: 0 0 8px currentColor;
-        }
+  /* Typography */
+  --text-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.72);
+  --text-subtle: rgba(255, 255, 255, 0.48);
+  --font-art: 'Syne', sans-serif;
+  --font-ui: 'Outfit', sans-serif;
+  --font-handwriting: 'Caveat', cursive;
+  --font-classic: 'Cinzel', serif;
 
-        /* ==========================================================================
-           3. FULL-SCREEN CLEAN SHORTS CONTAINER (No Dead Dark Space)
-           ========================================================================== */
-        .full-viewport-container {
-            position: relative;
-            width: 100vw;
-            height: 100vh;
-            background: #000;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
+  /* Diary Book Palette */
+  --parchment: #fcf8ec;
+  --parchment-dark: #ebd9b8;
+  --parchment-line: rgba(26, 21, 18, 0.15);
+  --ink: #1a1512;
+  --ink-muted: rgba(26, 21, 18, 0.42);
 
-        /* ==========================================================================
-           4. LEFT-CORNER NAVIGATION (Glass Frame Only)
-           ========================================================================== */
-        .left-corner-nav {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            z-index: 40;
-            background: rgba(15, 15, 15, 0.75);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            padding: 12px;
-            border-radius: 14px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
-            max-height: 85vh;
-            overflow-y: auto;
-            scrollbar-width: none;
-        }
-        .left-corner-nav::-webkit-scrollbar { display: none; }
+  /* Borders & Radii */
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.25);
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
 
-        .nav-item {
-            font-family: var(--font-art);
-            font-size: 13px;
-            font-weight: 700;
-            color: rgba(255, 255, 255, 0.55);
-            cursor: pointer;
-            transition: all 0.25s ease;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            padding: 9px 14px;
-            border-radius: 8px;
-            white-space: nowrap;
-        }
-        .nav-item:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.08);
-        }
-        .nav-item.active {
-            color: #000;
-            background: var(--brand-cyan);
-            transform: scale(1.03);
-            box-shadow: 0 0 18px var(--brand-cyan);
-        }
+  /* Spacing & Layout */
+  --nav-height-mobile: 62px;
+  --nav-height-desktop: 68px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
 
-        /* ==========================================================================
-           5. FULL-BLEED VIDEO FEED (Clean Shorts Format)
-           ========================================================================== */
-        .feed-container {
-            height: 100vh;
-            width: 100vw;
-            overflow-y: scroll;
-            scroll-snap-type: y mandatory;
-            scroll-behavior: smooth;
-            scrollbar-width: none;
-            position: relative;
-            z-index: 10;
-        }
-        .feed-container.no-scroll { overflow-y: hidden !important; }
-        
-        .video-container {
-            position: relative;
-            height: 100vh;
-            width: 100vw;
-            scroll-snap-align: start;
-            scroll-snap-stop: always;
-            background: #000;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        
-        .yt-placeholder {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background-size: cover;
-            background-position: center;
-            filter: blur(10px);
-            opacity: 0.4;
-            z-index: 1;
-        }
-        
-        .yt-iframe-wrapper {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            z-index: 2;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-        }
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --transition-fast: 0.18s ease;
+  --transition-med: 0.3s ease;
+  --transition-slow: 0.5s var(--ease-out-expo);
 
-        .yt-iframe {
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            transform: scale(1.3); /* Fills screen completely without black letterboxing */
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
+  /* Z-Index Layers */
+  --z-video: 2;
+  --z-overlay: 12;
+  --z-actions: 22;
+  --z-nav: 100;
+  --z-quiz: 150;
+  --z-confetti: 180;
+  --z-diary: 200;
+  --z-break: 300;
+  --z-interests: 350;
+  --z-toast: 400;
+  --z-cursor: 99999;
+}
 
-        /* Clean gradient overlay for text readability - NO global heavy blur */
-        .ui-overlay {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            z-index: 12;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 35%, transparent 70%);
-            pointer-events: none;
-        }
-        .ui-overlay > * { pointer-events: auto; }
+/* Global Reset */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
 
-        /* ==========================================================================
-           6. TIKTOK SIDE ACTIONS & CREATOR INFO
-           ========================================================================== */
-        .side-actions {
-            position: absolute;
-            bottom: 45px;
-            right: 25px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 22px;
-            z-index: 20;
-        }
-        .action-btn {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            cursor: pointer;
-            filter: drop-shadow(0px 3px 6px rgba(0,0,0,0.8));
-            transition: transform 0.2s;
-        }
-        .action-btn i { font-size: 34px; margin-bottom: 5px; transition: 0.3s; }
-        .action-btn:active i { transform: scale(0.75); }
-        .action-btn.liked i { color: var(--danger); animation: heartBurst 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        
-        .diary-btn i { color: #f1c40f; text-shadow: 0 0 12px rgba(241, 196, 15, 0.6); }
-        .action-text { font-size: 13px; font-weight: 700; text-shadow: 1px 1px 3px #000; }
+html,
+body {
+  height: 100%;
+  width: 100%;
+  min-height: 100dvh;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
 
-        .profile-pic-container {
-            position: relative;
-            margin-bottom: 8px;
-        }
-        .profile-pic {
-            width: 54px;
-            height: 54px;
-            border-radius: 50%;
-            border: 2px solid #fff; 
-            background: url('https://images.unsplash.com/photo-1511367461989-f85a21fda167?auto=format&fit=crop&w=200&q=80') center/cover;
-            box-shadow: 0 0 20px rgba(0, 255, 204, 0.6);
-        }
-        .profile-pic-container::after {
-            content: '+';
-            position: absolute;
-            bottom: -5px; left: 50%;
-            transform: translateX(-50%);
-            background: var(--danger);
-            width: 22px; height: 22px;
-            border-radius: 50%;
-            display: flex; justify-content: center; align-items: center;
-            font-size: 14px; font-weight: bold;
-            border: 2px solid #fff;
-        }
+/* Enable custom laser cursor only on fine-pointer desktop devices */
+@media (pointer: fine) and (hover: hover) {
+  body.has-laser-cursor,
+  body.has-laser-cursor * {
+    cursor: none;
+  }
+}
 
-        .bottom-info {
-            position: absolute;
-            bottom: 35px;
-            left: 25px;
-            width: 65%;
-            z-index: 20;
-            text-shadow: 1px 1px 4px rgba(0,0,0,0.9);
-        }
-        .creator-name {
-            font-family: var(--font-art);
-            font-size: 20px;
-            font-weight: 800;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .verified-badge { color: var(--brand-cyan); font-size: 16px; }
-        .video-desc {
-            font-size: 16px;
-            font-weight: 400;
-            line-height: 1.4;
-            margin-bottom: 12px;
-            color: #f0f0f5;
-        }
-        .tags { font-weight: 700; color: var(--brand-cyan); }
-        .music-ticker {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 13px;
-            font-weight: 600;
-            background: rgba(15, 15, 15, 0.65);
-            padding: 7px 14px;
-            border-radius: 20px;
-            width: fit-content;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(255,255,255,0.12);
-        }
-        .music-ticker i { animation: spin 4s linear infinite; }
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
 
-        /* ==========================================================================
-           7. ENLARGED NOTEBOOK DIARY MODAL (Handwriting Font & Square Photo)
-           ========================================================================== */
-        .diary-modal {
-            position: absolute;
-            top: 100%; left: 0;
-            width: 100vw; height: 100vh;
-            background: var(--parchment);
-            z-index: 200;
-            transition: top 0.55s cubic-bezier(0.86, 0, 0.07, 1);
-            display: flex;
-            flex-direction: column;
-            box-shadow: inset 0 0 100px rgba(0,0,0,0.18);
-            background-image: 
-                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.5), rgba(0,0,0,0.03)),
-                url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23n)" opacity="0.05"/></svg>');
-        }
-        .diary-modal.open { top: 0; }
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
 
-        .diary-header {
-            padding: 30px 40px 15px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            border-bottom: 3px solid var(--parchment-dark);
-            position: relative;
-        }
-        .close-diary {
-            position: absolute;
-            top: 25px; right: 35px;
-            font-size: 30px;
-            color: var(--ink);
-            cursor: pointer;
-            opacity: 0.8;
-            transition: transform 0.2s;
-        }
-        .close-diary:hover { transform: scale(1.1); }
-        
-        .diary-profile-wrapper {
-            position: relative;
-            width: 120px;
-            height: 120px;
-            margin-bottom: 12px;
-        }
-        .diary-profile-pic {
-            width: 100%; height: 100%;
-            object-fit: cover;
-            border-radius: 10px; /* Clean square frame */
-            border: 3.5px solid var(--ink);
-            box-shadow: 5px 5px 15px rgba(0,0,0,0.25);
-            cursor: pointer;
-        }
-        .feather-decor {
-            position: absolute;
-            color: var(--ink);
-            font-size: 40px;
-            opacity: 0.8;
-            pointer-events: none;
-        }
-        .feather-left { top: 30px; left: -38px; transform: rotate(-35deg); }
-        .feather-right { top: 30px; right: -38px; transform: rotate(35deg) scaleX(-1); }
+button:focus-visible,
+a:focus-visible,
+.nav-item:focus-visible,
+.interest-chip:focus-visible,
+.action-btn:focus-visible {
+  outline: 2px solid var(--brand-cyan);
+  outline-offset: 2px;
+}
 
-        .diary-name-input {
-            background: transparent;
-            border: none;
-            text-align: center;
-            font-family: var(--font-classic);
-            font-size: 24px;
-            font-weight: 800;
-            color: var(--ink);
-            outline: none;
-            width: 50%;
-            border-bottom: 2px dashed rgba(26, 21, 18, 0.35);
-            padding-bottom: 4px;
-        }
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 204, 0.4);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-cyan);
+}
 
-        /* Lined Notebook Body with Clear Handwriting Font */
-        .diary-body {
-            flex: 1;
-            padding: 25px 50px;
-            position: relative;
-            background: repeating-linear-gradient(
-                transparent, transparent 38px, 
-                rgba(26, 21, 18, 0.15) 38px, rgba(26, 21, 18, 0.15) 39px
-            );
-        }
-        .gothic-textarea {
-            width: 100%; height: 100%;
-            background: transparent;
-            border: none;
-            outline: none;
-            resize: none;
-            font-family: var(--font-handwriting); /* Gorgeous legible handwriting font */
-            font-size: 30px; 
-            font-weight: 700;
-            color: var(--ink);
-            line-height: 39px; /* Aligns perfectly with notebook lines */
-            padding-top: 2px;
-        }
-        .gothic-textarea::placeholder { color: rgba(26, 21, 18, 0.35); }
+/*
+========================================================================
+2. MULTI-COLOR LASER CURSOR ENGINE
+========================================================================
+*/
+.laser-cursor {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  transform: translate(-50%, -50%);
+  color: var(--brand-cyan);
+  background: currentColor;
+  box-shadow: 0 0 12px currentColor, 0 0 24px currentColor, 0 0 36px currentColor;
+  transition: width 0.12s ease, height 0.12s ease, opacity 0.2s ease;
+  mix-blend-mode: screen;
+  opacity: 0;
+  will-change: left, top;
+}
 
-        .emoji-bar {
-            background: rgba(235, 217, 184, 0.92);
-            padding: 18px;
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            border-top: 3px solid var(--ink);
-            backdrop-filter: blur(8px);
-        }
-        .emoji-btn {
-            font-size: 26px;
-            cursor: pointer;
-            transition: transform 0.2s;
-            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.15));
-        }
-        .emoji-btn:active { transform: scale(0.75); }
+.laser-cursor.visible {
+  opacity: 1;
+}
 
-        /* ==========================================================================
-           8. CHECKPOINT QUIZ MODAL
-           ========================================================================== */
-        .quiz-modal {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            background: rgba(0, 0, 0, 0.95);
-            z-index: 150;
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 30px;
-            text-align: center;
-            opacity: 0;
-            transition: opacity 0.4s;
-        }
-        .quiz-modal.active { display: flex; opacity: 1; }
-        .quiz-glow {
-            position: absolute; width: 320px; height: 320px;
-            background: radial-gradient(circle, var(--brand-glow) 0%, transparent 70%);
-            top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: -1;
-        }
-        .quiz-title { font-family: var(--font-art); color: var(--brand-cyan); font-size: 34px; margin-bottom: 6px; font-weight: 800; }
-        .quiz-subtitle { color: #fff; font-weight: 400; margin-bottom: 30px; font-size: 15px; opacity: 0.7; }
-        .quiz-question { font-size: 22px; font-weight: 600; margin-bottom: 25px; line-height: 1.4; max-width: 580px; }
-        .quiz-options { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 14px; }
-        .quiz-btn {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255,255,255,0.15);
-            color: #fff; padding: 18px 22px;
-            font-size: 16px; font-family: var(--font-ui); font-weight: 600;
-            border-radius: 14px; cursor: pointer; transition: all 0.2s;
-            text-align: left;
-        }
-        .quiz-btn:hover { background: rgba(255, 255, 255, 0.09); }
-        .quiz-btn.correct { background: var(--success); color: #000; border-color: var(--success); box-shadow: 0 0 20px rgba(0,230,118,0.5); }
-        .quiz-btn.wrong { background: var(--danger); color: #fff; border-color: var(--danger); animation: shake 0.4s; }
+.laser-cursor.clicking {
+  width: 24px;
+  height: 24px;
+}
 
-        .explanation-box {
-            display: none; margin-top: 25px;
-            background: rgba(0, 255, 204, 0.08);
-            border-left: 4px solid var(--brand-cyan);
-            padding: 18px; border-radius: 0 10px 10px 0;
-            text-align: left; max-width: 520px;
-            animation: slideUpFade 0.4s forwards;
-        }
-        .exp-title { font-family: var(--font-art); font-weight: 800; color: var(--brand-cyan); margin-bottom: 6px; font-size: 16px; }
-        .exp-text { font-size: 15px; line-height: 1.5; }
-        
-        .continue-btn {
-            display: none; margin-top: 25px;
-            background: #fff; color: #000;
-            padding: 15px 35px; font-family: var(--font-art); font-weight: 800;
-            border-radius: 35px; border: none; font-size: 17px; cursor: pointer;
-            box-shadow: 0 4px 18px rgba(255,255,255,0.35); transition: transform 0.2s;
-        }
-        .continue-btn:active { transform: scale(0.92); }
+.laser-trail {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: calc(var(--z-cursor) - 1);
+  transform: translate(-50%, -50%);
+  color: var(--brand-cyan);
+  background: currentColor;
+  opacity: 0;
+  box-shadow: 0 0 8px currentColor;
+  transition: opacity 0.2s ease;
+  will-change: left, top;
+}
 
-        /* ==========================================================================
-           9. ANIMATIONS & EFFECTS
-           ========================================================================== */
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-        @keyframes heartBurst { 0% { transform: scale(1); } 50% { transform: scale(1.5); } 100% { transform: scale(1); } }
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); }
-            50% { transform: translateX(10px); } 75% { transform: translateX(-10px); }
-        }
-        @keyframes slideUpFade { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-        
-        .floating-heart {
-            position: absolute; color: var(--danger); font-size: 75px;
-            pointer-events: none; z-index: 50; transform: translate(-50%, -50%) scale(0);
-            animation: floatUp 0.9s ease-out forwards; filter: drop-shadow(0 0 15px rgba(255,42,95,0.8));
-        }
-        @keyframes floatUp {
-            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
-            25% { transform: translate(-50%, -50%) scale(1.2) rotate(-10deg); }
-            100% { transform: translate(-50%, -200px) scale(1) rotate(15deg); opacity: 0; }
-        }
-        
-        #confetti-canvas {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none; z-index: 180; display: none;
-        }
-    </style>
+.laser-trail.visible {
+  opacity: 0.65;
+}
+
+/* Hide laser cursor on touch devices (phones/tablets) */
+@media (pointer: coarse), (hover: none) {
+  .laser-cursor,
+  .laser-trail {
+    display: none !important;
+  }
+}
+
+/*
+========================================================================
+3. FULL-SCREEN CLEAN SHORTS CONTAINER
+========================================================================
+*/
+.full-viewport-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+========================================================================
+4. UNIVERSAL RESPONSIVE NAVIGATION BAR (VISIBLE ON ANY DEVICE)
+   - Small Android phones -> Tablets -> Laptops -> Computers -> Smart TVs
+   - No blurry glass covering videos; clean solid-dark bar at top
+========================================================================
+*/
+.top-universal-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: var(--z-nav);
+  background: var(--bg-nav-solid);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: calc(8px + var(--safe-top)) clamp(10px, 2vw, 24px) 8px clamp(10px, 2vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(8px, 1.5vw, 18px);
+  min-height: var(--nav-height-desktop);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+}
+
+.nav-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.nav-brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-art);
+  font-weight: 800;
+  font-size: clamp(15px, 1.8vw, 20px);
+  letter-spacing: 1px;
+  color: var(--text-main);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nav-brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand-cyan);
+  box-shadow: 0 0 12px var(--brand-cyan);
+  flex-shrink: 0;
+}
+
+.nav-brand-text span {
+  color: var(--brand-cyan);
+}
+
+/* Scrollable Category & Interest Strip */
+.nav-categories-scroll {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 0.9vw, 10px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 4px;
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+}
+
+.nav-categories-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .nav-categories-scroll {
+    justify-content: center;
+  }
+}
+
+.nav-item {
+  font-family: var(--font-art);
+  font-size: clamp(11px, 1vw, 13px);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: clamp(6px, 0.7vw, 8px) clamp(10px, 1.2vw, 16px);
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-item i {
+  font-size: 0.9em;
+  opacity: 0.85;
+}
+
+.nav-item:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.nav-item.active {
+  color: #000;
+  background: var(--brand-cyan);
+  border-color: var(--brand-cyan);
+  box-shadow: 0 0 14px rgba(0, 255, 204, 0.45);
+}
+
+.nav-item.interest-pick-btn {
+  border-color: rgba(255, 0, 127, 0.55);
+  color: #ff85c0;
+  background: rgba(255, 0, 127, 0.1);
+}
+
+.nav-item.interest-pick-btn:hover {
+  background: rgba(255, 0, 127, 0.25);
+  color: #fff;
+}
+
+/* Right Utility Controls in Nav Bar */
+.nav-right-tools {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 0.9vw, 12px);
+  flex-shrink: 0;
+}
+
+.nav-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: clamp(11px, 0.9vw, 12px);
+  font-weight: 700;
+  color: var(--brand-cyan);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-timer-pill.warning {
+  color: var(--warning);
+  border-color: rgba(255, 171, 0, 0.5);
+  animation: pulseSoft 1.5s infinite;
+}
+
+.nav-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: clamp(11px, 0.95vw, 13px);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: var(--transition-fast);
+}
+
+.nav-tool-btn:hover {
+  background: rgba(0, 255, 204, 0.18);
+  border-color: var(--brand-cyan);
+  color: var(--brand-cyan);
+}
+
+.nav-tool-btn.active-mute {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* Mobile-only bottom row or compact nav tweaks */
+@media (max-width: 720px) {
+  .top-universal-nav {
+    flex-wrap: wrap;
+    padding: calc(6px + var(--safe-top)) 10px 8px 10px;
+    gap: 6px;
+  }
+  .nav-brand-group {
+    order: 1;
+  }
+  .nav-right-tools {
+    order: 2;
+    margin-left: auto;
+  }
+  .nav-categories-scroll {
+    order: 3;
+    width: 100%;
+    flex: 0 0 100%;
+    padding: 4px 0 2px 0;
+  }
+  .nav-tool-label {
+    display: none;
+  }
+  .nav-brand-logo {
+    font-size: 14px;
+  }
+}
+
+/* Very small Android phones (<= 380px) */
+@media (max-width: 380px) {
+  .nav-item {
+    font-size: 10px;
+    padding: 5px 9px;
+    letter-spacing: 0.5px;
+  }
+  .nav-timer-pill {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+  .nav-tool-btn {
+    padding: 5px 8px;
+  }
+}
+
+/* Smart TV & Ultra-Wide Screens (1920px+) */
+@media (min-width: 1920px) {
+  .top-universal-nav {
+    min-height: 82px;
+    padding: 12px 48px;
+  }
+  .nav-brand-logo {
+    font-size: 26px;
+  }
+  .nav-item {
+    font-size: 16px;
+    padding: 11px 22px;
+  }
+  .nav-timer-pill,
+  .nav-tool-btn {
+    font-size: 15px;
+    padding: 10px 18px;
+  }
+}
+
+/*
+========================================================================
+5. FULL-BLEED VIDEO FEED (NO GLASS COVER ON VIDEOS)
+   - Crystal-clear video playback
+   - Clean thumbnail before scrolled/selected
+   - Zero blur cover over the playing video
+========================================================================
+*/
+.feed-container {
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  position: relative;
+  z-index: 10;
+  background: #000;
+}
+
+.feed-container::-webkit-scrollbar {
+  display: none;
+}
+
+.feed-container.no-scroll {
+  overflow-y: hidden !important;
+}
+
+.video-container {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Clean sharp preview thumbnail (NO glass blur cover!) */
+.yt-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: none;
+  opacity: 1;
+  z-index: 1;
+  transition: opacity 0.35s ease;
+}
+
+.yt-placeholder.hidden-behind-video {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Clean iframe wrapper */
+.yt-iframe-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-video);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: transparent;
+}
+
+.yt-iframe {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  border: 0;
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.yt-iframe.loaded {
+  opacity: 1;
+}
+
+/* Play-on-demand prompt for videos after the 1st before scrolled/selected */
+.tap-to-play-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.2s ease, opacity 0.25s ease;
+}
+
+.tap-to-play-badge.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.9);
+}
+
+.tap-play-circle {
+  width: clamp(64px, 8vw, 88px);
+  height: clamp(64px, 8vw, 88px);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.72);
+  border: 2.5px solid var(--brand-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-cyan);
+  font-size: clamp(24px, 3vw, 34px);
+  box-shadow: 0 0 28px rgba(0, 255, 204, 0.38);
+  transition: var(--transition-fast);
+}
+
+.tap-to-play-badge:hover .tap-play-circle {
+  background: var(--brand-cyan);
+  color: #000;
+  transform: scale(1.08);
+}
+
+.tap-play-label {
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-family: var(--font-art);
+  font-size: clamp(11px, 1vw, 13px);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Minimal UI Overlay - NO GLASS COVER, clear unobstructed video */
+.ui-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-overlay);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* Light bottom-only scrim purely so creator text stays readable */
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.22) 22%,
+    transparent 45%
+  );
+  pointer-events: none;
+}
+
+.ui-overlay > * {
+  pointer-events: auto;
+}
+
+/* Video Progress / Position Indicator */
+.video-index-pill {
+  position: absolute;
+  top: calc(var(--nav-height-desktop) + 12px);
+  right: clamp(12px, 2vw, 24px);
+  z-index: 25;
+  background: rgba(0, 0, 0, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.8px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .video-index-pill {
+    top: calc(108px + var(--safe-top));
+    right: 12px;
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+}
+
+/* Keyboard Navigation Hint (Desktop / Smart TVs) */
+.keyboard-hint-bar {
+  position: fixed;
+  bottom: calc(14px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.78);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.kbd-key {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--brand-cyan);
+  font-weight: 700;
+  font-size: 10px;
+}
+
+@media (max-width: 900px) {
+  .keyboard-hint-bar {
+    display: none;
+  }
+}
+
+/*
+========================================================================
+6. TIKTOK SIDE ACTIONS & CREATOR INFO
+========================================================================
+*/
+.side-actions {
+  position: absolute;
+  bottom: clamp(28px, 6vh, 60px);
+  right: clamp(12px, 2.5vw, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.2vh, 24px);
+  z-index: var(--z-actions);
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+  filter: drop-shadow(0px 2px 6px rgba(0, 0, 0, 0.9));
+  transition: transform 0.2s ease;
+  padding: 2px;
+}
+
+.action-btn i {
+  font-size: clamp(24px, 2.8vw, 34px);
+  margin-bottom: 4px;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.action-btn:hover i {
+  transform: scale(1.12);
+}
+
+.action-btn:active i {
+  transform: scale(0.78);
+}
+
+.action-btn.liked i {
+  color: var(--danger);
+  animation: heartBurst 0.5s var(--ease-spring);
+}
+
+.diary-btn i {
+  color: var(--brand-gold);
+  text-shadow: 0 0 12px rgba(241, 196, 15, 0.55);
+}
+
+.action-text {
+  font-size: clamp(11px, 0.95vw, 13px);
+  font-weight: 700;
+  text-shadow: 1px 1px 4px #000;
+}
+
+.profile-pic-container {
+  position: relative;
+  margin-bottom: 6px;
+}
+
+.profile-pic {
+  width: clamp(44px, 4vw, 56px);
+  height: clamp(44px, 4vw, 56px);
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: url('https://images.unsplash.com/photo-1511367461989-f85a21fda167?auto=format&fit=crop&w=200&q=80') center/cover;
+  box-shadow: 0 0 16px rgba(0, 255, 204, 0.5);
+}
+
+.profile-pic-container::after {
+  content: '+';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--danger);
+  color: #fff;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  border: 2px solid #fff;
+}
+
+.bottom-info {
+  position: absolute;
+  bottom: clamp(24px, 5vh, 45px);
+  left: clamp(14px, 2.5vw, 28px);
+  width: min(68%, 620px);
+  z-index: var(--z-actions);
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.95);
+}
+
+.creator-name {
+  font-family: var(--font-art);
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 800;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.verified-badge {
+  color: var(--brand-cyan);
+  font-size: 0.9em;
+}
+
+.video-desc {
+  font-size: clamp(13px, 1.25vw, 16px);
+  font-weight: 400;
+  line-height: 1.4;
+  margin-bottom: 10px;
+  color: #f4f6fa;
+}
+
+.tags {
+  font-weight: 700;
+  color: var(--brand-cyan);
+}
+
+.music-ticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(11px, 1vw, 13px);
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.65);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-ticker i {
+  animation: spin 4s linear infinite;
+  color: var(--brand-cyan);
+}
+
+@media (max-width: 480px) {
+  .bottom-info {
+    width: calc(100% - 86px);
+  }
+}
+
+/*
+========================================================================
+7. INTEREST PICKER MODAL (SELECT INTERESTS FROM NAV BAR)
+========================================================================
+*/
+.interests-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-interests);
+  background: rgba(5, 7, 12, 0.96);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(18px, 4vw, 40px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.interests-modal.active {
+  display: flex;
+  opacity: 1;
+}
+
+.interests-card {
+  width: 100%;
+  max-width: 680px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--bg-surface-elevated);
+  border: 1px solid rgba(0, 255, 204, 0.35);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 4vw, 38px);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
+  text-align: center;
+  position: relative;
+}
+
+.interests-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-size: 26px;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.interests-close:hover {
+  color: var(--brand-cyan);
+}
+
+.interests-title {
+  font-family: var(--font-art);
+  font-size: clamp(22px, 3.2vw, 32px);
+  font-weight: 800;
+  color: var(--brand-cyan);
+  margin-bottom: 8px;
+}
+
+.interests-subtitle {
+  font-size: clamp(13px, 1.2vw, 15px);
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.interests-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.interest-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font-family: var(--font-art);
+  font-size: clamp(13px, 1.1vw, 15px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: var(--transition-fast);
+}
+
+.interest-chip:hover {
+  border-color: var(--brand-cyan);
+  background: rgba(0, 255, 204, 0.12);
+}
+
+.interest-chip.selected {
+  background: var(--brand-cyan);
+  color: #000;
+  border-color: var(--brand-cyan);
+  box-shadow: 0 0 18px rgba(0, 255, 204, 0.45);
+}
+
+.interests-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-primary-pill {
+  background: var(--brand-cyan);
+  color: #000;
+  font-family: var(--font-art);
+  font-weight: 800;
+  font-size: 15px;
+  padding: 13px 30px;
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: var(--transition-fast);
+  box-shadow: 0 0 20px rgba(0, 255, 204, 0.35);
+}
+
+.btn-primary-pill:hover {
+  transform: scale(1.04);
+}
+
+.btn-ghost-pill {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-family: var(--font-art);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 13px 24px;
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: var(--transition-fast);
+}
+
+.btn-ghost-pill:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+/*
+========================================================================
+8. ENLARGED NOTEBOOK DIARY MODAL (Handwriting Font & Square Photo)
+========================================================================
+*/
+.diary-modal {
+  position: fixed;
+  top: 100%;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--parchment);
+  z-index: var(--z-diary);
+  transition: top 0.55s cubic-bezier(0.86, 0, 0.07, 1);
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.18);
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.5), rgba(0, 0, 0, 0.03)),
+    url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23n)" opacity="0.05"/></svg>');
+}
+
+.diary-modal.open {
+  top: 0;
+}
+
+.diary-header {
+  padding: clamp(18px, 3vw, 30px) clamp(16px, 4vw, 40px) 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-bottom: 3px solid var(--parchment-dark);
+  position: relative;
+}
+
+.close-diary {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  font-size: 28px;
+  color: var(--ink);
+  cursor: pointer;
+  opacity: 0.8;
+  transition: transform 0.2s;
+  padding: 6px;
+}
+
+.close-diary:hover {
+  transform: scale(1.1);
+}
+
+.diary-profile-wrapper {
+  position: relative;
+  width: clamp(86px, 12vw, 120px);
+  height: clamp(86px, 12vw, 120px);
+  margin-bottom: 12px;
+}
+
+.diary-profile-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 3.5px solid var(--ink);
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.feather-decor {
+  position: absolute;
+  color: var(--ink);
+  font-size: clamp(26px, 4vw, 40px);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.feather-left {
+  top: 24px;
+  left: -32px;
+  transform: rotate(-35deg);
+}
+
+.feather-right {
+  top: 24px;
+  right: -32px;
+  transform: rotate(35deg) scaleX(-1);
+}
+
+.diary-name-input {
+  background: transparent;
+  border: none;
+  text-align: center;
+  font-family: var(--font-classic);
+  font-size: clamp(18px, 2.5vw, 24px);
+  font-weight: 800;
+  color: var(--ink);
+  outline: none;
+  width: min(80%, 380px);
+  border-bottom: 2px dashed rgba(26, 21, 18, 0.35);
+  padding-bottom: 4px;
+}
+
+.diary-body {
+  flex: 1;
+  padding: clamp(16px, 3vw, 25px) clamp(16px, 5vw, 50px);
+  position: relative;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 38px,
+    var(--parchment-line) 38px,
+    var(--parchment-line) 39px
+  );
+}
+
+.gothic-textarea {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: var(--font-handwriting);
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 39px;
+  padding-top: 2px;
+}
+
+.gothic-textarea::placeholder {
+  color: var(--ink-muted);
+}
+
+.emoji-bar {
+  background: rgba(235, 217, 184, 0.96);
+  padding: clamp(12px, 2vw, 18px);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(12px, 2.5vw, 25px);
+  border-top: 3px solid var(--ink);
+}
+
+.emoji-btn {
+  font-size: clamp(22px, 3vw, 26px);
+  cursor: pointer;
+  transition: transform 0.2s;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.15));
+}
+
+.emoji-btn:active {
+  transform: scale(0.75);
+}
+
+/*
+========================================================================
+9. CHECKPOINT QUIZ MODAL (Disappears once answered)
+========================================================================
+*/
+.quiz-modal {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: var(--z-quiz);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(18px, 4vw, 36px);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  overflow-y: auto;
+}
+
+.quiz-modal.active {
+  display: flex;
+  opacity: 1;
+}
+
+.quiz-glow {
+  position: absolute;
+  width: min(320px, 70vw);
+  height: min(320px, 70vw);
+  background: radial-gradient(circle, var(--brand-glow) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.quiz-title {
+  font-family: var(--font-art);
+  color: var(--brand-cyan);
+  font-size: clamp(24px, 4vw, 36px);
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+
+.quiz-subtitle {
+  color: #fff;
+  font-weight: 400;
+  margin-bottom: 24px;
+  font-size: clamp(13px, 1.3vw, 15px);
+  opacity: 0.72;
+}
+
+.quiz-question {
+  font-size: clamp(18px, 2.2vw, 22px);
+  font-weight: 600;
+  margin-bottom: 22px;
+  line-height: 1.4;
+  max-width: 580px;
+}
+
+.quiz-options {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quiz-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  padding: clamp(14px, 2vw, 18px) clamp(16px, 2.4vw, 22px);
+  font-size: clamp(14px, 1.3vw, 16px);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.quiz-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--brand-cyan);
+}
+
+.quiz-btn.correct {
+  background: var(--success);
+  color: #000;
+  border-color: var(--success);
+  box-shadow: 0 0 20px var(--success-glow);
+}
+
+.quiz-btn.wrong {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+  animation: shake 0.4s;
+}
+
+.explanation-box {
+  display: none;
+  margin-top: 20px;
+  background: rgba(0, 255, 204, 0.1);
+  border-left: 4px solid var(--brand-cyan);
+  padding: 16px;
+  border-radius: 0 10px 10px 0;
+  text-align: left;
+  max-width: 520px;
+  width: 100%;
+  animation: slideUpFade 0.35s forwards;
+}
+
+.exp-title {
+  font-family: var(--font-art);
+  font-weight: 800;
+  color: var(--brand-cyan);
+  margin-bottom: 5px;
+  font-size: 15px;
+}
+
+.exp-text {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.continue-btn {
+  display: none;
+  margin-top: 22px;
+  background: #fff;
+  color: #000;
+  padding: 14px 32px;
+  font-family: var(--font-art);
+  font-weight: 800;
+  border-radius: var(--radius-pill);
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s;
+}
+
+.continue-btn:active {
+  transform: scale(0.92);
+}
+
+/*
+========================================================================
+10. 5-MINUTE BRAIN REFRESH / REST BREAK MODAL (LIKE TIKTOK)
+========================================================================
+*/
+.rest-break-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-break);
+  background: radial-gradient(circle at 50% 35%, #0c1f24 0%, #05070b 70%);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: clamp(20px, 5vw, 48px);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.rest-break-modal.active {
+  display: flex;
+  opacity: 1;
+}
+
+.rest-breathing-orb {
+  width: clamp(110px, 18vw, 150px);
+  height: clamp(110px, 18vw, 150px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 255, 204, 0.35) 0%, rgba(0, 255, 204, 0.05) 70%);
+  border: 2px solid var(--brand-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  box-shadow: 0 0 40px rgba(0, 255, 204, 0.25);
+  animation: breatheOrb 6s ease-in-out infinite;
+}
+
+.rest-breathing-orb i {
+  font-size: clamp(36px, 5vw, 52px);
+  color: var(--brand-cyan);
+}
+
+.rest-badge {
+  font-family: var(--font-art);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--brand-cyan);
+  background: rgba(0, 255, 204, 0.1);
+  border: 1px solid rgba(0, 255, 204, 0.35);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 14px;
+}
+
+.rest-title {
+  font-family: var(--font-art);
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.rest-subtitle {
+  max-width: 500px;
+  font-size: clamp(14px, 1.4vw, 17px);
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.rest-countdown {
+  font-family: var(--font-art);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  color: var(--brand-cyan);
+  margin-bottom: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rest-tips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  max-width: 540px;
+}
+
+.rest-tip-pill {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Toast Notification */
+.vibez-toast {
+  position: fixed;
+  bottom: calc(28px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(12, 16, 24, 0.94);
+  border: 1px solid var(--brand-cyan);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  z-index: var(--z-toast);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
+}
+
+.vibez-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/*
+========================================================================
+11. ANIMATIONS & EFFECTS
+========================================================================
+*/
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes heartBurst {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+  75% { transform: translateX(-10px); }
+}
+
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes breatheOrb {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.16); opacity: 1; }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+.floating-heart {
+  position: absolute;
+  color: var(--danger);
+  font-size: 72px;
+  pointer-events: none;
+  z-index: 50;
+  transform: translate(-50%, -50%) scale(0);
+  animation: floatUp 0.9s ease-out forwards;
+  filter: drop-shadow(0 0 15px rgba(255, 42, 95, 0.8));
+}
+
+@keyframes floatUp {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  25% { transform: translate(-50%, -50%) scale(1.2) rotate(-10deg); }
+  100% { transform: translate(-50%, -200px) scale(1) rotate(15deg); opacity: 0; }
+}
+
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--z-confetti);
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feed-container { scroll-behavior: auto; }
+  .rest-breathing-orb,
+  .music-ticker i { animation: none !important; }
+}
+</style>
 </head>
 <body>
 
-    <!-- Dynamic Laser Cursor -->
-    <div class="laser-cursor" id="laser-cursor"></div>
-    <div class="laser-trail" id="laser-trail"></div>
+<!-- Dynamic Multi-Color Laser Cursor -->
+<div class="laser-cursor" id="laser-cursor"></div>
+<div class="laser-trail" id="laser-trail"></div>
 
-    <!-- Success Sound Audio Element -->
-    <audio id="success-sound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3" preload="auto"></audio>
+<!-- Success Sound Audio Element -->
+<audio id="success-sound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3" preload="auto"></audio>
 
-    <!-- FULL SCREEN SHORTS CONTAINER -->
-    <div class="full-viewport-container">
-        
-        <!-- Left Corner Navigation -->
-        <div class="left-corner-nav" id="left-corner-nav"></div>
+<!-- FULL SCREEN SHORTS CONTAINER -->
+<div class="full-viewport-container">
 
-        <!-- Scrollable Feed -->
-        <div class="feed-container" id="feed-container"></div>
-
-        <!-- Checkpoint Quiz Interceptor -->
-        <div class="quiz-modal" id="quiz-modal">
-            <div class="quiz-glow"></div>
-            <div class="quiz-title">Knowledge Checkpoint</div>
-            <div class="quiz-subtitle">Prove you are mastering the feed, not just swiping.</div>
-            <div class="quiz-question" id="quiz-q-text">Loading...</div>
-            
-            <div class="quiz-options" id="quiz-options-container"></div>
-
-            <div class="explanation-box" id="quiz-explanation">
-                <div class="exp-title">The Blueprint:</div>
-                <div class="exp-text" id="exp-text-content"></div>
-            </div>
-
-            <button class="continue-btn" id="continue-scroll-btn" onclick="resumeScrolling()">Unlock Feed</button>
-        </div>
-
-        <!-- ENLARGED NOTEBOOK DIARY MODAL -->
-        <div class="diary-modal" id="diary-modal">
-            <div class="diary-header">
-                <i class="fas fa-times close-diary" onclick="toggleDiary()"></i>
-                <div class="diary-profile-wrapper">
-                    <i class="fas fa-feather-alt feather-decor feather-left"></i>
-                    <i class="fas fa-feather-alt feather-decor feather-right"></i>
-                    
-                    <img src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?auto=format&fit=crop&w=200&q=80" 
-                         id="diary-img" class="diary-profile-pic" onclick="document.getElementById('img-upload').click()">
-                    <input type="file" id="img-upload" style="display:none" accept="image/*" onchange="uploadDiaryImage(event)">
-                </div>
-                <input type="text" class="diary-name-input" id="diary-name" placeholder="Enter Thy Name..." value="Master Scholar">
-            </div>
-            
-            <div class="diary-body">
-                <textarea class="gothic-textarea" id="diary-notes" placeholder="Scribe thy thoughts, reflections, and brilliance here..."></textarea>
-            </div>
-
-            <div class="emoji-bar">
-                <div class="emoji-btn" onclick="addEmoji('💀')">💀</div>
-                <div class="emoji-btn" onclick="addEmoji('🔥')">🔥</div>
-                <div class="emoji-btn" onclick="addEmoji('🐐')">🐐</div>
-                <div class="emoji-btn" onclick="addEmoji('📈')">📈</div>
-                <div class="emoji-btn" onclick="addEmoji('🧠')">🧠</div>
-                <div class="emoji-btn" onclick="addEmoji('💸')">💸</div>
-                <div class="emoji-btn" onclick="addEmoji('⚡')">⚡</div>
-            </div>
-        </div>
-
-        <!-- Confetti Overlay -->
-        <canvas id="confetti-canvas"></canvas>
-
+  <!-- UNIVERSAL NAVIGATION BAR (Visible on ANY device) -->
+  <nav class="top-universal-nav" id="universal-nav" aria-label="UEFI VibeZ Navigation">
+    <div class="nav-brand-group">
+      <div class="nav-brand-logo">
+        <span class="nav-brand-dot"></span>
+        <span class="nav-brand-text">UEFI <span>VibeZ</span></span>
+      </div>
     </div>
 
-    <!-- YouTube Iframe API -->
-    <script src="https://www.youtube.com/iframe_api"></script>
-    <script>
-        /* ==========================================================================
-           1. DATABASE & CONFIGURATION
-           ========================================================================== */
-        const UEFI_DATABASE = {
-            "FACTS": {
-                videos: ["z2rKDh9mh7Q", "jujgSDPlDOI", "lWGsVKlPz4s", "PwLki5sEQ8w", "suDhVin86Ps", "ZAIxy0_KrDg"],
-                quizzes: [
-                    { q: "What fundamentally separates an asset from a liability?", opts: ["Assets generate cash flow; liabilities consume it", "Assets are physical; liabilities are digital", "There is no difference"], ans: 0, exp: "The wealthy acquire assets. The average person acquires liabilities thinking they are assets." },
-                    { q: "What does the Rule of 72 calculate?", opts: ["Your tax bracket", "How long it takes an investment to double", "Your retirement age"], ans: 1, exp: "Divide 72 by your interest rate to find out how many years it takes for your money to double." }
-                ]
-            },
-            "HISTORY": {
-                videos: ["0KQOrJ_K6ps", "i83WzFygvZ4", "lSflLzfWTUs"],
-                quizzes: [
-                    { q: "Why do top strategists constantly study history?", opts: ["To memorize dates", "Because macroeconomic and civilizational cycles repeat", "To find old maps"], ans: 1, exp: "Human nature and economic cycles repeat across centuries. History is the ultimate playbook." }
-                ]
-            },
-            "MATH": {
-                videos: ["-iiY2bqn9Wo", "UidCElWKF0E", "q_OGsBDRgz4", "pK9b1D3CUmg"],
-                quizzes: [
-                    { q: "What is the compounding result of getting 1% better every single day for a year?", opts: ["3.6x better", "37.78x better", "10x better"], ans: 1, exp: "(1.01)^365 = 37.78. Small daily improvements lead to massive compounding over time." }
-                ]
-            },
-            "SCIENCE": {
-                videos: ["oR94cicO7xM", "5U-V0y-fkSw", "nHAFnH3xRl4", "ISUPZmjAWlQ", "ql0DrRJOpNg"],
-                quizzes: [
-                    { q: "How does the Second Law of Thermodynamics apply to daily life?", opts: ["Unattended systems naturally degrade into chaos without energy input", "Everything becomes cleaner over time", "Energy is created infinitely"], ans: 0, exp: "If you don't invest energy into your fitness, mind, or business, they naturally decay." }
-                ]
-            },
-            "VIBES": {
-                videos: ["KHAOa2HrNTw", "3cSEEbwGKGk", "aYgA6cIzqm8", "7GBm5rbr50U", "mxb2sBLNK5Y", "9CRB8FTsErs", "txkwg5f37ws", "hlXD_AXtSIY"],
-                quizzes: [
-                    { q: "What is the primary danger of constant unearned dopamine loops?", opts: ["They raise your baseline, making hard work feel impossible", "They improve your attention span", "They burn computer screens"], ans: 0, exp: "Endless scrolling destroys your dopamine receptors. Protect your focus." }
-                ]
+    <!-- Scrollable Categories + Interests Selector -->
+    <div class="nav-categories-scroll" id="nav-categories-scroll" role="tablist"></div>
+
+    <!-- Right Controls: 5-min Rest Timer, Sound, Diary -->
+    <div class="nav-right-tools">
+      <div class="nav-timer-pill" id="rest-timer-pill" title="5-Minute Brain Refresh Timer">
+        <i class="fas fa-brain"></i>
+        <span id="rest-timer-text">05:00</span>
+      </div>
+      <button class="nav-tool-btn" id="sound-toggle-btn" onclick="toggleGlobalMute()" aria-label="Toggle Sound" title="Toggle Sound">
+        <i class="fas fa-volume-up" id="sound-toggle-icon"></i>
+        <span class="nav-tool-label" id="sound-toggle-label">Sound</span>
+      </button>
+      <button class="nav-tool-btn" onclick="toggleDiary()" aria-label="Open Diary" title="Open Diary">
+        <i class="fas fa-book"></i>
+        <span class="nav-tool-label">Diary</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Scrollable Feed -->
+  <div class="feed-container" id="feed-container"></div>
+
+  <!-- Keyboard Navigation Hint (Desktop & Smart TVs) -->
+  <div class="keyboard-hint-bar" aria-hidden="true">
+    <span><span class="kbd-key">↑</span> <span class="kbd-key">↓</span> Scroll Videos</span>
+    <span><span class="kbd-key">Space</span> Play / Pause</span>
+    <span><span class="kbd-key">M</span> Mute</span>
+    <span><span class="kbd-key">D</span> Diary</span>
+  </div>
+
+  <!-- INTERESTS PICKER MODAL -->
+  <div class="interests-modal" id="interests-modal" role="dialog" aria-modal="true" aria-labelledby="interests-heading">
+    <div class="interests-card">
+      <button class="interests-close" onclick="closeInterestsModal()" aria-label="Close interests">&times;</button>
+      <h2 class="interests-title" id="interests-heading">Pick Your Interests</h2>
+      <p class="interests-subtitle">Select the topics you want in your UEFI VibeZ feed. You can change these anytime from the nav bar.</p>
+      <div class="interests-grid" id="interests-grid"></div>
+      <div class="interests-actions">
+        <button class="btn-ghost-pill" onclick="selectAllInterests()">Select All</button>
+        <button class="btn-primary-pill" onclick="saveAndApplyInterests()">Save &amp; Watch</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkpoint Quiz Interceptor (Disappears automatically once answered correctly) -->
+  <div class="quiz-modal" id="quiz-modal" role="dialog" aria-modal="true">
+    <div class="quiz-glow"></div>
+    <div class="quiz-title">Knowledge Checkpoint</div>
+    <div class="quiz-subtitle">Prove you are mastering the feed, not just swiping.</div>
+    <div class="quiz-question" id="quiz-q-text">Loading...</div>
+    <div class="quiz-options" id="quiz-options-container"></div>
+    <div class="explanation-box" id="quiz-explanation">
+      <div class="exp-title">The Blueprint:</div>
+      <div class="exp-text" id="exp-text-content"></div>
+    </div>
+    <button class="continue-btn" id="continue-scroll-btn" onclick="resumeScrolling()">Continue Scrolling</button>
+  </div>
+
+  <!-- 5-MINUTE BRAIN REFRESH / REST BREAK MODAL (Like TikTok) -->
+  <div class="rest-break-modal" id="rest-break-modal" role="dialog" aria-modal="true">
+    <div class="rest-breathing-orb">
+      <i class="fas fa-spa"></i>
+    </div>
+    <div class="rest-badge">UEFI VibeZ &bull; 5-Minute Check-In</div>
+    <h2 class="rest-title">Time to Rest Your Brain</h2>
+    <p class="rest-subtitle">You've been learning and scrolling for 5 minutes. Take a quick breather like TikTok suggests — blink, stretch, grab water, and reset your focus.</p>
+    <div class="rest-countdown" id="rest-countdown">00:30</div>
+    <div class="rest-tips">
+      <span class="rest-tip-pill"><i class="fas fa-eye"></i> Look 20ft away</span>
+      <span class="rest-tip-pill"><i class="fas fa-tint"></i> Sip some water</span>
+      <span class="rest-tip-pill"><i class="fas fa-lungs"></i> 3 deep breaths</span>
+    </div>
+    <div class="interests-actions">
+      <button class="btn-primary-pill" onclick="resumeFromRestBreak()">I'm Refreshed — Continue</button>
+      <button class="btn-ghost-pill" onclick="snoozeRestBreak()">Remind Me in 5 Min</button>
+    </div>
+  </div>
+
+  <!-- ENLARGED NOTEBOOK DIARY MODAL -->
+  <div class="diary-modal" id="diary-modal" role="dialog" aria-modal="true">
+    <div class="diary-header">
+      <button class="close-diary" onclick="toggleDiary()" aria-label="Close diary"><i class="fas fa-times"></i></button>
+      <div class="diary-profile-wrapper">
+        <i class="fas fa-feather-alt feather-decor feather-left"></i>
+        <i class="fas fa-feather-alt feather-decor feather-right"></i>
+        <img src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?auto=format&fit=crop&w=200&q=80"
+             id="diary-img" class="diary-profile-pic" alt="Diary Profile"
+             onclick="document.getElementById('img-upload').click()">
+        <input type="file" id="img-upload" style="display:none" accept="image/*" onchange="uploadDiaryImage(event)">
+      </div>
+      <input type="text" class="diary-name-input" id="diary-name" placeholder="Enter Thy Name..." value="Master Scholar">
+    </div>
+    <div class="diary-body">
+      <textarea class="gothic-textarea" id="diary-notes" placeholder="Scribe thy thoughts, reflections, and brilliance here..."></textarea>
+    </div>
+    <div class="emoji-bar">
+      <button class="emoji-btn" onclick="addEmoji('🔥')" aria-label="Fire">🔥</button>
+      <button class="emoji-btn" onclick="addEmoji('💡')" aria-label="Idea">💡</button>
+      <button class="emoji-btn" onclick="addEmoji('🚀')" aria-label="Rocket">🚀</button>
+      <button class="emoji-btn" onclick="addEmoji('⚡')" aria-label="Lightning">⚡</button>
+      <button class="emoji-btn" onclick="addEmoji('👑')" aria-label="Crown">👑</button>
+      <button class="emoji-btn" onclick="addEmoji('🎯')" aria-label="Target">🎯</button>
+      <button class="emoji-btn" onclick="addEmoji('✨')" aria-label="Sparkles">✨</button>
+    </div>
+  </div>
+
+  <!-- Confetti Overlay -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Notification -->
+  <div class="vibez-toast" id="vibez-toast"></div>
+</div>
+
+<!-- YouTube Iframe API -->
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+/*
+========================================================================
+1. DATABASE & CONFIGURATION
+========================================================================
+*/
+const UEFI_DATABASE = {
+  "FACTS": {
+    icon: "fa-lightbulb",
+    videos: ["z2rKDh9mh7Q", "jujgSDPIDOI", "IWGsVKIPz4s", "PwLki5sEQ8w", "suDhVin86Ps", "ZAlxy0_KrDg"],
+    quizzes: [
+      {
+        q: "What fundamentally separates an asset from a liability?",
+        opts: ["Assets generate cash flow; liabilities consume it", "Assets are physical; liabilities are digital", "There is no difference"],
+        ans: 0,
+        exp: "The wealthy acquire assets. The average person acquires liabilities thinking they are assets."
+      },
+      {
+        q: "What does the Rule of 72 calculate?",
+        opts: ["Your tax bracket", "How long it takes an investment to double", "Your retirement age"],
+        ans: 1,
+        exp: "Divide 72 by your interest rate to find out how many years it takes for your money to double."
+      }
+    ]
+  },
+  "HISTORY": {
+    icon: "fa-landmark",
+    videos: ["0KQOrJ_K6ps", "i83WzFygvZ4", "ISfILzfWTUs"],
+    quizzes: [
+      {
+        q: "Why do top strategists constantly study history?",
+        opts: ["To memorize dates", "Because macroeconomic and civilizational cycles repeat", "To find old maps"],
+        ans: 1,
+        exp: "Human nature and economic cycles repeat across centuries. History is the ultimate playbook."
+      }
+    ]
+  },
+  "MATH": {
+    icon: "fa-square-root-alt",
+    videos: ["-iiY2bqn9Wo", "UidCEIWKF0E", "q_OGsBDRgz4", "pK9b1D3CUmg"],
+    quizzes: [
+      {
+        q: "What is the compounding result of getting 1% better every single day for a year?",
+        opts: ["3.6x better", "37.78x better", "10x better"],
+        ans: 1,
+        exp: "(1.01)^365 = 37.78. Small daily improvements lead to massive compounding over time."
+      }
+    ]
+  },
+  "SCIENCE": {
+    icon: "fa-atom",
+    videos: ["oR94cicO7xM", "5U-V0y-fkSw", "nHAFnH3xRI4", "ISUPZmjAWIQ", "ql0DrRJOpNg"],
+    quizzes: [
+      {
+        q: "How does the Second Law of Thermodynamics apply to daily life?",
+        opts: ["Unattended systems naturally degrade into chaos without energy input", "Everything becomes cleaner over time", "Energy is created infinitely"],
+        ans: 0,
+        exp: "If you don't invest energy into your fitness, mind, or business, they naturally decay."
+      }
+    ]
+  },
+  "VIBES": {
+    icon: "fa-bolt",
+    videos: ["KHAOa2HrNTw", "3cSEEbwGKGk", "aYgA6clzqm8", "7GBm5rbr50U", "mxb2sBLNK5Y", "9CRB8FTsErs", "txkwg5f37ws", "hIXD_AXtSIY"],
+    quizzes: [
+      {
+        q: "What is the primary danger of constant unearned dopamine loops?",
+        opts: ["They raise your baseline, making hard work feel impossible", "They improve your attention span", "They burn computer screens"],
+        ans: 0,
+        exp: "Endless scrolling destroys your dopamine receptors. Protect your focus."
+      }
+    ]
+  }
+};
+
+/*
+========================================================================
+2. APPLICATION STATE & CONFIGURATION
+========================================================================
+*/
+const REST_INTERVAL_SECONDS = 5 * 60; // 5 minutes = 300 seconds
+const REST_BREATH_SECONDS = 30;       // 30-second guided refresh timer
+
+let selectedInterests = loadSavedInterests();
+let currentCategory = selectedInterests[0] || "FACTS";
+let activeQuizPool = [];
+let isInterceptorActive = false;
+let isRestBreakActive = false;
+let isMuted = false;
+let hasUserInteracted = false; // Tracks if user scrolled, clicked, or pressed a key
+let videosWatched = 0;
+let activeVideoIndex = 0;
+let playerRegistry = {};
+let currentlyPlayingId = null;
+let feedIntersectionObserver = null;
+let feedVideosList = [];
+
+/* Rest Break Timer State */
+let restSecondsRemaining = REST_INTERVAL_SECONDS;
+let restIntervalHandle = null;
+let restBreathRemaining = REST_BREATH_SECONDS;
+let restBreathHandle = null;
+
+/* Laser Cursor State */
+const laserColors = ['#00ffcc', '#ff007f', '#00e676', '#f1c40f', '#3498db', '#9b59b6'];
+let colorIdx = 0;
+if (window.matchMedia('(pointer: fine) and (hover: hover)').matches) {
+  document.body.classList.add('has-laser-cursor');
+  document.addEventListener('mousemove', (e) => {
+    const cursor = document.getElementById('laser-cursor');
+    const trail = document.getElementById('laser-trail');
+    if (!cursor || !trail) return;
+    cursor.classList.add('visible');
+    trail.classList.add('visible');
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      trail.style.left = e.clientX + 'px';
+      trail.style.top = e.clientY + 'px';
+    }, 35);
+    if (Math.random() < 0.12) {
+      colorIdx = (colorIdx + 1) % laserColors.length;
+      const col = laserColors[colorIdx];
+      cursor.style.color = col;
+      trail.style.color = col;
+    }
+  }, { passive: true });
+  document.addEventListener('mousedown', () => {
+    const cursor = document.getElementById('laser-cursor');
+    if (cursor) cursor.classList.add('clicking');
+  });
+  document.addEventListener('mouseup', () => {
+    const cursor = document.getElementById('laser-cursor');
+    if (cursor) cursor.classList.remove('clicking');
+  });
+}
+
+/*
+========================================================================
+3. INITIALIZATION
+========================================================================
+*/
+let appInitialized = false;
+function initApp() {
+  if (appInitialized) return;
+  appInitialized = true;
+
+  renderUniversalNav();
+  loadCategoryData(currentCategory);
+  initDoubleTapLike();
+  initKeyboardNavigation();
+  loadDiaryData();
+  startRestTimer();
+}
+
+/* Safe fallback if YouTube API takes time or is blocked */
+window.onYouTubeIframeAPIReady = function() {
+  initApp();
+};
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    if (!appInitialized) initApp();
+  }, 1500);
+});
+
+/*
+========================================================================
+4. UNIVERSAL NAV BAR & INTERESTS PICKER
+========================================================================
+*/
+function loadSavedInterests() {
+  try {
+    const raw = localStorage.getItem('vibez_interests');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed.filter(k => UEFI_DATABASE[k]);
+      }
+    }
+  } catch (e) {}
+  return Object.keys(UEFI_DATABASE);
+}
+
+function renderUniversalNav() {
+  const navScroll = document.getElementById('nav-categories-scroll');
+  if (!navScroll) return;
+  navScroll.innerHTML = '';
+
+  const categoriesToShow = selectedInterests.length > 0 ? selectedInterests : Object.keys(UEFI_DATABASE);
+
+  categoriesToShow.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'nav-item' + (cat === currentCategory ? ' active' : '');
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', cat === currentCategory ? 'true' : 'false');
+    const iconClass = (UEFI_DATABASE[cat] && UEFI_DATABASE[cat].icon) || 'fa-play';
+    btn.innerHTML = `<i class="fas ${iconClass}"></i><span>${cat}</span>`;
+    btn.onclick = () => {
+      if (currentCategory === cat) return;
+      hasUserInteracted = true;
+      currentCategory = cat;
+      videosWatched = 0;
+      renderUniversalNav();
+      loadCategoryData(cat);
+      showToast(`Switched to ${cat}`);
+    };
+    navScroll.appendChild(btn);
+  });
+
+  // Interests Picker Button right inside the Nav Bar
+  const pickBtn = document.createElement('button');
+  pickBtn.className = 'nav-item interest-pick-btn';
+  pickBtn.innerHTML = `<i class="fas fa-sliders-h"></i><span>Interests</span>`;
+  pickBtn.onclick = openInterestsModal;
+  navScroll.appendChild(pickBtn);
+}
+
+function openInterestsModal() {
+  const modal = document.getElementById('interests-modal');
+  const grid = document.getElementById('interests-grid');
+  if (!modal || !grid) return;
+
+  grid.innerHTML = '';
+  Object.keys(UEFI_DATABASE).forEach(cat => {
+    const chip = document.createElement('button');
+    chip.className = 'interest-chip' + (selectedInterests.includes(cat) ? ' selected' : '');
+    chip.dataset.cat = cat;
+    const iconClass = UEFI_DATABASE[cat].icon || 'fa-star';
+    chip.innerHTML = `<i class="fas ${iconClass}"></i><span>${cat}</span>`;
+    chip.onclick = () => {
+      chip.classList.toggle('selected');
+    };
+    grid.appendChild(chip);
+  });
+
+  modal.classList.add('active');
+}
+
+function closeInterestsModal() {
+  const modal = document.getElementById('interests-modal');
+  if (modal) modal.classList.remove('active');
+}
+
+function selectAllInterests() {
+  document.querySelectorAll('#interests-grid .interest-chip').forEach(chip => {
+    chip.classList.add('selected');
+  });
+}
+
+function saveAndApplyInterests() {
+  const chosen = [];
+  document.querySelectorAll('#interests-grid .interest-chip.selected').forEach(chip => {
+    chosen.push(chip.dataset.cat);
+  });
+  if (chosen.length === 0) {
+    showToast('Please select at least 1 interest.');
+    return;
+  }
+  selectedInterests = chosen;
+  try {
+    localStorage.setItem('vibez_interests', JSON.stringify(selectedInterests));
+  } catch (e) {}
+
+  if (!selectedInterests.includes(currentCategory)) {
+    currentCategory = selectedInterests[0];
+    loadCategoryData(currentCategory);
+  }
+  renderUniversalNav();
+  closeInterestsModal();
+  showToast('Interests updated!');
+}
+
+/*
+========================================================================
+5. FEED LOADING & CLEAN VIDEO ENGINE
+   - First video plays automatically
+   - All other videos do NOT play until scrolled to or selected/key pressed
+========================================================================
+*/
+function loadCategoryData(catKey) {
+  const feed = document.getElementById('feed-container');
+  if (!feed) return;
+
+  // Destroy previous YouTube players cleanly
+  Object.values(playerRegistry).forEach(p => {
+    if (p && typeof p.destroy === 'function') {
+      try { p.destroy(); } catch (e) {}
+    }
+  });
+  playerRegistry = {};
+  currentlyPlayingId = null;
+  activeVideoIndex = 0;
+
+  if (feedIntersectionObserver) {
+    feedIntersectionObserver.disconnect();
+  }
+
+  feed.innerHTML = '';
+  const categoryData = UEFI_DATABASE[catKey];
+  activeQuizPool = [...categoryData.quizzes];
+  feedVideosList = [...categoryData.videos];
+
+  feedVideosList.forEach((videoId, idx) => {
+    const container = document.createElement('div');
+    container.className = 'video-container';
+    container.id = `container-${videoId}-${idx}`;
+    container.dataset.videoid = videoId;
+    container.dataset.idx = idx;
+
+    const likes = Math.floor(Math.random() * 750) + 110;
+    const comments = Math.floor(Math.random() * 75) + 12;
+
+    container.innerHTML = `
+      <div class="yt-placeholder" id="placeholder-${videoId}-${idx}" style="background-image: url('https://img.youtube.com/vi/${videoId}/hqdefault.jpg');"></div>
+      <div class="yt-iframe-wrapper" id="player-wrapper-${videoId}-${idx}">
+        <div id="player-${videoId}-${idx}" class="yt-iframe"></div>
+      </div>
+      ${idx > 0 ? `
+      <div class="tap-to-play-badge" id="tap-badge-${videoId}-${idx}" onclick="activateVideoByIndex(${idx}, true)">
+        <div class="tap-play-circle"><i class="fas fa-play"></i></div>
+        <div class="tap-play-label">Scroll or Tap to Play</div>
+      </div>
+      ` : ''}
+      <div class="video-index-pill">${idx + 1} / ${feedVideosList.length}</div>
+      <div class="ui-overlay" data-idx="${idx}">
+        <div class="side-actions">
+          <div class="profile-pic-container">
+            <div class="profile-pic"></div>
+          </div>
+          <button class="action-btn like-btn" onclick="toggleLikeBtn(this)" aria-label="Like">
+            <i class="fas fa-heart"></i>
+            <span class="action-text">${likes}K</span>
+          </button>
+          <button class="action-btn" onclick="showToast('Comments coming soon')" aria-label="Comments">
+            <i class="fas fa-comment-dots"></i>
+            <span class="action-text">${comments}K</span>
+          </button>
+          <button class="action-btn diary-btn" onclick="toggleDiary()" aria-label="Diary">
+            <i class="fas fa-book"></i>
+            <span class="action-text">Diary</span>
+          </button>
+          <button class="action-btn" onclick="shareVideo('${videoId}')" aria-label="Share">
+            <i class="fas fa-share"></i>
+            <span class="action-text">Share</span>
+          </button>
+        </div>
+        <div class="bottom-info">
+          <div class="creator-name">@VibeZ <i class="fas fa-check-circle verified-badge"></i></div>
+          <div class="video-desc">Master your craft daily. <span class="tags">#${catKey.toLowerCase()} #vibeZ</span></div>
+          <div class="music-ticker"><i class="fas fa-compact-disc"></i> Original Audio - VibeZ Vault</div>
+        </div>
+      </div>
+    `;
+    feed.appendChild(container);
+  });
+
+  feed.scrollTop = 0;
+
+  // Automatically load & play ONLY the FIRST video
+  activateVideoByIndex(0, true);
+
+  // Set up IntersectionObserver so subsequent videos play ONLY when scrolled into view
+  setupIntersectionObserver();
+}
+
+function activateVideoByIndex(idx, shouldPlay) {
+  const container = document.querySelector(`.video-container[data-idx="${idx}"]`);
+  if (!container) return;
+
+  const videoId = container.dataset.videoid;
+  const playerId = `player-${videoId}-${idx}`;
+  const placeholder = document.getElementById(`placeholder-${videoId}-${idx}`);
+  const tapBadge = document.getElementById(`tap-badge-${videoId}-${idx}`);
+
+  // Pause all other players first
+  Object.keys(playerRegistry).forEach(pid => {
+    if (pid !== playerId && playerRegistry[pid] && typeof playerRegistry[pid].pauseVideo === 'function') {
+      try { playerRegistry[pid].pauseVideo(); } catch (e) {}
+    }
+  });
+
+  activeVideoIndex = idx;
+  currentlyPlayingId = playerId;
+
+  if (!shouldPlay) return;
+
+  if (tapBadge) tapBadge.classList.add('hidden');
+
+  if (!playerRegistry[playerId]) {
+    if (typeof YT !== 'undefined' && YT.Player) {
+      playerRegistry[playerId] = new YT.Player(playerId, {
+        videoId: videoId,
+        playerVars: {
+          autoplay: 1,
+          controls: 0,
+          rel: 0,
+          showinfo: 0,
+          modestbranding: 1,
+          loop: 1,
+          playlist: videoId,
+          playsinline: 1,
+          mute: isMuted ? 1 : 0
+        },
+        events: {
+          onReady: (e) => {
+            const iframeEl = document.getElementById(playerId);
+            if (iframeEl) iframeEl.classList.add('loaded');
+            if (placeholder) placeholder.classList.add('hidden-behind-video');
+            if (isMuted) {
+              try { e.target.mute(); } catch (err) {}
             }
-        };
-
-        /* ==========================================================================
-           2. STATE & MULTI-COLOR LASER CURSOR
-           ========================================================================== */
-        let currentCategory = "FACTS";
-        let activeQuizPool = [];
-        let isInterceptorActive = false;
-        let videosWatched = 0; 
-        
-        let playerRegistry = {};
-        let currentlyPlayingId = null;
-
-        const laserColors = ['#00ffcc', '#ff007f', '#00e676', '#f1c40f', '#3498db', '#9b59b6'];
-        let colorIdx = 0;
-
-        document.addEventListener('mousemove', (e) => {
-            const cursor = document.getElementById('laser-cursor');
-            const trail = document.getElementById('laser-trail');
-            
-            cursor.style.left = `${e.clientX}px`;
-            cursor.style.top = `${e.clientY}px`;
-            
-            setTimeout(() => {
-                trail.style.left = `${e.clientX}px`;
-                trail.style.top = `${e.clientY}px`;
-            }, 40);
-
-            if(Math.random() < 0.12) {
-                colorIdx = (colorIdx + 1) % laserColors.length;
-                const col = laserColors[colorIdx];
-                cursor.style.color = col;
-                trail.style.color = col;
+            if (!isInterceptorActive && !isRestBreakActive) {
+              try { e.target.playVideo(); } catch (err) {}
             }
-        });
-
-        /* ==========================================================================
-           3. INITIALIZATION
-           ========================================================================== */
-        function initApp() {
-            renderLeftNav();
-            loadCategoryData(currentCategory);
-            setupIntersectionObserver();
-            initDoubleTapLike();
-            loadDiaryData();
+          }
         }
+      });
+    }
+  } else {
+    const iframeEl = document.getElementById(playerId);
+    if (iframeEl) iframeEl.classList.add('loaded');
+    if (placeholder) placeholder.classList.add('hidden-behind-video');
+    if (typeof playerRegistry[playerId].playVideo === 'function' && !isInterceptorActive && !isRestBreakActive) {
+      try { playerRegistry[playerId].playVideo(); } catch (e) {}
+    }
+  }
+}
 
-        /* ==========================================================================
-           4. NAVIGATION RENDERING
-           ========================================================================== */
-        function renderLeftNav() {
-            const nav = document.getElementById('left-corner-nav');
-            nav.innerHTML = '';
-            Object.keys(UEFI_DATABASE).forEach(cat => {
-                const item = document.createElement('div');
-                item.className = `nav-item ${cat === currentCategory ? 'active' : ''}`;
-                item.innerText = cat;
-                item.onclick = () => {
-                    if(currentCategory === cat) return;
-                    currentCategory = cat;
-                    videosWatched = 0;
-                    renderLeftNav();
-                    loadCategoryData(cat);
-                };
-                nav.appendChild(item);
-            });
+function setupIntersectionObserver() {
+  const feed = document.getElementById('feed-container');
+  if (!feed || !('IntersectionObserver' in window)) return;
+
+  feedIntersectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const idx = parseInt(entry.target.dataset.idx, 10);
+      const videoId = entry.target.dataset.videoid;
+      const playerId = `player-${videoId}-${idx}`;
+
+      if (entry.isIntersecting) {
+        // Video 0 plays automatically; others play ONLY after user scrolls or presses key
+        if (idx === 0) {
+          activateVideoByIndex(0, true);
+        } else if (hasUserInteracted) {
+          activateVideoByIndex(idx, true);
+          videosWatched++;
+          if (videosWatched > 1 && videosWatched % 3 === 0 && !isInterceptorActive && !isRestBreakActive) {
+            setTimeout(() => launchInterceptorQuiz(), 900);
+          }
         }
-
-        function loadCategoryData(catKey) {
-            const feed = document.getElementById('feed-container');
-            feed.innerHTML = '';
-            
-            Object.values(playerRegistry).forEach(p => {
-                if(p && typeof p.destroy === 'function') p.destroy();
-            });
-            playerRegistry = {};
-            activeQuizPool = [...UEFI_DATABASE[catKey].quizzes];
-
-            const vids = UEFI_DATABASE[catKey].videos;
-            
-            vids.forEach((videoId, idx) => {
-                const container = document.createElement('div');
-                container.className = 'video-container';
-                container.id = `container-${videoId}-${idx}`;
-                
-                const likes = Math.floor(Math.random() * 750) + 110;
-                const comments = Math.floor(Math.random() * 75) + 12;
-                
-                container.innerHTML = `
-                    <div class="yt-placeholder" style="background-image: url('https://img.youtube.com/vi/${videoId}/hqdefault.jpg');"></div>
-                    <div class="yt-iframe-wrapper" id="player-wrapper-${videoId}-${idx}">
-                        <div id="player-${videoId}-${idx}" class="yt-iframe"></div>
-                    </div>
-                    
-                    <div class="ui-overlay" data-idx="${idx}">
-                        <div class="side-actions">
-                            <div class="profile-pic-container">
-                                <div class="profile-pic"></div>
-                            </div>
-                            <div class="action-btn like-btn">
-                                <i class="fas fa-heart"></i>
-                                <span class="action-text">${likes}K</span>
-                            </div>
-                            <div class="action-btn">
-                                <i class="fas fa-comment-dots"></i>
-                                <span class="action-text">${comments}K</span>
-                            </div>
-                            <div class="action-btn diary-btn" onclick="toggleDiary()">
-                                <i class="fas fa-book"></i>
-                                <span class="action-text">Diary</span>
-                            </div>
-                            <div class="action-btn">
-                                <i class="fas fa-share"></i>
-                                <span class="action-text">Share</span>
-                            </div>
-                        </div>
-                        <div class="bottom-info">
-                            <div class="creator-name">@VibeZ <i class="fas fa-check-circle verified-badge"></i></div>
-                            <div class="video-desc">Master your craft daily. <span class="tags">#${catKey.toLowerCase()} #vibeZ</span></div>
-                            <div class="music-ticker"><i class="fas fa-compact-disc"></i> Original Audio - VibeZ Vault</div>
-                        </div>
-                    </div>
-                `;
-                feed.appendChild(container);
-            });
-            feed.scrollTop = 0;
+      } else {
+        if (playerRegistry[playerId] && typeof playerRegistry[playerId].pauseVideo === 'function') {
+          try { playerRegistry[playerId].pauseVideo(); } catch (e) {}
         }
+      }
+    });
+  }, { root: feed, threshold: 0.65 });
 
-        /* ==========================================================================
-           5. LAZY LOADING & VIDEO OBSERVER
-           ========================================================================== */
-        function setupIntersectionObserver() {
-            const feed = document.getElementById('feed-container');
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    const containerId = entry.target.id;
-                    const parts = containerId.split('-');
-                    const videoId = parts[1];
-                    const idx = parts[2];
-                    const playerId = `player-${videoId}-${idx}`;
-                    const wrapperId = `player-wrapper-${videoId}-${idx}`;
+  document.querySelectorAll('.video-container').forEach(el => {
+    feedIntersectionObserver.observe(el);
+  });
 
-                    if (entry.isIntersecting) {
-                        if (!playerRegistry[playerId]) {
-                            playerRegistry[playerId] = new YT.Player(playerId, {
-                                videoId: videoId,
-                                playerVars: {
-                                    'autoplay': 1, 'controls': 0, 'rel': 0, 'showinfo': 0, 
-                                    'modestbranding': 1, 'loop': 1, 'playlist': videoId,
-                                    'playsinline': 1, 'mute': 0 
-                                },
-                                events: {
-                                    'onReady': (e) => {
-                                        const wrapper = document.querySelector(`#${wrapperId} .yt-iframe`);
-                                        if(wrapper) wrapper.style.opacity = '1';
-                                        e.target.playVideo();
-                                    }
-                                }
-                            });
-                        } else {
-                            if(typeof playerRegistry[playerId].playVideo === 'function'){
-                                playerRegistry[playerId].playVideo();
-                            }
-                        }
-                        
-                        currentlyPlayingId = playerId;
-                        videosWatched++;
-                        
-                        if (videosWatched > 1 && (videosWatched - 1) % 3 === 0 && !isInterceptorActive) {
-                            setTimeout(() => launchInterceptorQuiz(), 1000); 
-                        }
+  // Mark user interaction on scroll/touch/wheel
+  const markInteracted = () => { hasUserInteracted = true; };
+  feed.addEventListener('wheel', markInteracted, { passive: true, once: true });
+  feed.addEventListener('touchmove', markInteracted, { passive: true, once: true });
+}
 
-                    } else {
-                        if (playerRegistry[playerId] && typeof playerRegistry[playerId].pauseVideo === 'function') {
-                            playerRegistry[playerId].pauseVideo();
-                        }
-                    }
-                });
-            }, { root: feed, threshold: 0.6 });
+/*
+========================================================================
+6. KEYBOARD NAVIGATION (For Computers & Smart TVs)
+========================================================================
+*/
+function initKeyboardNavigation() {
+  document.addEventListener('keydown', (e) => {
+    // Ignore shortcuts when typing inside inputs/textareas
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea') return;
 
-            const mutObserver = new MutationObserver(() => {
-                document.querySelectorAll('.video-container').forEach(el => observer.observe(el));
-            });
-            mutObserver.observe(feed, { childList: true });
-        }
+    if (e.key === 'Escape') {
+      closeInterestsModal();
+      const diary = document.getElementById('diary-modal');
+      if (diary && diary.classList.contains('open')) toggleDiary();
+      return;
+    }
 
-        /* ==========================================================================
-           6. DIARY VAULT LOGIC
-           ========================================================================== */
-        function toggleDiary() {
-            const modal = document.getElementById('diary-modal');
-            if(modal.classList.contains('open')) {
-                saveDiaryData();
-                modal.classList.remove('open');
-                if(currentlyPlayingId && playerRegistry[currentlyPlayingId]) {
-                    playerRegistry[currentlyPlayingId].playVideo();
-                }
-            } else {
-                if(currentlyPlayingId && playerRegistry[currentlyPlayingId]) {
-                    playerRegistry[currentlyPlayingId].pauseVideo();
-                }
-                modal.classList.add('open');
-            }
-        }
+    if (isInterceptorActive || isRestBreakActive) return;
 
-        function addEmoji(emoji) {
-            const textarea = document.getElementById('diary-notes');
-            textarea.value += emoji;
-            textarea.focus();
-        }
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key.toLowerCase() === 'j') {
+      e.preventDefault();
+      hasUserInteracted = true;
+      scrollToVideoIndex(activeVideoIndex + 1);
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      hasUserInteracted = true;
+      scrollToVideoIndex(activeVideoIndex - 1);
+    } else if (e.key === ' ') {
+      e.preventDefault();
+      hasUserInteracted = true;
+      toggleCurrentVideoPlayback();
+    } else if (e.key.toLowerCase() === 'm') {
+      toggleGlobalMute();
+    } else if (e.key.toLowerCase() === 'd') {
+      toggleDiary();
+    }
+  });
+}
 
-        function uploadDiaryImage(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    document.getElementById('diary-img').src = e.target.result;
-                    localStorage.setItem('vibez_profile_img', e.target.result);
-                };
-                reader.readAsDataURL(file);
-            }
-        }
+function scrollToVideoIndex(targetIdx) {
+  const clamped = Math.max(0, Math.min(feedVideosList.length - 1, targetIdx));
+  const el = document.querySelector(`.video-container[data-idx="${clamped}"]`);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    activateVideoByIndex(clamped, true);
+  }
+}
 
-        function saveDiaryData() {
-            const notes = document.getElementById('diary-notes').value;
-            const name = document.getElementById('diary-name').value;
-            localStorage.setItem('vibez_notes', notes);
-            localStorage.setItem('vibez_name', name);
-        }
+function toggleCurrentVideoPlayback() {
+  if (!currentlyPlayingId || !playerRegistry[currentlyPlayingId]) return;
+  const p = playerRegistry[currentlyPlayingId];
+  try {
+    const state = p.getPlayerState();
+    if (state === 1) {
+      p.pauseVideo();
+      showToast('Paused');
+    } else {
+      p.playVideo();
+      showToast('Playing');
+    }
+  } catch (e) {}
+}
 
-        function loadDiaryData() {
-            const savedNotes = localStorage.getItem('vibez_notes');
-            const savedName = localStorage.getItem('vibez_name');
-            const savedImg = localStorage.getItem('vibez_profile_img');
-            
-            if(savedNotes) document.getElementById('diary-notes').value = savedNotes;
-            if(savedName) document.getElementById('diary-name').value = savedName;
-            if(savedImg) document.getElementById('diary-img').src = savedImg;
-        }
+function toggleGlobalMute() {
+  isMuted = !isMuted;
+  const btn = document.getElementById('sound-toggle-btn');
+  const icon = document.getElementById('sound-toggle-icon');
+  const label = document.getElementById('sound-toggle-label');
+  if (btn && icon) {
+    btn.classList.toggle('active-mute', isMuted);
+    icon.className = isMuted ? 'fas fa-volume-mute' : 'fas fa-volume-up';
+  }
+  if (label) label.textContent = isMuted ? 'Muted' : 'Sound';
 
-        /* ==========================================================================
-           7. QUIZ CHECKPOINT ENGINE
-           ========================================================================== */
-        function launchInterceptorQuiz() {
-            isInterceptorActive = true;
-            if (currentlyPlayingId && playerRegistry[currentlyPlayingId]) {
-                playerRegistry[currentlyPlayingId].pauseVideo();
-            }
+  Object.values(playerRegistry).forEach(p => {
+    try {
+      if (isMuted && typeof p.mute === 'function') p.mute();
+      if (!isMuted && typeof p.unMute === 'function') p.unMute();
+    } catch (e) {}
+  });
+  showToast(isMuted ? 'Sound muted' : 'Sound on');
+}
 
-            document.getElementById('feed-container').classList.add('no-scroll');
+/*
+========================================================================
+7. 5-MINUTE BRAIN REFRESH TIMER (LIKE TIKTOK)
+========================================================================
+*/
+function startRestTimer() {
+  updateRestTimerUI();
+  if (restIntervalHandle) clearInterval(restIntervalHandle);
+  restIntervalHandle = setInterval(() => {
+    if (isRestBreakActive) return;
+    restSecondsRemaining--;
+    if (restSecondsRemaining <= 0) {
+      triggerRestBreakModal();
+    } else {
+      updateRestTimerUI();
+    }
+  }, 1000);
+}
 
-            let quizObj = activeQuizPool.length > 0 
-                ? activeQuizPool.splice(Math.floor(Math.random() * activeQuizPool.length), 1)[0]
-                : { q: "Information without execution is useless. What is your immediate next step?", opts: ["Apply what I learned", "Keep scrolling endlessly", "Close the app"], ans: 0, exp: "Action is the ultimate currency. Scribe your plan into your Diary." };
+function updateRestTimerUI() {
+  const pill = document.getElementById('rest-timer-pill');
+  const text = document.getElementById('rest-timer-text');
+  if (!text) return;
+  const mins = Math.floor(restSecondsRemaining / 60);
+  const secs = restSecondsRemaining % 60;
+  text.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  if (pill) {
+    pill.classList.toggle('warning', restSecondsRemaining <= 30);
+  }
+}
 
-            document.getElementById('quiz-q-text').innerText = quizObj.q;
-            const btnBox = document.getElementById('quiz-options-container');
-            btnBox.innerHTML = '';
-            document.getElementById('quiz-explanation').style.display = 'none';
-            document.getElementById('continue-scroll-btn').style.display = 'none';
+function triggerRestBreakModal() {
+  isRestBreakActive = true;
+  if (currentlyPlayingId && playerRegistry[currentlyPlayingId]) {
+    try { playerRegistry[currentlyPlayingId].pauseVideo(); } catch (e) {}
+  }
+  document.getElementById('feed-container').classList.add('no-scroll');
 
-            quizObj.opts.forEach((optText, index) => {
-                const btn = document.createElement('button');
-                btn.className = 'quiz-btn';
-                btn.innerText = optText;
-                btn.onclick = () => validateAnswer(btn, index, quizObj);
-                btnBox.appendChild(btn);
-            });
+  const modal = document.getElementById('rest-break-modal');
+  modal.classList.add('active');
 
-            const modal = document.getElementById('quiz-modal');
-            modal.style.display = 'flex';
-            setTimeout(() => modal.style.opacity = '1', 40);
-        }
+  restBreathRemaining = REST_BREATH_SECONDS;
+  const cdEl = document.getElementById('rest-countdown');
+  if (cdEl) cdEl.textContent = `00:${String(restBreathRemaining).padStart(2, '0')}`;
 
-        function validateAnswer(btnElement, selectedIdx, quizObj) {
-            const buttons = document.querySelectorAll('.quiz-btn');
-            buttons.forEach(b => b.style.pointerEvents = 'none');
+  if (restBreathHandle) clearInterval(restBreathHandle);
+  restBreathHandle = setInterval(() => {
+    restBreathRemaining--;
+    if (restBreathRemaining <= 0) {
+      clearInterval(restBreathHandle);
+      if (cdEl) cdEl.textContent = 'Ready!';
+    } else if (cdEl) {
+      cdEl.textContent = `00:${String(restBreathRemaining).padStart(2, '0')}`;
+    }
+  }, 1000);
+}
 
-            if (selectedIdx === quizObj.ans) {
-                btnElement.classList.add('correct');
-                
-                const sfx = document.getElementById('success-sound');
-                sfx.volume = 0.9; sfx.currentTime = 0; 
-                sfx.play().catch(e=>console.log("Audio play blocked"));
+function resumeFromRestBreak() {
+  if (restBreathHandle) clearInterval(restBreathHandle);
+  const modal = document.getElementById('rest-break-modal');
+  modal.classList.remove('active');
+  document.getElementById('feed-container').classList.remove('no-scroll');
+  isRestBreakActive = false;
+  restSecondsRemaining = REST_INTERVAL_SECONDS;
+  updateRestTimerUI();
 
-                triggerConfetti();
+  if (currentlyPlayingId && playerRegistry[currentlyPlayingId]) {
+    try { playerRegistry[currentlyPlayingId].playVideo(); } catch (e) {}
+  }
+  showToast('Welcome back! Stay focused.');
+}
 
-                setTimeout(() => {
-                    document.getElementById('exp-text-content').innerText = quizObj.exp;
-                    document.getElementById('quiz-explanation').style.display = 'block';
-                    document.getElementById('continue-scroll-btn').style.display = 'block';
-                }, 500);
-            } else {
-                btnElement.classList.add('wrong');
-                setTimeout(() => {
-                    btnElement.classList.remove('wrong');
-                    buttons.forEach(b => b.style.pointerEvents = 'auto');
-                }, 450);
-            }
-        }
+function snoozeRestBreak() {
+  resumeFromRestBreak();
+}
 
-        function resumeScrolling() {
-            const modal = document.getElementById('quiz-modal');
-            modal.style.opacity = '0';
-            setTimeout(() => {
-                modal.style.display = 'none';
-                document.getElementById('feed-container').classList.remove('no-scroll');
-                isInterceptorActive = false;
-                if (currentlyPlayingId && playerRegistry[currentlyPlayingId]) {
-                    playerRegistry[currentlyPlayingId].playVideo();
-                }
-                document.getElementById('confetti-canvas').style.display = 'none';
-            }, 350);
-        }
+/*
+========================================================================
+8. DIARY VAULT LOGIC
+========================================================================
+*/
+function toggleDiary() {
+  const modal = document.getElementById('diary-modal');
+  if (modal.classList.contains('open')) {
+    saveDiaryData();
+    modal.classList.remove('open');
+    if (currentlyPlayingId && playerRegistry[currentlyPlayingId] && !isInterceptorActive && !isRestBreakActive) {
+      try { playerRegistry[currentlyPlayingId].playVideo(); } catch (e) {}
+    }
+  } else {
+    if (currentlyPlayingId && playerRegistry[currentlyPlayingId]) {
+      try { playerRegistry[currentlyPlayingId].pauseVideo(); } catch (e) {}
+    }
+    modal.classList.add('open');
+  }
+}
 
-        /* ==========================================================================
-           8. INTERACTIONS & CONFETTI
-           ========================================================================== */
-        function initDoubleTapLike() {
-            const feed = document.getElementById('feed-container');
-            let lastTap = 0;
+function addEmoji(emoji) {
+  const textarea = document.getElementById('diary-notes');
+  textarea.value += emoji;
+  textarea.focus();
+}
 
-            feed.addEventListener('touchstart', (e) => {
-                const currentTime = new Date().getTime();
-                const tapLength = currentTime - lastTap;
-                if (tapLength < 300 && tapLength > 0) {
-                    const rect = e.target.getBoundingClientRect();
-                    const x = e.touches[0].clientX - rect.left;
-                    const y = e.touches[0].clientY - rect.top;
-                    spawnHeart(x, y, feed);
-                    
-                    const overlay = e.target.closest('.ui-overlay');
-                    if(overlay) overlay.querySelector('.like-btn').classList.add('liked');
-                    e.preventDefault();
-                }
-                lastTap = currentTime;
-            });
-            
-            feed.addEventListener('dblclick', (e) => {
-                const rect = e.target.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                spawnHeart(x, y, feed);
-                const overlay = e.target.closest('.ui-overlay');
-                if(overlay) overlay.querySelector('.like-btn').classList.add('liked');
-            });
-        }
+function uploadDiaryImage(event) {
+  const file = event.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById('diary-img').src = e.target.result;
+      try { localStorage.setItem('vibez_profile_img', e.target.result); } catch (err) {}
+    };
+    reader.readAsDataURL(file);
+  }
+}
 
-        function spawnHeart(x, y, parent) {
-            const heart = document.createElement('i');
-            heart.className = 'fas fa-heart floating-heart';
-            heart.style.left = `${x}px`;
-            heart.style.top = `${y}px`;
-            parent.appendChild(heart);
-            setTimeout(() => heart.remove(), 900);
-        }
+function saveDiaryData() {
+  try {
+    localStorage.setItem('vibez_notes', document.getElementById('diary-notes').value);
+    localStorage.setItem('vibez_name', document.getElementById('diary-name').value);
+  } catch (e) {}
+}
 
-        function triggerConfetti() {
-            const canvas = document.getElementById('confetti-canvas');
-            canvas.style.display = 'block';
-            const ctx = canvas.getContext('2d');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+function loadDiaryData() {
+  try {
+    const savedNotes = localStorage.getItem('vibez_notes');
+    const savedName = localStorage.getItem('vibez_name');
+    const savedImg = localStorage.getItem('vibez_profile_img');
+    if (savedNotes) document.getElementById('diary-notes').value = savedNotes;
+    if (savedName) document.getElementById('diary-name').value = savedName;
+    if (savedImg) document.getElementById('diary-img').src = savedImg;
+  } catch (e) {}
+}
 
-            const particles = [];
-            const colors = ['#00ffcc', '#00e676', '#ff007f', '#f1c40f', '#ffffff'];
+/*
+========================================================================
+9. QUIZ CHECKPOINT ENGINE (Disappears cleanly once answered)
+========================================================================
+*/
+function launchInterceptorQuiz() {
+  isInterceptorActive = true;
+  if (currentlyPlayingId && playerRegistry[currentlyPlayingId]) {
+    try { playerRegistry[currentlyPlayingId].pauseVideo(); } catch (e) {}
+  }
+  document.getElementById('feed-container').classList.add('no-scroll');
 
-            for (let i = 0; i < 110; i++) {
-                particles.push({
-                    x: canvas.width / 2, y: canvas.height / 2,
-                    r: Math.random() * 6 + 2,
-                    dx: Math.random() * 18 - 9,
-                    dy: Math.random() * -18 - 5,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    tilt: Math.random() * 10
-                });
-            }
+  const quizObj = activeQuizPool.length > 0
+    ? activeQuizPool.splice(Math.floor(Math.random() * activeQuizPool.length), 1)[0]
+    : {
+        q: "Information without execution is useless. What is your immediate next step?",
+        opts: ["Apply what I learned", "Keep scrolling endlessly", "Close the app"],
+        ans: 0,
+        exp: "Action is the ultimate currency. Scribe your plan into your Diary."
+      };
 
-            let frame;
-            function render() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                let active = false;
-                particles.forEach(p => {
-                    p.dy += 0.4;
-                    p.x += p.dx; p.y += p.dy; p.tilt += 0.1;
-                    if (p.y < canvas.height) active = true;
+  document.getElementById('quiz-q-text').innerText = quizObj.q;
+  const btnBox = document.getElementById('quiz-options-container');
+  btnBox.innerHTML = '';
+  document.getElementById('quiz-explanation').style.display = 'none';
+  document.getElementById('continue-scroll-btn').style.display = 'none';
 
-                    ctx.beginPath();
-                    ctx.lineWidth = p.r;
-                    ctx.strokeStyle = p.color;
-                    ctx.moveTo(p.x + p.tilt + p.r, p.y);
-                    ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r);
-                    ctx.stroke();
-                });
-                
-                if (active) frame = requestAnimationFrame(render);
-                else cancelAnimationFrame(frame);
-            }
-            render();
-        }
+  quizObj.opts.forEach((optText, index) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-btn';
+    btn.innerText = optText;
+    btn.onclick = () => validateAnswer(btn, index, quizObj);
+    btnBox.appendChild(btn);
+  });
 
-        window.onYouTubeIframeAPIReady = function() {
-            initApp();
-        };
-    </script>
+  const modal = document.getElementById('quiz-modal');
+  modal.classList.add('active');
+}
+
+function validateAnswer(btnElement, selectedIdx, quizObj) {
+  const buttons = document.querySelectorAll('.quiz-btn');
+  buttons.forEach(b => b.style.pointerEvents = 'none');
+
+  if (selectedIdx === quizObj.ans) {
+    btnElement.classList.add('correct');
+    const sfx = document.getElementById('success-sound');
+    if (sfx) {
+      sfx.volume = 0.85;
+      sfx.currentTime = 0;
+      sfx.play().catch(() => {});
+    }
+    triggerConfetti();
+    document.getElementById('exp-text-content').innerText = quizObj.exp;
+    document.getElementById('quiz-explanation').style.display = 'block';
+    document.getElementById('continue-scroll-btn').style.display = 'inline-block';
+
+    // Auto-dismiss quiz after a brief moment so it disappears cleanly and user can keep scrolling
+    setTimeout(() => {
+      if (isInterceptorActive) resumeScrolling();
+    }, 2800);
+  } else {
+    btnElement.classList.add('wrong');
+    setTimeout(() => {
+      btnElement.classList.remove('wrong');
+      buttons.forEach(b => b.style.pointerEvents = 'auto');
+    }, 450);
+  }
+}
+
+function resumeScrolling() {
+  const modal = document.getElementById('quiz-modal');
+  modal.classList.remove('active');
+  document.getElementById('feed-container').classList.remove('no-scroll');
+  isInterceptorActive = false;
+  document.getElementById('confetti-canvas').style.display = 'none';
+
+  if (currentlyPlayingId && playerRegistry[currentlyPlayingId] && !isRestBreakActive) {
+    try { playerRegistry[currentlyPlayingId].playVideo(); } catch (e) {}
+  }
+}
+
+/*
+========================================================================
+10. INTERACTIONS, TOAST & CONFETTI
+========================================================================
+*/
+function toggleLikeBtn(btn) {
+  btn.classList.toggle('liked');
+}
+
+function shareVideo(videoId) {
+  const url = `https://youtube.com/watch?v=${videoId}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => {
+      showToast('Video link copied!');
+    }).catch(() => {
+      showToast('Ready to share!');
+    });
+  } else {
+    showToast('Ready to share!');
+  }
+}
+
+let toastTimer = null;
+function showToast(message) {
+  const toast = document.getElementById('vibez-toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2200);
+}
+
+function initDoubleTapLike() {
+  const feed = document.getElementById('feed-container');
+  let lastTap = 0;
+
+  feed.addEventListener('touchstart', (e) => {
+    const currentTime = new Date().getTime();
+    const tapLength = currentTime - lastTap;
+    if (tapLength < 300 && tapLength > 0) {
+      const rect = feed.getBoundingClientRect();
+      const x = e.touches[0].clientX - rect.left;
+      const y = e.touches[0].clientY - rect.top;
+      spawnHeart(x, y, feed);
+      const container = e.target.closest('.video-container');
+      if (container) {
+        const likeBtn = container.querySelector('.like-btn');
+        if (likeBtn) likeBtn.classList.add('liked');
+      }
+    }
+    lastTap = currentTime;
+  }, { passive: true });
+
+  feed.addEventListener('dblclick', (e) => {
+    const rect = feed.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    spawnHeart(x, y, feed);
+    const container = e.target.closest('.video-container');
+    if (container) {
+      const likeBtn = container.querySelector('.like-btn');
+      if (likeBtn) likeBtn.classList.add('liked');
+    }
+  });
+}
+
+function spawnHeart(x, y, parent) {
+  const heart = document.createElement('i');
+  heart.className = 'fas fa-heart floating-heart';
+  heart.style.left = x + 'px';
+  heart.style.top = y + 'px';
+  parent.appendChild(heart);
+  setTimeout(() => heart.remove(), 900);
+}
+
+function triggerConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  canvas.style.display = 'block';
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const particles = [];
+  const colors = ['#00ffcc', '#00e676', '#ff007f', '#f1c40f', '#ffffff'];
+  for (let i = 0; i < 110; i++) {
+    particles.push({
+      x: canvas.width / 2,
+      y: canvas.height / 2,
+      r: Math.random() * 6 + 2,
+      dx: Math.random() * 18 - 9,
+      dy: Math.random() * -18 - 5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      tilt: Math.random() * 10
+    });
+  }
+  let frame;
+  function render() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let active = false;
+    particles.forEach(p => {
+      p.dy += 0.4;
+      p.x += p.dx;
+      p.y += p.dy;
+      p.tilt += 0.1;
+      if (p.y < canvas.height) active = true;
+      ctx.beginPath();
+      ctx.lineWidth = p.r;
+      ctx.strokeStyle = p.color;
+      ctx.moveTo(p.x + p.tilt + p.r, p.y);
+      ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r);
+      ctx.stroke();
+    });
+    if (active) frame = requestAnimationFrame(render);
+    else cancelAnimationFrame(frame);
+  }
+  render();
+}
+</script>
 </body>
 </html>
