@@ -3,251 +3,280 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UEFI GLOBAL | Silicon Savannah AI & Microsoft Utilities</title>
+  <title>UEFI GLOBAL | MS Packages, Data Analytics, Power BI, SQL, Tableau & Coding Academy</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
             brand: {
-              white: '#FFFFFF',
-              cream: '#FAF8F2',
-              creamDark: '#F0ECE1',
-              blue: '#0F4C81',
-              blueDark: '#0A355C',
-              blueLight: '#EBF3FA',
-              green: '#0D7A52',
-              greenDark: '#095A3C',
-              greenLight: '#E9F5F0',
-              ink: '#17202A',
-              muted: '#52606D',
-              border: '#D9DFD7'
+              cream: '#FAF6EE',
+              creamDeep: '#F2EBDC',
+              creamCard: 'rgba(255, 253, 248, 0.88)',
+              blue: '#0B3D6D',
+              blueDark: '#072A4D',
+              blueMid: '#155A9B',
+              blueSoft: '#E6EFF8',
+              green: '#0B6E4F',
+              greenDark: '#074F38',
+              greenMid: '#128E66',
+              greenSoft: '#E5F4EE',
+              gold: '#C9961A',
+              goldBright: '#E0AA2A',
+              goldDark: '#9A700C',
+              goldSoft: '#FCF4DF',
+              ink: '#13202C',
+              muted: '#4A5B6B',
+              border: '#D5CBB5'
             }
           },
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
+            sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
           }
         }
       }
     };
   </script>
   <style>
-    /* Clean custom scrollbar */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #FAF8F2; }
-    ::-webkit-scrollbar-thumb { background: #0F4C81; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #0D7A52; }
+    :root {
+      --bg-cream: #FAF6EE;
+      --bg-cream-deep: #F0E8D5;
+      --blue: #0B3D6D;
+      --blue-dark: #072A4D;
+      --green: #0B6E4F;
+      --green-dark: #074F38;
+      --gold: #C9961A;
+      --gold-bright: #E0AA2A;
+      --ink: #13202C;
+    }
 
-    /* Marquee */
+    html {
+      font-size: clamp(16px, 0.32vw + 14.5px, 19px);
+      background-color: var(--bg-cream);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(11, 61, 109, 0.08), transparent 42%),
+        radial-gradient(circle at 100% 10%, rgba(11, 110, 79, 0.09), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(201, 150, 26, 0.10), transparent 45%),
+        var(--bg-cream);
+      min-height: 100vh;
+    }
+
+    .glass-thick {
+      background: linear-gradient(145deg, rgba(255, 253, 248, 0.90), rgba(247, 241, 227, 0.80));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2px solid rgba(11, 61, 109, 0.22);
+      box-shadow: 0 14px 30px -14px rgba(11, 61, 109, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    .glass-blue {
+      background: linear-gradient(145deg, rgba(11, 61, 109, 0.95), rgba(7, 42, 77, 0.92));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid rgba(224, 170, 42, 0.55);
+      box-shadow: 0 16px 32px -12px rgba(7, 42, 77, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .glass-green {
+      background: linear-gradient(145deg, rgba(11, 110, 79, 0.95), rgba(7, 79, 56, 0.92));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid rgba(224, 170, 42, 0.55);
+      box-shadow: 0 16px 32px -12px rgba(7, 79, 56, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .solid-bar-gradient {
+      background: linear-gradient(90deg, #0B3D6D 0%, #0B6E4F 52%, #C9961A 100%);
+    }
+
+    .code-drawer {
+      display: none;
+      margin-top: 1rem;
+    }
+
+    .code-drawer.open {
+      display: block;
+    }
+
     @keyframes slideLeft {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
+
     .animate-marquee {
       display: flex;
       width: max-content;
-      animation: slideLeft 28s linear infinite;
+      animation: slideLeft 32s linear infinite;
     }
+
     .animate-marquee:hover {
       animation-play-state: paused;
     }
 
-    /* Hide scrollbar on mobile horizontal strips */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #F0E8D5; }
+    ::-webkit-scrollbar-thumb { background: #0B3D6D; border-radius: 5px; border: 2px solid #F0E8D5; }
+    ::-webkit-scrollbar-thumb:hover { background: #0B6E4F; }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Active nav highlight */
-    .nav-active {
-      background-color: #EBF3FA;
-      color: #0F4C81;
-      border-left: 3px solid #0F4C81;
-    }
-
-    /* Print styling for Certificate Generator */
     @media print {
       body * { visibility: hidden; }
       #printableArea, #printableArea * { visibility: visible; }
       #printableArea {
         position: fixed;
-        left: 0;
-        top: 0;
+        inset: 0;
         width: 100%;
         background: #FFFFFF !important;
-        color: #17202A !important;
-        border: 8px solid #0F4C81 !important;
+        color: #13202C !important;
+        border: 10px solid #0B3D6D !important;
         box-shadow: none !important;
       }
     }
   </style>
 </head>
-<body class="bg-brand-cream text-brand-ink font-sans antialiased selection:bg-brand-blue selection:text-white pb-20 md:pb-0">
+<body class="antialiased selection:bg-brand-blue selection:text-white pb-24 lg:pb-0">
 
-  <!-- ================= DESKTOP LEFT SIDEBAR NAV (lg+) ================= -->
-  <aside class="hidden lg:flex fixed top-0 left-0 h-screen w-64 bg-brand-white border-r border-brand-border flex-col justify-between z-40">
-    <div>
-      <!-- Brand Header -->
-      <a href="#top" class="flex items-center gap-3 px-6 py-5 border-b border-brand-border">
-        <img src="assets/GL.PNG" onerror="this.onerror=null; this.src='https://via.placeholder.com/48/0F4C81/FFFFFF?text=UEFI';" alt="UEFI Global" class="w-10 h-10 rounded-lg object-cover border border-brand-border bg-brand-blue">
+  <div class="solid-bar-gradient text-white text-sm py-2.5 px-4 sm:px-8 flex flex-wrap items-center justify-between gap-2 font-semibold">
+    <span class="flex items-center gap-2">
+      <i class="fa-solid fa-graduation-cap text-amber-200"></i>
+      <span>UEFI GLOBAL Academy: MS Packages, Data Analytics, Power BI, SQL, Tableau & All Coding Languages</span>
+    </span>
+    <a href="#certificate-section" class="underline underline-offset-4 hover:text-amber-100 transition">
+      Generate Certificate &rarr;
+    </a>
+  </div>
+
+  <!-- MacBook / Desktop Top Navigation Bar -->
+  <header class="hidden lg:block sticky top-0 z-50 glass-thick border-b-2 border-brand-blue/25">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 shrink-0">
+        <div class="p-1 rounded-xl solid-bar-gradient">
+          <img src="assets/GL.PNG" onerror="this.onerror=null; this.src='https://via.placeholder.com/48/0B3D6D/FFFFFF?text=UEFI';" alt="UEFI Global Logo" class="w-11 h-11 rounded-lg object-cover bg-white">
+        </div>
         <div>
-          <span class="text-lg font-extrabold tracking-tight text-brand-blue block leading-none">UEFI GLOBAL</span>
-          <span class="text-[10px] font-mono font-semibold text-brand-green uppercase tracking-wider mt-1 block">Silicon Savannah</span>
+          <span class="text-xl font-extrabold tracking-tight text-brand-blue block leading-none">UEFI GLOBAL</span>
+          <span class="text-[11px] font-mono font-bold text-brand-green uppercase tracking-widest mt-1 block">Tech & Analytics</span>
         </div>
       </a>
 
-      <!-- Sidebar Links -->
-      <nav class="p-4 space-y-1 text-sm font-medium text-brand-muted" aria-label="Sidebar Navigation">
-        <a href="#top" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-brand-cream hover:text-brand-blue transition">
-          <i class="fa-solid fa-house w-4 text-center"></i> Start Here
-        </a>
-        <a href="#ms-utilities" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-brand-cream hover:text-brand-blue transition">
-          <i class="fa-brands fa-microsoft w-4 text-center"></i> Microsoft Suite
-        </a>
-        <a href="#python-ai" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-brand-cream hover:text-brand-blue transition">
-          <i class="fa-brands fa-python w-4 text-center"></i> Python & AI
-        </a>
-        <a href="#databases" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-brand-cream hover:text-brand-blue transition">
-          <i class="fa-solid fa-database w-4 text-center"></i> Databases
-        </a>
-        <a href="#ecosystem" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-brand-cream hover:text-brand-blue transition">
-          <i class="fa-solid fa-cloud w-4 text-center"></i> Azure & Tools
-        </a>
-        <a href="#video-vault" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-brand-cream hover:text-brand-blue transition">
-          <i class="fa-solid fa-circle-play w-4 text-center"></i> Video Vault
-        </a>
-        <a href="#notes-hub" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-brand-cream hover:text-brand-blue transition">
-          <i class="fa-solid fa-note-sticky w-4 text-center"></i> My Notes
-        </a>
-        <a href="#certificate-section" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-brand-cream hover:text-brand-blue transition">
-          <i class="fa-solid fa-certificate w-4 text-center"></i> Get Certified
-        </a>
-      </nav>
-    </div>
-
-    <!-- Sidebar Footer Actions -->
-    <div class="p-4 border-t border-brand-border space-y-2">
-      <button onclick="toggleChatbot()" class="w-full bg-brand-green hover:bg-brand-greenDark text-white px-4 py-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-2">
-        <i class="fa-solid fa-robot"></i> Ask ALAL AI
-      </button>
-      <a href="#certificate-section" class="w-full bg-brand-blue hover:bg-brand-blueDark text-white px-4 py-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-2">
-        <i class="fa-solid fa-award"></i> Credentials Portal
-      </a>
-    </div>
-  </aside>
-
-  <!-- ================= TABLET & MOBILE TOP BAR (< lg) ================= -->
-  <header class="lg:hidden sticky top-0 z-40 bg-brand-white border-b border-brand-border">
-    <div class="px-4 h-16 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-2.5">
-        <img src="assets/GL.PNG" onerror="this.onerror=null; this.src='https://via.placeholder.com/40/0F4C81/FFFFFF?text=UEFI';" alt="UEFI Global" class="w-9 h-9 rounded-lg object-cover border border-brand-border">
-        <div>
-          <span class="text-base font-extrabold text-brand-blue block leading-none">UEFI GLOBAL</span>
-          <span class="text-[9px] font-mono text-brand-green uppercase tracking-wider">Tech Education</span>
-        </div>
-      </a>
-
-      <!-- Tablet Inline Nav (md only) -->
-      <nav class="hidden md:flex items-center gap-4 text-xs font-semibold text-brand-muted">
-        <a href="#ms-utilities" class="hover:text-brand-blue transition">Microsoft</a>
-        <a href="#python-ai" class="hover:text-brand-blue transition">Python & AI</a>
-        <a href="#databases" class="hover:text-brand-blue transition">Databases</a>
-        <a href="#video-vault" class="hover:text-brand-blue transition">Videos</a>
-        <a href="#notes-hub" class="hover:text-brand-blue transition">Notes</a>
+      <nav class="flex items-center gap-2 xl:gap-3 text-sm font-bold text-brand-ink" aria-label="Desktop Top Navigation">
+        <a href="#ms-packages" class="px-3 py-2 rounded-lg hover:bg-brand-blueSoft hover:text-brand-blue transition">MS Packages</a>
+        <a href="#data-analytics" class="px-3 py-2 rounded-lg hover:bg-brand-greenSoft hover:text-brand-green transition">Power BI & Tableau</a>
+        <a href="#coding-languages" class="px-3 py-2 rounded-lg hover:bg-brand-goldSoft hover:text-brand-goldDark transition">Coding Labs</a>
+        <a href="#databases" class="px-3 py-2 rounded-lg hover:bg-brand-blueSoft hover:text-brand-blue transition">SQL & DBs</a>
+        <a href="#ecosystem" class="px-3 py-2 rounded-lg hover:bg-brand-greenSoft hover:text-brand-green transition">Platforms</a>
+        <a href="#video-vault" class="px-3 py-2 rounded-lg hover:bg-brand-goldSoft hover:text-brand-goldDark transition">Videos</a>
+        <a href="#notes-hub" class="px-3 py-2 rounded-lg hover:bg-brand-blueSoft hover:text-brand-blue transition">Notes</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <button onclick="toggleChatbot()" class="bg-brand-green text-white px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
-          <i class="fa-solid fa-robot"></i>
-          <span class="hidden sm:inline">ALAL AI</span>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button onclick="toggleChatbot()" class="bg-brand-green hover:bg-brand-greenDark text-white px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 border-2 border-brand-gold/50">
+          <i class="fa-solid fa-robot text-amber-200"></i> ALAL AI
         </button>
-        <a href="#certificate-section" class="bg-brand-blue text-white px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
-          <i class="fa-solid fa-certificate"></i>
-          <span class="hidden sm:inline">Cert</span>
+        <a href="#certificate-section" class="bg-brand-blue hover:bg-brand-blueDark text-white px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 border-2 border-brand-gold/50">
+          <i class="fa-solid fa-certificate text-amber-200"></i> Certified
         </a>
       </div>
     </div>
   </header>
 
-  <!-- ================= MAIN CONTENT WRAPPER ================= -->
-  <div id="top" class="lg:ml-64">
-
-    <!-- Top Notice Bar -->
-    <div class="bg-brand-blue text-white text-xs py-2 px-4 sm:px-8 flex flex-wrap items-center justify-between gap-2">
-      <span class="font-medium">UEFI Global AI & Microsoft Utilities Skilling Portal</span>
-      <a href="#certificate-section" class="font-semibold underline hover:text-brand-cream transition">
-        Generate Credentials &rarr;
+  <!-- Mobile / Android Compact Top Header -->
+  <header class="lg:hidden sticky top-0 z-40 glass-thick border-b-2 border-brand-blue/25 px-4 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2.5">
+      <img src="assets/GL.PNG" onerror="this.onerror=null; this.src='https://via.placeholder.com/40/0B3D6D/FFFFFF?text=UEFI';" alt="UEFI Global" class="w-10 h-10 rounded-lg object-cover border-2 border-brand-blue bg-white">
+      <div>
+        <span class="text-lg font-extrabold text-brand-blue block leading-none">UEFI GLOBAL</span>
+        <span class="text-[10px] font-mono font-bold text-brand-green uppercase tracking-wider">Analytics & Code</span>
+      </div>
+    </a>
+    <div class="flex items-center gap-2">
+      <button onclick="toggleChatbot()" class="bg-brand-green text-white px-3 py-1.5 rounded-lg text-xs font-bold border border-brand-gold/60 flex items-center gap-1.5">
+        <i class="fa-solid fa-robot"></i> AI
+      </button>
+      <a href="#certificate-section" class="bg-brand-blue text-white px-3 py-1.5 rounded-lg text-xs font-bold border border-brand-gold/60 flex items-center gap-1.5">
+        <i class="fa-solid fa-award"></i> Cert
       </a>
     </div>
+  </header>
 
-    <!-- HERO SECTION -->
-    <section class="bg-brand-white border-b border-brand-border py-12 sm:py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <!-- Left Text -->
-          <div class="lg:col-span-7 space-y-5">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-greenLight text-brand-green text-xs font-semibold border border-brand-green/20">
-              <i class="fa-solid fa-flag"></i> Kenya Tech & AI Skilling
-            </span>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-ink leading-tight tracking-tight">
-              Learn <span class="text-brand-blue">Microsoft Utilities</span>, <span class="text-brand-green">Python</span> & Practical AI
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="py-12 sm:py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-greenSoft border-2 border-brand-green text-brand-greenDark text-xs sm:text-sm font-bold">
+              <i class="fa-solid fa-chart-line"></i> MS Packages • Data Analytics • All Coding Languages
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-ink leading-tight tracking-tight">
+              Master <span class="text-brand-blue">MS Office</span>, <span class="text-brand-green">Power BI, SQL, Tableau</span> &amp; <span class="text-brand-goldDark">Modern Coding</span>
             </h1>
-            <p class="text-brand-muted text-sm sm:text-base leading-relaxed max-w-2xl">
-              Step-by-step training in Microsoft 365, SQL & Vector Databases, Python String Manipulation, and Cloud Foundations.
+            <p class="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl">
+              Clear, structured lessons with full video guides, visible resource links, and hidden code containers you can open only when you want to practice.
             </p>
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="#ms-utilities" class="bg-brand-blue hover:bg-brand-blueDark text-white px-6 py-3 rounded-lg font-semibold text-sm transition inline-flex items-center gap-2">
-                Start Learning <i class="fa-solid fa-arrow-right text-xs"></i>
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a href="#ms-packages" class="bg-brand-blue hover:bg-brand-blueDark text-white px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base transition inline-flex items-center gap-2 border-2 border-brand-gold/60 shadow-lg">
+                Start MS Packages <i class="fa-solid fa-arrow-right"></i>
               </a>
-              <a href="#video-vault" class="bg-brand-cream hover:bg-brand-creamDark text-brand-ink border border-brand-border px-6 py-3 rounded-lg font-semibold text-sm transition inline-flex items-center gap-2">
-                <i class="fa-solid fa-circle-play text-brand-green"></i> Watch Lessons
+              <a href="#data-analytics" class="bg-brand-green hover:bg-brand-greenDark text-white px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base transition inline-flex items-center gap-2 border-2 border-brand-gold/60 shadow-lg">
+                <i class="fa-solid fa-chart-pie"></i> Explore Analytics
+              </a>
+              <a href="#coding-languages" class="glass-thick text-brand-blue px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base transition inline-flex items-center gap-2 hover:border-brand-gold">
+                <i class="fa-solid fa-code"></i> Open Coding Labs
               </a>
             </div>
 
-            <!-- Stats -->
-            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-brand-border max-w-lg">
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t-2 border-brand-border max-w-xl">
               <div>
-                <p class="text-xl sm:text-2xl font-extrabold text-brand-blue">100,000+</p>
-                <p class="text-xs text-brand-muted">Youth Reached</p>
+                <p class="text-2xl sm:text-3xl font-extrabold text-brand-blue">100,000+</p>
+                <p class="text-xs sm:text-sm font-medium text-brand-muted">Youth Reached</p>
               </div>
               <div>
-                <p class="text-xl sm:text-2xl font-extrabold text-brand-green">61,677+</p>
-                <p class="text-xs text-brand-muted">Certified</p>
+                <p class="text-2xl sm:text-3xl font-extrabold text-brand-green">61,677+</p>
+                <p class="text-xs sm:text-sm font-medium text-brand-muted">Certified Experts</p>
               </div>
               <div>
-                <p class="text-xl sm:text-2xl font-extrabold text-brand-ink">100%</p>
-                <p class="text-xs text-brand-muted">Industry Aligned</p>
+                <p class="text-2xl sm:text-3xl font-extrabold text-brand-goldDark">10+ Tracks</p>
+                <p class="text-xs sm:text-sm font-medium text-brand-muted">Industry Ready</p>
               </div>
             </div>
           </div>
 
-          <!-- Right Carousel -->
           <div class="lg:col-span-5">
-            <div class="bg-brand-cream rounded-xl p-3 border border-brand-border">
-              <div class="relative h-64 sm:h-72 rounded-lg overflow-hidden">
-                <img id="heroSlideImage" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" alt="Students learning" class="w-full h-full object-cover transition-all duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+            <div class="glass-thick rounded-2xl p-4 border-2 border-brand-blue/35">
+              <div class="relative h-72 sm:h-80 rounded-xl overflow-hidden border-2 border-brand-gold/60">
+                <img id="heroSlideImage" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="Data Analytics Dashboard" class="w-full h-full object-cover transition-all duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-blueDark/90 via-brand-blueDark/25 to-transparent"></div>
                 <div class="absolute bottom-4 left-4 right-4 text-white">
-                  <span id="heroSlideBadge" class="bg-brand-green text-white text-[10px] font-semibold px-2 py-0.5 rounded uppercase">Featured Track</span>
-                  <h3 id="heroSlideTitle" class="text-base font-bold mt-1">Enterprise Microsoft & AI Mastery</h3>
-                  <p id="heroSlideDesc" class="text-xs text-gray-200 mt-0.5">Formulas, macro automation, and generative AI workflows.</p>
+                  <span id="heroSlideBadge" class="inline-block bg-brand-gold text-brand-blueDark text-xs font-extrabold px-2.5 py-0.5 rounded uppercase">Data Analytics</span>
+                  <h3 id="heroSlideTitle" class="text-lg sm:text-xl font-extrabold mt-1.5">Power BI, Tableau &amp; SQL</h3>
+                  <p id="heroSlideDesc" class="text-xs sm:text-sm text-amber-50 mt-0.5">Turn raw tables into executive dashboards and business insights.</p>
                 </div>
               </div>
-              <div class="flex items-center justify-between mt-3 px-1">
-                <button onclick="prevSlide()" aria-label="Previous slide" class="w-8 h-8 rounded-lg bg-brand-white border border-brand-border hover:border-brand-blue text-brand-blue flex items-center justify-center transition">
-                  <i class="fa-solid fa-arrow-left text-xs"></i>
+              <div class="flex items-center justify-between mt-4 px-1">
+                <button onclick="prevSlide()" aria-label="Previous slide" class="w-10 h-10 rounded-xl bg-brand-blue text-white hover:bg-brand-blueDark flex items-center justify-center transition">
+                  <i class="fa-solid fa-arrow-left"></i>
                 </button>
                 <div class="flex items-center gap-2">
-                  <span class="slide-dot w-4 h-1.5 rounded-full bg-brand-blue cursor-pointer" onclick="setSlide(0)"></span>
-                  <span class="slide-dot w-1.5 h-1.5 rounded-full bg-brand-border cursor-pointer" onclick="setSlide(1)"></span>
-                  <span class="slide-dot w-1.5 h-1.5 rounded-full bg-brand-border cursor-pointer" onclick="setSlide(2)"></span>
+                  <span class="slide-dot w-5 h-2 rounded-full bg-brand-blue cursor-pointer" onclick="setSlide(0)"></span>
+                  <span class="slide-dot w-2 h-2 rounded-full bg-brand-border cursor-pointer" onclick="setSlide(1)"></span>
+                  <span class="slide-dot w-2 h-2 rounded-full bg-brand-border cursor-pointer" onclick="setSlide(2)"></span>
                 </div>
-                <button onclick="nextSlide()" aria-label="Next slide" class="w-8 h-8 rounded-lg bg-brand-white border border-brand-border hover:border-brand-green text-brand-green flex items-center justify-center transition">
-                  <i class="fa-solid fa-arrow-right text-xs"></i>
+                <button onclick="nextSlide()" aria-label="Next slide" class="w-10 h-10 rounded-xl bg-brand-green text-white hover:bg-brand-greenDark flex items-center justify-center transition">
+                  <i class="fa-solid fa-arrow-right"></i>
                 </button>
               </div>
             </div>
@@ -256,209 +285,203 @@
       </div>
     </section>
 
-    <!-- MARQUEE STRIP -->
-    <div class="bg-brand-creamDark border-b border-brand-border py-3 overflow-hidden">
-      <div class="animate-marquee gap-10 text-xs font-mono font-semibold text-brand-blue uppercase tracking-wider items-center">
-        <span class="flex items-center gap-2"><i class="fa-brands fa-microsoft text-brand-green"></i> Microsoft Elevate Alliance</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-brain text-brand-blue"></i> AI Prompt Engineering</span>
-        <span class="flex items-center gap-2"><i class="fa-brands fa-python text-brand-green"></i> Python String Standards</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-cloud text-brand-blue"></i> Azure AZ-900 & AI-900</span>
-        <span class="flex items-center gap-2"><i class="fa-brands fa-github text-brand-green"></i> GitHub Enterprise</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-code text-brand-blue"></i> LeetCode & Scratch</span>
-        <span class="flex items-center gap-2"><i class="fa-brands fa-microsoft text-brand-green"></i> Microsoft Elevate Alliance</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-brain text-brand-blue"></i> AI Prompt Engineering</span>
-        <span class="flex items-center gap-2"><i class="fa-brands fa-python text-brand-green"></i> Python String Standards</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-cloud text-brand-blue"></i> Azure AZ-900 & AI-900</span>
-        <span class="flex items-center gap-2"><i class="fa-brands fa-github text-brand-green"></i> GitHub Enterprise</span>
-        <span class="flex items-center gap-2"><i class="fa-solid fa-code text-brand-blue"></i> LeetCode & Scratch</span>
+    <!-- Marquee Bar -->
+    <div class="bg-brand-blueDark border-y-2 border-brand-gold py-3.5 overflow-hidden">
+      <div class="animate-marquee gap-10 text-xs sm:text-sm font-mono font-bold text-amber-100 uppercase tracking-wider items-center">
+        <span class="flex items-center gap-2"><i class="fa-brands fa-microsoft text-amber-300"></i> MS Packages Mastery</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-chart-column text-emerald-300"></i> Power BI &amp; DAX</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-chart-pie text-amber-300"></i> Tableau Dashboards</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-database text-emerald-300"></i> SQL &amp; Vector DBs</span>
+        <span class="flex items-center gap-2"><i class="fa-brands fa-python text-amber-300"></i> Python • JavaScript • Java • C++ • R • C#</span>
+        <span class="flex items-center gap-2"><i class="fa-brands fa-github text-emerald-300"></i> GitHub &amp; Azure Cloud</span>
+        <span class="flex items-center gap-2"><i class="fa-brands fa-microsoft text-amber-300"></i> MS Packages Mastery</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-chart-column text-emerald-300"></i> Power BI &amp; DAX</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-chart-pie text-amber-300"></i> Tableau Dashboards</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-database text-emerald-300"></i> SQL &amp; Vector DBs</span>
+        <span class="flex items-center gap-2"><i class="fa-brands fa-python text-amber-300"></i> Python • JavaScript • Java • C++ • R • C#</span>
+        <span class="flex items-center gap-2"><i class="fa-brands fa-github text-emerald-300"></i> GitHub &amp; Azure Cloud</span>
       </div>
     </div>
 
-    <!-- MICROSOFT UTILITIES SECTION -->
-    <section id="ms-utilities" class="py-16 bg-brand-cream">
-      <div class="max-w-6xl mx-auto px-4 sm:px-8">
-        <div class="mb-10">
-          <span class="text-brand-green font-mono text-xs font-semibold uppercase tracking-wider">Module 01</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-ink mt-1">Microsoft Utilities Curriculum</h2>
-          <p class="text-brand-muted text-sm mt-1">Select any utility to open the official portal or watch the full lesson.</p>
+    <!-- MS Packages Section -->
+    <section id="ms-packages" class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 max-w-3xl">
+          <span class="text-brand-green font-mono text-xs sm:text-sm font-bold uppercase tracking-widest">Module 01 • Productivity Suite</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-blue mt-1">Microsoft Packages Curriculum</h2>
+          <p class="text-sm sm:text-base text-brand-muted mt-2">Every tool includes its visible official portal link, full video tutorial, and a hidden syntax drawer you can toggle anytime.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <!-- Word -->
-          <article class="bg-brand-white rounded-xl p-6 border border-brand-border border-t-4 border-t-brand-blue flex flex-col justify-between">
+          <article class="glass-thick rounded-2xl p-6 border-t-8 border-t-brand-blue flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <div class="w-11 h-11 rounded-lg bg-brand-blueLight text-brand-blue flex items-center justify-center text-xl">
-                  <i class="fa-solid fa-file-word"></i>
-                </div>
-                <span class="text-[10px] font-semibold uppercase px-2.5 py-1 rounded bg-brand-blueLight text-brand-blue">Basic – Advanced</span>
+                <div class="w-12 h-12 rounded-xl bg-brand-blue text-white flex items-center justify-center text-2xl"><i class="fa-solid fa-file-word"></i></div>
+                <span class="px-3 py-1 rounded-full bg-brand-blueSoft text-brand-blue text-xs font-bold border border-brand-blue/30">Basic – Advanced</span>
               </div>
-              <h3 class="text-lg font-bold text-brand-ink">Microsoft Word</h3>
-              <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">Document architecture, dynamic TOC, mail merge, XML styles, VBA macros, and Copilot.</p>
-              <div class="mt-4 space-y-2 text-xs font-mono">
-                <div class="bg-brand-cream p-2.5 rounded border border-brand-border text-brand-ink">
-                  <span class="text-brand-blue font-semibold">Skill:</span> Mail Merge + VBA Macros
-                </div>
-                <div class="bg-brand-cream p-2.5 rounded border border-brand-border text-brand-ink">
-                  <span class="text-brand-green font-semibold">Shortcut:</span> <kbd class="bg-brand-white px-1.5 py-0.5 rounded border border-brand-border">Alt</kbd> + <kbd class="bg-brand-white px-1.5 py-0.5 rounded border border-brand-border">Shift</kbd> + <kbd class="bg-brand-white px-1.5 py-0.5 rounded border border-brand-border">D</kbd>
-                </div>
+              <h3 class="text-xl font-bold text-brand-ink">Microsoft Word</h3>
+              <p class="text-sm text-brand-muted mt-2 leading-relaxed">Document architecture, dynamic tables of contents, mail merge, XML styles, and VBA automation.</p>
+              <p class="text-xs font-mono text-brand-blue mt-3 break-all">
+                Portal: <a href="https://www.microsoft.com/en-us/microsoft-365/word" target="_blank" rel="noopener noreferrer" class="underline font-bold">https://www.microsoft.com/en-us/microsoft-365/word</a>
+              </p>
+              <button onclick="toggleCodeDrawer('code-word', this)" class="mt-4 w-full bg-brand-creamDeep hover:bg-brand-blueSoft text-brand-blue border-2 border-brand-blue/30 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-eye"></i> Show Formula / Shortcut Container
+              </button>
+              <div id="code-word" class="code-drawer bg-brand-blueDark text-amber-100 rounded-xl p-4 font-mono text-xs border-2 border-brand-gold">
+                <p class="text-emerald-300 font-bold mb-1">Shortcut &amp; Macro Notes</p>
+                <p>Insert Date: Alt + Shift + D</p>
+                <p>Page Break: Ctrl + Enter</p>
+                <p>Key Skill: Mail Merge + Styles + VBA Macros</p>
               </div>
             </div>
-            <div class="flex items-center justify-between pt-4 mt-5 border-t border-brand-border">
-              <a href="https://www.microsoft.com/en-us/microsoft-365/word" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-brand-blue hover:underline flex items-center gap-1">
-                Start Learning <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-              <button onclick="openVideoModal('Microsoft Word Advanced Tutorial', 'https://www.youtube.com/embed/p9Ez4ol-jfM')" class="bg-brand-blue hover:bg-brand-blueDark text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+            <div class="pt-4 mt-5 border-t-2 border-brand-border flex items-center justify-between gap-2">
+              <a href="https://www.microsoft.com/en-us/microsoft-365/word" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-brand-blue hover:underline">Open Portal</a>
+              <button onclick="openVideoModal('Microsoft Word Advanced Tutorial', 'https://www.youtube.com/embed/p9Ez4ol-jfM')" class="bg-brand-blue hover:bg-brand-blueDark text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
                 <i class="fa-solid fa-circle-play"></i> Watch Video
               </button>
             </div>
           </article>
 
           <!-- Excel -->
-          <article class="bg-brand-white rounded-xl p-6 border border-brand-border border-t-4 border-t-brand-green flex flex-col justify-between">
+          <article class="glass-thick rounded-2xl p-6 border-t-8 border-t-brand-green flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <div class="w-11 h-11 rounded-lg bg-brand-greenLight text-brand-green flex items-center justify-center text-xl">
-                  <i class="fa-solid fa-file-excel"></i>
-                </div>
-                <span class="text-[10px] font-semibold uppercase px-2.5 py-1 rounded bg-brand-greenLight text-brand-green">Analytics & DAX</span>
+                <div class="w-12 h-12 rounded-xl bg-brand-green text-white flex items-center justify-center text-2xl"><i class="fa-solid fa-file-excel"></i></div>
+                <span class="px-3 py-1 rounded-full bg-brand-greenSoft text-brand-green text-xs font-bold border border-brand-green/30">Analytics &amp; DAX</span>
               </div>
-              <h3 class="text-lg font-bold text-brand-ink">Microsoft Excel</h3>
-              <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">Dynamic arrays (XLOOKUP, INDEX/MATCH), Power Query ETL, DAX models, and financial dashboards.</p>
-              <div class="mt-4 space-y-2 text-xs font-mono">
-                <div class="bg-brand-cream p-2.5 rounded border border-brand-border text-brand-green overflow-x-auto">
-                  =XLOOKUP(val, array, return, "N/A")
-                </div>
-                <div class="bg-brand-cream p-2.5 rounded border border-brand-border text-brand-ink">
-                  <span class="text-brand-blue font-semibold">Shortcut:</span> <kbd class="bg-brand-white px-1.5 py-0.5 rounded border border-brand-border">Alt</kbd> + <kbd class="bg-brand-white px-1.5 py-0.5 rounded border border-brand-border">=</kbd> (AutoSum)
-                </div>
+              <h3 class="text-xl font-bold text-brand-ink">Microsoft Excel</h3>
+              <p class="text-sm text-brand-muted mt-2 leading-relaxed">Dynamic arrays, Power Query ETL, DAX data models, Pivot Charts, and financial modeling.</p>
+              <p class="text-xs font-mono text-brand-green mt-3 break-all">
+                Portal: <a href="https://www.microsoft.com/en-us/microsoft-365/excel" target="_blank" rel="noopener noreferrer" class="underline font-bold">https://www.microsoft.com/en-us/microsoft-365/excel</a>
+              </p>
+              <button onclick="toggleCodeDrawer('code-excel', this)" class="mt-4 w-full bg-brand-creamDeep hover:bg-brand-greenSoft text-brand-green border-2 border-brand-green/30 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-eye"></i> Show Formula / Shortcut Container
+              </button>
+              <div id="code-excel" class="code-drawer bg-brand-greenDark text-amber-100 rounded-xl p-4 font-mono text-xs border-2 border-brand-gold">
+                <p class="text-amber-300 font-bold mb-1">Excel Formula Container</p>
+                <p class="break-all">=XLOOKUP(lookup_val, lookup_array, return_array, "Not Found")</p>
+                <p class="mt-1">AutoSum Shortcut: Alt + =</p>
               </div>
             </div>
-            <div class="flex items-center justify-between pt-4 mt-5 border-t border-brand-border">
-              <a href="https://www.microsoft.com/en-us/microsoft-365/excel" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-brand-green hover:underline flex items-center gap-1">
-                Start Learning <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-              <button onclick="openVideoModal('Microsoft Excel Complete Course', 'https://www.youtube.com/embed/wbJcJCkBcMg')" class="bg-brand-green hover:bg-brand-greenDark text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+            <div class="pt-4 mt-5 border-t-2 border-brand-border flex items-center justify-between gap-2">
+              <a href="https://www.microsoft.com/en-us/microsoft-365/excel" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-brand-green hover:underline">Open Portal</a>
+              <button onclick="openVideoModal('Microsoft Excel Complete Course', 'https://www.youtube.com/embed/wbJcJCkBcMg')" class="bg-brand-green hover:bg-brand-greenDark text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
                 <i class="fa-solid fa-circle-play"></i> Watch Video
               </button>
             </div>
           </article>
 
           <!-- PowerPoint -->
-          <article class="bg-brand-white rounded-xl p-6 border border-brand-border border-t-4 border-t-brand-blue flex flex-col justify-between">
+          <article class="glass-thick rounded-2xl p-6 border-t-8 border-t-brand-gold flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <div class="w-11 h-11 rounded-lg bg-brand-blueLight text-brand-blue flex items-center justify-center text-xl">
-                  <i class="fa-solid fa-file-powerpoint"></i>
-                </div>
-                <span class="text-[10px] font-semibold uppercase px-2.5 py-1 rounded bg-brand-blueLight text-brand-blue">Pitching</span>
+                <div class="w-12 h-12 rounded-xl bg-brand-gold text-brand-blueDark flex items-center justify-center text-2xl"><i class="fa-solid fa-file-powerpoint"></i></div>
+                <span class="px-3 py-1 rounded-full bg-brand-goldSoft text-brand-goldDark text-xs font-bold border border-brand-gold/40">Executive Pitching</span>
               </div>
-              <h3 class="text-lg font-bold text-brand-ink">Microsoft PowerPoint</h3>
-              <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">Slide Masters, vector layouts, morph transitions, Excel data links, and executive storytelling.</p>
-              <div class="mt-4 space-y-2 text-xs font-mono">
-                <div class="bg-brand-cream p-2.5 rounded border border-brand-border text-brand-ink">
-                  <span class="text-brand-blue font-semibold">Skill:</span> Master Layouts + Morph
-                </div>
-                <div class="bg-brand-cream p-2.5 rounded border border-brand-border text-brand-ink">
-                  <span class="text-brand-green font-semibold">Shortcut:</span> <kbd class="bg-brand-white px-1.5 py-0.5 rounded border border-brand-border">Ctrl</kbd> + <kbd class="bg-brand-white px-1.5 py-0.5 rounded border border-brand-border">Shift</kbd> + <kbd class="bg-brand-white px-1.5 py-0.5 rounded border border-brand-border">D</kbd>
-                </div>
+              <h3 class="text-xl font-bold text-brand-ink">Microsoft PowerPoint</h3>
+              <p class="text-sm text-brand-muted mt-2 leading-relaxed">Slide Master architecture, vector diagrams, morph transitions, and linked Excel data storytelling.</p>
+              <p class="text-xs font-mono text-brand-goldDark mt-3 break-all">
+                Portal: <a href="https://www.microsoft.com/en-us/microsoft-365/powerpoint" target="_blank" rel="noopener noreferrer" class="underline font-bold">https://www.microsoft.com/en-us/microsoft-365/powerpoint</a>
+              </p>
+              <button onclick="toggleCodeDrawer('code-ppt', this)" class="mt-4 w-full bg-brand-creamDeep hover:bg-brand-goldSoft text-brand-goldDark border-2 border-brand-gold/40 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-eye"></i> Show Shortcut Container
+              </button>
+              <div id="code-ppt" class="code-drawer bg-brand-blueDark text-amber-100 rounded-xl p-4 font-mono text-xs border-2 border-brand-gold">
+                <p class="text-emerald-300 font-bold mb-1">Slide Shortcuts</p>
+                <p>Duplicate Slide: Ctrl + Shift + D</p>
+                <p>Start Presentation: F5</p>
               </div>
             </div>
-            <div class="flex items-center justify-between pt-4 mt-5 border-t border-brand-border">
-              <a href="https://www.microsoft.com/en-us/microsoft-365/powerpoint" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-brand-blue hover:underline flex items-center gap-1">
-                Start Learning <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-              <button onclick="openVideoModal('Microsoft PowerPoint Masterclass', 'https://www.youtube.com/embed/QBhgAds4Ums')" class="bg-brand-blue hover:bg-brand-blueDark text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+            <div class="pt-4 mt-5 border-t-2 border-brand-border flex items-center justify-between gap-2">
+              <a href="https://www.microsoft.com/en-us/microsoft-365/powerpoint" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-brand-goldDark hover:underline">Open Portal</a>
+              <button onclick="openVideoModal('Microsoft PowerPoint Masterclass', 'https://www.youtube.com/embed/QBhgAds4Ums')" class="bg-brand-gold hover:bg-brand-goldDark text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
                 <i class="fa-solid fa-circle-play"></i> Watch Video
               </button>
             </div>
           </article>
 
           <!-- Access -->
-          <article class="bg-brand-white rounded-xl p-6 border border-brand-border border-t-4 border-t-brand-green flex flex-col justify-between">
+          <article class="glass-thick rounded-2xl p-6 border-t-8 border-t-brand-blue flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <div class="w-11 h-11 rounded-lg bg-brand-greenLight text-brand-green flex items-center justify-center text-xl">
-                  <i class="fa-solid fa-database"></i>
-                </div>
-                <span class="text-[10px] font-semibold uppercase px-2.5 py-1 rounded bg-brand-greenLight text-brand-green">Relational DB</span>
+                <div class="w-12 h-12 rounded-xl bg-brand-blue text-white flex items-center justify-center text-2xl"><i class="fa-solid fa-database"></i></div>
+                <span class="px-3 py-1 rounded-full bg-brand-blueSoft text-brand-blue text-xs font-bold border border-brand-blue/30">Relational DB</span>
               </div>
-              <h3 class="text-lg font-bold text-brand-ink">Microsoft Access</h3>
-              <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">Schema normalization (1NF, 2NF, 3NF), SQL queries, primary/foreign keys, forms, and reports.</p>
-              <div class="mt-4 space-y-2 text-xs font-mono">
-                <div class="bg-brand-cream p-2.5 rounded border border-brand-border text-brand-green overflow-x-auto">
-                  SELECT * FROM Students INNER JOIN Grades
-                </div>
-                <div class="bg-brand-cream p-2.5 rounded border border-brand-border text-brand-ink">
-                  <span class="text-brand-blue font-semibold">Concept:</span> Referential Integrity
-                </div>
+              <h3 class="text-xl font-bold text-brand-ink">Microsoft Access</h3>
+              <p class="text-sm text-brand-muted mt-2 leading-relaxed">Normalization (1NF, 2NF, 3NF), primary/foreign keys, SQL queries, forms, and enterprise reports.</p>
+              <p class="text-xs font-mono text-brand-blue mt-3 break-all">
+                Portal: <a href="https://www.microsoft.com/en-us/microsoft-365/access" target="_blank" rel="noopener noreferrer" class="underline font-bold">https://www.microsoft.com/en-us/microsoft-365/access</a>
+              </p>
+              <button onclick="toggleCodeDrawer('code-access', this)" class="mt-4 w-full bg-brand-creamDeep hover:bg-brand-blueSoft text-brand-blue border-2 border-brand-blue/30 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-eye"></i> Show SQL Query Container
+              </button>
+              <div id="code-access" class="code-drawer bg-brand-blueDark text-amber-100 rounded-xl p-4 font-mono text-xs border-2 border-brand-gold">
+                <p class="text-emerald-300 font-bold mb-1">Access SQL Container</p>
+                <p class="break-all">SELECT Students.Name, Grades.Score FROM Students INNER JOIN Grades ON Students.ID = Grades.StudentID;</p>
               </div>
             </div>
-            <div class="flex items-center justify-between pt-4 mt-5 border-t border-brand-border">
-              <a href="https://www.microsoft.com/en-us/microsoft-365/access" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-brand-green hover:underline flex items-center gap-1">
-                Start Learning <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-              <button onclick="openVideoModal('Microsoft Access Database Design', 'https://www.youtube.com/embed/ubmwp8kbfPc')" class="bg-brand-green hover:bg-brand-greenDark text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+            <div class="pt-4 mt-5 border-t-2 border-brand-border flex items-center justify-between gap-2">
+              <a href="https://www.microsoft.com/en-us/microsoft-365/access" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-brand-blue hover:underline">Open Portal</a>
+              <button onclick="openVideoModal('Microsoft Access Database Design', 'https://www.youtube.com/embed/ubmwp8kbfPc')" class="bg-brand-blue hover:bg-brand-blueDark text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
                 <i class="fa-solid fa-circle-play"></i> Watch Video
               </button>
             </div>
           </article>
 
           <!-- Outlook -->
-          <article class="bg-brand-white rounded-xl p-6 border border-brand-border border-t-4 border-t-brand-blue flex flex-col justify-between">
+          <article class="glass-thick rounded-2xl p-6 border-t-8 border-t-brand-green flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <div class="w-11 h-11 rounded-lg bg-brand-blueLight text-brand-blue flex items-center justify-center text-xl">
-                  <i class="fa-solid fa-envelope"></i>
-                </div>
-                <span class="text-[10px] font-semibold uppercase px-2.5 py-1 rounded bg-brand-blueLight text-brand-blue">Enterprise Ops</span>
+                <div class="w-12 h-12 rounded-xl bg-brand-green text-white flex items-center justify-center text-2xl"><i class="fa-solid fa-envelope"></i></div>
+                <span class="px-3 py-1 rounded-full bg-brand-greenSoft text-brand-green text-xs font-bold border border-brand-green/30">Enterprise Ops</span>
               </div>
-              <h3 class="text-lg font-bold text-brand-ink">Microsoft Outlook</h3>
-              <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">Inbox rules, Exchange Server integration, Quick Steps automation, and shared calendars.</p>
-              <div class="mt-4 space-y-2 text-xs font-mono">
-                <div class="bg-brand-cream p-2.5 rounded border border-brand-border text-brand-ink">
-                  <span class="text-brand-blue font-semibold">Skill:</span> Rules & Quick Steps
-                </div>
-                <div class="bg-brand-cream p-2.5 rounded border border-brand-border text-brand-ink">
-                  <span class="text-brand-green font-semibold">Shortcut:</span> <kbd class="bg-brand-white px-1.5 py-0.5 rounded border border-brand-border">Ctrl</kbd> + <kbd class="bg-brand-white px-1.5 py-0.5 rounded border border-brand-border">Shift</kbd> + <kbd class="bg-brand-white px-1.5 py-0.5 rounded border border-brand-border">M</kbd>
-                </div>
+              <h3 class="text-xl font-bold text-brand-ink">Microsoft Outlook</h3>
+              <p class="text-sm text-brand-muted mt-2 leading-relaxed">Automated inbox rules, Exchange integration, Quick Steps, encrypted emails, and shared calendars.</p>
+              <p class="text-xs font-mono text-brand-green mt-3 break-all">
+                Portal: <a href="https://www.microsoft.com/en-us/microsoft-365/outlook" target="_blank" rel="noopener noreferrer" class="underline font-bold">https://www.microsoft.com/en-us/microsoft-365/outlook</a>
+              </p>
+              <button onclick="toggleCodeDrawer('code-outlook', this)" class="mt-4 w-full bg-brand-creamDeep hover:bg-brand-greenSoft text-brand-green border-2 border-brand-green/30 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-eye"></i> Show Shortcut Container
+              </button>
+              <div id="code-outlook" class="code-drawer bg-brand-greenDark text-amber-100 rounded-xl p-4 font-mono text-xs border-2 border-brand-gold">
+                <p class="text-amber-300 font-bold mb-1">Outlook Shortcuts</p>
+                <p>New Email: Ctrl + Shift + M</p>
+                <p>Calendar View: Ctrl + 2</p>
               </div>
             </div>
-            <div class="flex items-center justify-between pt-4 mt-5 border-t border-brand-border">
-              <a href="https://www.microsoft.com/en-us/microsoft-365/outlook" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-brand-blue hover:underline flex items-center gap-1">
-                Start Learning <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-              <button onclick="openVideoModal('Microsoft Outlook Masterclass', 'https://www.youtube.com/embed/iWqyokscZRc')" class="bg-brand-blue hover:bg-brand-blueDark text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+            <div class="pt-4 mt-5 border-t-2 border-brand-border flex items-center justify-between gap-2">
+              <a href="https://www.microsoft.com/en-us/microsoft-365/outlook" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-brand-green hover:underline">Open Portal</a>
+              <button onclick="openVideoModal('Microsoft Outlook Masterclass', 'https://www.youtube.com/embed/iWqyokscZRc')" class="bg-brand-green hover:bg-brand-greenDark text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
                 <i class="fa-solid fa-circle-play"></i> Watch Video
               </button>
             </div>
           </article>
 
           <!-- Publisher -->
-          <article class="bg-brand-white rounded-xl p-6 border border-brand-border border-t-4 border-t-brand-green flex flex-col justify-between">
+          <article class="glass-thick rounded-2xl p-6 border-t-8 border-t-brand-gold flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <div class="w-11 h-11 rounded-lg bg-brand-greenLight text-brand-green flex items-center justify-center text-xl">
-                  <i class="fa-solid fa-print"></i>
-                </div>
-                <span class="text-[10px] font-semibold uppercase px-2.5 py-1 rounded bg-brand-greenLight text-brand-green">Publishing</span>
+                <div class="w-12 h-12 rounded-xl bg-brand-gold text-brand-blueDark flex items-center justify-center text-2xl"><i class="fa-solid fa-print"></i></div>
+                <span class="px-3 py-1 rounded-full bg-brand-goldSoft text-brand-goldDark text-xs font-bold border border-brand-gold/40">Publishing</span>
               </div>
-              <h3 class="text-lg font-bold text-brand-ink">Microsoft Publisher</h3>
-              <p class="text-xs text-brand-muted mt-1.5 leading-relaxed">CMYK pre-press setup, master pages, bleed controls, brochures, and multi-page catalogs.</p>
-              <div class="mt-4 space-y-2 text-xs font-mono">
-                <div class="bg-brand-cream p-2.5 rounded border border-brand-border text-brand-ink">
-                  <span class="text-brand-blue font-semibold">Skill:</span> Bleeds & CMYK Grids
-                </div>
-                <div class="bg-brand-cream p-2.5 rounded border border-brand-border text-brand-ink">
-                  <span class="text-brand-green font-semibold">Shortcut:</span> <kbd class="bg-brand-white px-1.5 py-0.5 rounded border border-brand-border">Ctrl</kbd> + <kbd class="bg-brand-white px-1.5 py-0.5 rounded border border-brand-border">Shift</kbd> + <kbd class="bg-brand-white px-1.5 py-0.5 rounded border border-brand-border">N</kbd>
-                </div>
+              <h3 class="text-xl font-bold text-brand-ink">Microsoft Publisher</h3>
+              <p class="text-sm text-brand-muted mt-2 leading-relaxed">CMYK color setup, vector master pages, bleed controls, brochures, and catalog layouts.</p>
+              <p class="text-xs font-mono text-brand-goldDark mt-3 break-all">
+                Portal: <a href="https://www.microsoft.com/en-us/microsoft-365/publisher" target="_blank" rel="noopener noreferrer" class="underline font-bold">https://www.microsoft.com/en-us/microsoft-365/publisher</a>
+              </p>
+              <button onclick="toggleCodeDrawer('code-pub', this)" class="mt-4 w-full bg-brand-creamDeep hover:bg-brand-goldSoft text-brand-goldDark border-2 border-brand-gold/40 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-eye"></i> Show Layout Container
+              </button>
+              <div id="code-pub" class="code-drawer bg-brand-blueDark text-amber-100 rounded-xl p-4 font-mono text-xs border-2 border-brand-gold">
+                <p class="text-emerald-300 font-bold mb-1">Publisher Notes</p>
+                <p>Insert Blank Page: Ctrl + Shift + N</p>
+                <p>Key Skill: Bleeds &amp; CMYK Grid Guides</p>
               </div>
             </div>
-            <div class="flex items-center justify-between pt-4 mt-5 border-t border-brand-border">
-              <a href="https://www.microsoft.com/en-us/microsoft-365/publisher" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-brand-green hover:underline flex items-center gap-1">
-                Start Learning <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-              <button onclick="openVideoModal('Microsoft Publisher Layout Essentials', 'https://www.youtube.com/embed/5ekdpZE-owg')" class="bg-brand-green hover:bg-brand-greenDark text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+            <div class="pt-4 mt-5 border-t-2 border-brand-border flex items-center justify-between gap-2">
+              <a href="https://www.microsoft.com/en-us/microsoft-365/publisher" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-brand-goldDark hover:underline">Open Portal</a>
+              <button onclick="openVideoModal('Microsoft Publisher Layout Essentials', 'https://www.youtube.com/embed/5ekdpZE-owg')" class="bg-brand-gold hover:bg-brand-goldDark text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
                 <i class="fa-solid fa-circle-play"></i> Watch Video
               </button>
             </div>
@@ -467,204 +490,290 @@
       </div>
     </section>
 
-    <!-- PYTHON & AI PROMPTING SECTION -->
-    <section id="python-ai" class="py-16 bg-brand-white border-y border-brand-border">
-      <div class="max-w-6xl mx-auto px-4 sm:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div class="lg:col-span-7 space-y-5">
-            <span class="text-brand-blue font-mono text-xs font-semibold uppercase tracking-wider">Module 02</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-ink">Python for AI & String Manipulation</h2>
-            <p class="text-brand-muted text-sm leading-relaxed">
-              Strings are sequence data types used in NLP, vectorization, and LLM prompt framing.
-            </p>
+    <!-- Data Analytics Section: Power BI, Tableau, SQL -->
+    <section id="data-analytics" class="py-16 sm:py-20 bg-brand-creamDeep/70 border-y-2 border-brand-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 max-w-3xl">
+          <span class="text-brand-blue font-mono text-xs sm:text-sm font-bold uppercase tracking-widest">Module 02 • Business Intelligence</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-ink mt-1">Data Analytics: Power BI, Tableau &amp; SQL</h2>
+          <p class="text-sm sm:text-base text-brand-muted mt-2">Master data cleaning, visual storytelling, DAX measures, calculated fields, and enterprise dashboards.</p>
+        </div>
 
-            <!-- Hidden link card -->
-            <div class="bg-brand-greenLight border border-brand-green/25 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h4 class="text-sm font-bold text-brand-ink">Python String Reference Guide</h4>
-                <p class="text-xs text-brand-muted">Official curriculum notes from Datalumina.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Power BI -->
+          <div class="glass-blue rounded-2xl p-6 text-white flex flex-col justify-between">
+            <div>
+              <div class="rounded-xl overflow-hidden h-44 mb-4 border-2 border-brand-gold/70">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Power BI Analytics" class="w-full h-full object-cover">
               </div>
-              <a href="https://python.datalumina.com/data-types/strings" target="_blank" rel="noopener noreferrer" class="bg-brand-green hover:bg-brand-greenDark text-white px-4 py-2 rounded-lg text-xs font-semibold transition inline-flex items-center justify-center gap-1.5 shrink-0">
-                Open Guide <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-            </div>
-
-            <!-- Code block -->
-            <div class="bg-brand-cream rounded-xl p-4 border border-brand-border font-mono text-xs overflow-x-auto">
-              <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-brand-border">
-                <span class="text-brand-blue font-semibold"><i class="fa-solid fa-code mr-1"></i> string_manipulation_ai.py</span>
-                <span class="text-brand-muted">Python 3.12</span>
+              <span class="text-xs font-mono font-bold uppercase text-amber-300">Microsoft PL-300 Track</span>
+              <h3 class="text-2xl font-extrabold mt-1">Power BI &amp; DAX</h3>
+              <p class="text-sm text-blue-100 mt-2 leading-relaxed">Build star-schema data models, Power Query pipelines, interactive KPI cards, and dynamic DAX measures.</p>
+              <p class="text-xs font-mono mt-3 break-all">
+                Link: <a href="https://learn.microsoft.com/en-us/power-bi/" target="_blank" rel="noopener noreferrer" class="underline text-amber-200 font-bold">https://learn.microsoft.com/en-us/power-bi/</a>
+              </p>
+              <button onclick="toggleCodeDrawer('code-pbi', this)" class="mt-4 w-full bg-white/10 hover:bg-white/20 text-white border border-amber-300/60 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-code"></i> Toggle DAX Container
+              </button>
+              <div id="code-pbi" class="code-drawer bg-black/45 rounded-xl p-3 font-mono text-xs text-emerald-200 border border-amber-300/60">
+                <pre class="overflow-x-auto">Total Sales = SUM(Sales[Amount])
+YoY Growth = DIVIDE([Total Sales] - [Sales LY], [Sales LY])</pre>
               </div>
-              <pre class="text-brand-ink leading-relaxed"><code><span class="text-brand-muted"># UEFI Global - String Operations for AI</span>
-raw_prompt = <span class="text-brand-green">"  analyze Nairobi market prices  "</span>
-
-clean_prompt = raw_prompt.strip()
-formatted_input = f<span class="text-brand-green">"ROLE: AI Analyst | User: {clean_prompt.upper()}"</span>
-is_valid = formatted_input.startswith(<span class="text-brand-green">"ROLE"</span>)
-
-print(f<span class="text-brand-green">"Cleaned: {clean_prompt}"</span>)
-print(f<span class="text-brand-green">"Formatted: {formatted_input}"</span>)
-print(f<span class="text-brand-green">"Valid: {is_valid}"</span>)</code></pre>
             </div>
+            <button onclick="openVideoModal('Power BI Full Course for Data Analysts', 'https://www.youtube.com/embed/AGrl-H87pRU')" class="mt-5 w-full bg-brand-gold hover:bg-brand-goldBright text-brand-blueDark font-extrabold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-circle-play"></i> Watch Power BI Course
+            </button>
           </div>
 
-          <!-- 4 Pillars -->
-          <div class="lg:col-span-5 space-y-3">
-            <h3 class="text-lg font-bold text-brand-ink mb-2">4 Pillars of AI Prompt Engineering</h3>
-            <div class="bg-brand-cream p-4 rounded-xl border border-brand-border border-l-4 border-l-brand-green">
-              <h4 class="text-sm font-bold text-brand-ink">1. Role & Context Framing</h4>
-              <p class="text-xs text-brand-muted mt-1">Assign a clear persona to anchor responses in domain knowledge.</p>
+          <!-- Tableau -->
+          <div class="glass-green rounded-2xl p-6 text-white flex flex-col justify-between">
+            <div>
+              <div class="rounded-xl overflow-hidden h-44 mb-4 border-2 border-brand-gold/70">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Tableau Visualization" class="w-full h-full object-cover">
+              </div>
+              <span class="text-xs font-mono font-bold uppercase text-amber-300">Visual Storytelling</span>
+              <h3 class="text-2xl font-extrabold mt-1">Tableau Desktop</h3>
+              <p class="text-sm text-emerald-100 mt-2 leading-relaxed">Create calculated fields, Level of Detail (LOD) expressions, parameters, and executive story boards.</p>
+              <p class="text-xs font-mono mt-3 break-all">
+                Link: <a href="https://www.tableau.com/learn/training" target="_blank" rel="noopener noreferrer" class="underline text-amber-200 font-bold">https://www.tableau.com/learn/training</a>
+              </p>
+              <button onclick="toggleCodeDrawer('code-tableau', this)" class="mt-4 w-full bg-white/10 hover:bg-white/20 text-white border border-amber-300/60 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-code"></i> Toggle LOD Formula Container
+              </button>
+              <div id="code-tableau" class="code-drawer bg-black/45 rounded-xl p-3 font-mono text-xs text-amber-200 border border-amber-300/60">
+                <pre class="overflow-x-auto">{ FIXED [Region] : SUM([Profit]) }</pre>
+              </div>
             </div>
-            <div class="bg-brand-cream p-4 rounded-xl border border-brand-border border-l-4 border-l-brand-blue">
-              <h4 class="text-sm font-bold text-brand-ink">2. Few-Shot Learning</h4>
-              <p class="text-xs text-brand-muted mt-1">Give 2–3 input/output examples to lock in JSON, SQL, or formula formats.</p>
+            <button onclick="openVideoModal('Tableau Full Course', 'https://www.youtube.com/embed/aHaOIvR00So')" class="mt-5 w-full bg-brand-gold hover:bg-brand-goldBright text-brand-blueDark font-extrabold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-circle-play"></i> Watch Tableau Course
+            </button>
+          </div>
+
+          <!-- SQL -->
+          <div class="glass-thick rounded-2xl p-6 border-2 border-brand-gold flex flex-col justify-between">
+            <div>
+              <div class="rounded-xl overflow-hidden h-44 mb-4 border-2 border-brand-blue/50">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="SQL Servers" class="w-full h-full object-cover">
+              </div>
+              <span class="text-xs font-mono font-bold uppercase text-brand-green">Core Query Engine</span>
+              <h3 class="text-2xl font-extrabold text-brand-blue mt-1">SQL &amp; Analytics Queries</h3>
+              <p class="text-sm text-brand-muted mt-2 leading-relaxed">Master SELECT, JOINs, GROUP BY, Window Functions, CTEs, and query optimization for PostgreSQL &amp; Azure SQL.</p>
+              <p class="text-xs font-mono text-brand-blue mt-3 break-all">
+                Link: <a href="https://www.w3schools.com/sql/" target="_blank" rel="noopener noreferrer" class="underline font-bold">https://www.w3schools.com/sql/</a>
+              </p>
+              <button onclick="toggleCodeDrawer('code-sql-bi', this)" class="mt-4 w-full bg-brand-blueSoft hover:bg-brand-blue hover:text-white text-brand-blue border-2 border-brand-blue/30 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-code"></i> Toggle SQL Container
+              </button>
+              <div id="code-sql-bi" class="code-drawer bg-brand-blueDark text-amber-100 rounded-xl p-3 font-mono text-xs border-2 border-brand-gold">
+                <pre class="overflow-x-auto">SELECT region, SUM(revenue) AS total_rev
+FROM sales
+GROUP BY region
+ORDER BY total_rev DESC;</pre>
+              </div>
             </div>
-            <div class="bg-brand-cream p-4 rounded-xl border border-brand-border border-l-4 border-l-brand-green">
-              <h4 class="text-sm font-bold text-brand-ink">3. Chain-of-Thought Reasoning</h4>
-              <p class="text-xs text-brand-muted mt-1">Ask the model to work step by step before giving the final answer.</p>
+            <button onclick="openVideoModal('SQL Full Course for Data Analytics', 'https://www.youtube.com/embed/HXV3zeQKqGY')" class="mt-5 w-full bg-brand-blue hover:bg-brand-blueDark text-white font-extrabold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-circle-play"></i> Watch SQL Course
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Coding Languages Section (ALL CODE HIDDEN IN CONTAINERS) -->
+    <section id="coding-languages" class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 max-w-3xl">
+          <span class="text-brand-goldDark font-mono text-xs sm:text-sm font-bold uppercase tracking-widest">Module 03 • Software &amp; AI Coding</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-ink mt-1">All Coding Languages Lab</h2>
+          <p class="text-sm sm:text-base text-brand-muted mt-2">Select a language tab below. Syntax and code snippets stay cleanly hidden inside a container until you click <strong>Reveal Code</strong>.</p>
+        </div>
+
+        <div class="glass-thick rounded-2xl p-6 sm:p-8 border-2 border-brand-blue/35">
+          <!-- Language Selector Tabs -->
+          <div class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Coding Languages">
+            <button onclick="selectLanguage('python', this)" class="lang-tab bg-brand-blue text-white px-4 py-2 rounded-xl text-sm font-bold transition border-2 border-brand-gold">Python</button>
+            <button onclick="selectLanguage('javascript', this)" class="lang-tab bg-brand-creamDeep text-brand-ink px-4 py-2 rounded-xl text-sm font-bold transition border-2 border-brand-border hover:border-brand-blue">JavaScript</button>
+            <button onclick="selectLanguage('r', this)" class="lang-tab bg-brand-creamDeep text-brand-ink px-4 py-2 rounded-xl text-sm font-bold transition border-2 border-brand-border hover:border-brand-blue">R (Stats)</button>
+            <button onclick="selectLanguage('java', this)" class="lang-tab bg-brand-creamDeep text-brand-ink px-4 py-2 rounded-xl text-sm font-bold transition border-2 border-brand-border hover:border-brand-blue">Java</button>
+            <button onclick="selectLanguage('cpp', this)" class="lang-tab bg-brand-creamDeep text-brand-ink px-4 py-2 rounded-xl text-sm font-bold transition border-2 border-brand-border hover:border-brand-blue">C++</button>
+            <button onclick="selectLanguage('csharp', this)" class="lang-tab bg-brand-creamDeep text-brand-ink px-4 py-2 rounded-xl text-sm font-bold transition border-2 border-brand-border hover:border-brand-blue">C# (.NET)</button>
+            <button onclick="selectLanguage('htmlcss', this)" class="lang-tab bg-brand-creamDeep text-brand-ink px-4 py-2 rounded-xl text-sm font-bold transition border-2 border-brand-border hover:border-brand-blue">HTML &amp; CSS</button>
+          </div>
+
+          <!-- Active Language Info Panel -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <span id="langBadge" class="px-3 py-1 rounded-full bg-brand-greenSoft text-brand-green text-xs font-bold border border-brand-green/40">Data &amp; AI</span>
+                <span id="langFile" class="text-xs font-mono text-brand-muted font-semibold">string_manipulation_ai.py</span>
+              </div>
+              <h3 id="langTitle" class="text-2xl sm:text-3xl font-extrabold text-brand-blue">Python for AI &amp; Data Science</h3>
+              <p id="langDesc" class="text-sm sm:text-base text-brand-muted leading-relaxed">
+                Strings are sequence data types in Python used in natural language processing, vectorization, data cleaning with pandas, and structured LLM prompt engineering.
+              </p>
+              <p class="text-xs sm:text-sm font-mono text-brand-blue break-all">
+                Official Docs: <a id="langLink" href="https://python.datalumina.com/data-types/strings" target="_blank" rel="noopener noreferrer" class="underline font-bold">https://python.datalumina.com/data-types/strings</a>
+              </p>
+
+              <!-- Hidden Code Container -->
+              <div class="pt-2">
+                <button onclick="toggleCodeDrawer('active-lang-code', this)" class="bg-brand-green hover:bg-brand-greenDark text-white px-5 py-2.5 rounded-xl text-sm font-bold transition inline-flex items-center gap-2 border-2 border-brand-gold/60">
+                  <i class="fa-solid fa-eye"></i> Reveal / Hide Code Container
+                </button>
+                <div id="active-lang-code" class="code-drawer bg-brand-blueDark text-amber-100 rounded-xl p-5 font-mono text-xs sm:text-sm border-2 border-brand-gold overflow-x-auto">
+                  <pre id="langCodeBlock"><code># UEFI Global - Python String Operations for AI
+raw_prompt = "  analyze Nairobi market prices  "
+clean_prompt = raw_prompt.strip()
+formatted_input = f"System Prompt: [ROLE: AI Analyst] | User: {clean_prompt.upper()}"
+is_valid = formatted_input.startswith("System Prompt")
+print(f"Cleaned: {clean_prompt}")
+print(f"Valid: {is_valid}")</code></pre>
+                </div>
+              </div>
             </div>
-            <div class="bg-brand-cream p-4 rounded-xl border border-brand-border border-l-4 border-l-brand-blue">
-              <h4 class="text-sm font-bold text-brand-ink">4. Output Constraints</h4>
-              <p class="text-xs text-brand-muted mt-1">Define strict schema rules for reliable API integration.</p>
+
+            <!-- 4 Pillars of AI Prompt Engineering -->
+            <div class="lg:col-span-5 space-y-3">
+              <h4 class="text-lg font-extrabold text-brand-ink flex items-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles text-brand-goldDark"></i> 4 Pillars of AI Prompting
+              </h4>
+              <div class="bg-brand-cream p-4 rounded-xl border-2 border-brand-green/40">
+                <h5 class="text-sm font-bold text-brand-green">1. Role &amp; Context Framing</h5>
+                <p class="text-xs sm:text-sm text-brand-muted mt-1">Assign explicit personas to anchor responses in specialized domain knowledge.</p>
+              </div>
+              <div class="bg-brand-cream p-4 rounded-xl border-2 border-brand-gold/50">
+                <h5 class="text-sm font-bold text-brand-goldDark">2. Few-Shot In-Context Learning</h5>
+                <p class="text-xs sm:text-sm text-brand-muted mt-1">Provide 2–3 examples to enforce exact JSON, SQL, or Excel formula outputs.</p>
+              </div>
+              <div class="bg-brand-cream p-4 rounded-xl border-2 border-brand-blue/40">
+                <h5 class="text-sm font-bold text-brand-blue">3. Chain-of-Thought Reasoning</h5>
+                <p class="text-xs sm:text-sm text-brand-muted mt-1">Ask the model to reason step by step before producing final code or math.</p>
+              </div>
+              <div class="bg-brand-cream p-4 rounded-xl border-2 border-brand-green/40">
+                <h5 class="text-sm font-bold text-brand-green">4. Output Constraints</h5>
+                <p class="text-xs sm:text-sm text-brand-muted mt-1">Specify strict formatting rules for dependable API and dashboard workflows.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- DATABASES SECTION -->
-    <section id="databases" class="py-16 bg-brand-cream">
-      <div class="max-w-6xl mx-auto px-4 sm:px-8">
-        <div class="mb-10">
-          <span class="text-brand-green font-mono text-xs font-semibold uppercase tracking-wider">Module 03</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-ink mt-1">Relational SQL & Vector Databases</h2>
+    <!-- Databases Section -->
+    <section id="databases" class="py-16 bg-brand-creamDeep/70 border-y-2 border-brand-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 max-w-3xl">
+          <span class="text-brand-green font-mono text-xs sm:text-sm font-bold uppercase tracking-widest">Module 04 • Data Architecture</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-blue mt-1">Relational SQL &amp; Vector AI Databases</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="bg-brand-white rounded-xl p-6 border border-brand-border">
+          <div class="glass-thick rounded-2xl p-6 border-l-8 border-l-brand-blue">
             <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-lg bg-brand-blueLight text-brand-blue flex items-center justify-center">
-                <i class="fa-solid fa-server"></i>
-              </div>
+              <div class="w-12 h-12 rounded-xl bg-brand-blue text-white flex items-center justify-center text-xl"><i class="fa-solid fa-server"></i></div>
               <div>
-                <h3 class="text-base font-bold text-brand-ink">Relational SQL</h3>
-                <p class="text-xs text-brand-muted">PostgreSQL, MS Access, Azure SQL</p>
+                <h3 class="text-xl font-bold text-brand-ink">Relational SQL Databases</h3>
+                <p class="text-xs sm:text-sm text-brand-muted">PostgreSQL, Microsoft Access, Azure SQL</p>
               </div>
             </div>
-            <ul class="space-y-2.5 text-xs text-brand-ink">
-              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-green"></i> ACID compliance & structured schemas</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-green"></i> ERDs & normalization (1NF–3NF)</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-green"></i> Joins, stored procedures, and indexes</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-green"></i> Access & SQL Server Management Studio</li>
+            <ul class="space-y-2.5 text-sm text-brand-ink">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-green"></i> ACID Compliance &amp; Structured Schemas</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-green"></i> Entity Relationship Diagrams (ERDs) &amp; Normalization</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-green"></i> Complex Joins, Stored Procedures &amp; Indexes</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-green"></i> SQL Server Management Studio (SSMS)</li>
             </ul>
           </div>
 
-          <div class="bg-brand-white rounded-xl p-6 border border-brand-border">
+          <div class="glass-thick rounded-2xl p-6 border-l-8 border-l-brand-green">
             <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-lg bg-brand-greenLight text-brand-green flex items-center justify-center">
-                <i class="fa-solid fa-network-wired"></i>
-              </div>
+              <div class="w-12 h-12 rounded-xl bg-brand-green text-white flex items-center justify-center text-xl"><i class="fa-solid fa-network-wired"></i></div>
               <div>
-                <h3 class="text-base font-bold text-brand-ink">Vector Databases (AI & RAG)</h3>
-                <p class="text-xs text-brand-muted">Pinecone, ChromaDB, Azure AI Search</p>
+                <h3 class="text-xl font-bold text-brand-ink">Vector Databases for AI &amp; RAG</h3>
+                <p class="text-xs sm:text-sm text-brand-muted">Pinecone, ChromaDB, Azure AI Search</p>
               </div>
             </div>
-            <ul class="space-y-2.5 text-xs text-brand-ink">
-              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-blue"></i> High-dimensional text embeddings</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-blue"></i> Cosine similarity & k-NN search</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-blue"></i> Real-time retrieval for LLM grounding</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-blue"></i> Enterprise knowledge graph links</li>
+            <ul class="space-y-2.5 text-sm text-brand-ink">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-goldDark"></i> High-dimensional text embeddings (1536-dim vectors)</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-goldDark"></i> Cosine Similarity &amp; Nearest Neighbor Search (k-NN)</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-goldDark"></i> Real-time document retrieval for LLM grounding</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-goldDark"></i> Enterprise knowledge graph integration</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ECOSYSTEM & MATRIX SECTION -->
-    <section id="ecosystem" class="py-16 bg-brand-white border-y border-brand-border">
-      <div class="max-w-6xl mx-auto px-4 sm:px-8">
-        <div class="mb-10">
-          <span class="text-brand-blue font-mono text-xs font-semibold uppercase tracking-wider">Module 04</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-ink mt-1">Developer Platforms & Certifications</h2>
+    <!-- Global Platforms & Comparative Matrix -->
+    <section id="ecosystem" class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 max-w-3xl">
+          <span class="text-brand-goldDark font-mono text-xs sm:text-sm font-bold uppercase tracking-widest">Module 05 • Global Standards</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-ink mt-1">Developer Platforms &amp; Certifications</h2>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="bg-brand-cream rounded-xl p-5 border border-brand-border hover:border-brand-blue transition flex flex-col justify-between">
-            <div>
-              <i class="fa-brands fa-github text-2xl text-brand-ink mb-3 block"></i>
-              <h3 class="text-sm font-bold text-brand-ink">GitHub Enterprise</h3>
-              <p class="text-xs text-brand-muted mt-1">Repos, CI/CD, and Copilot workflows.</p>
-            </div>
-            <span class="text-xs font-semibold text-brand-blue mt-4 inline-flex items-center gap-1">Launch Track &rarr;</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="glass-thick rounded-2xl p-6 hover:border-brand-blue transition block">
+            <div class="w-12 h-12 rounded-xl bg-brand-blue text-white flex items-center justify-center text-2xl mb-4"><i class="fa-brands fa-github"></i></div>
+            <h3 class="text-lg font-bold text-brand-ink">GitHub Enterprise</h3>
+            <p class="text-sm text-brand-muted mt-1">Version control, open-source repos, CI/CD pipelines &amp; Copilot.</p>
+            <p class="text-xs font-mono text-brand-blue underline mt-3 break-all">https://github.com</p>
           </a>
-
-          <a href="https://leetcode.com" target="_blank" rel="noopener noreferrer" class="bg-brand-cream rounded-xl p-5 border border-brand-border hover:border-brand-green transition flex flex-col justify-between">
-            <div>
-              <i class="fa-solid fa-code text-2xl text-brand-green mb-3 block"></i>
-              <h3 class="text-sm font-bold text-brand-ink">LeetCode Hub</h3>
-              <p class="text-xs text-brand-muted mt-1">Algorithms and interview practice.</p>
-            </div>
-            <span class="text-xs font-semibold text-brand-green mt-4 inline-flex items-center gap-1">Launch Track &rarr;</span>
+          <a href="https://leetcode.com" target="_blank" rel="noopener noreferrer" class="glass-thick rounded-2xl p-6 hover:border-brand-gold transition block">
+            <div class="w-12 h-12 rounded-xl bg-brand-gold text-brand-blueDark flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-code"></i></div>
+            <h3 class="text-lg font-bold text-brand-ink">LeetCode Hub</h3>
+            <p class="text-sm text-brand-muted mt-1">Data structures, algorithms &amp; interview preparation.</p>
+            <p class="text-xs font-mono text-brand-goldDark underline mt-3 break-all">https://leetcode.com</p>
           </a>
-
-          <a href="https://scratch.mit.edu" target="_blank" rel="noopener noreferrer" class="bg-brand-cream rounded-xl p-5 border border-brand-border hover:border-brand-blue transition flex flex-col justify-between">
-            <div>
-              <i class="fa-solid fa-puzzle-piece text-2xl text-brand-blue mb-3 block"></i>
-              <h3 class="text-sm font-bold text-brand-ink">MIT Scratch</h3>
-              <p class="text-xs text-brand-muted mt-1">Visual block coding for beginners.</p>
-            </div>
-            <span class="text-xs font-semibold text-brand-blue mt-4 inline-flex items-center gap-1">Launch Track &rarr;</span>
+          <a href="https://scratch.mit.edu" target="_blank" rel="noopener noreferrer" class="glass-thick rounded-2xl p-6 hover:border-brand-green transition block">
+            <div class="w-12 h-12 rounded-xl bg-brand-green text-white flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-puzzle-piece"></i></div>
+            <h3 class="text-lg font-bold text-brand-ink">MIT Scratch</h3>
+            <p class="text-sm text-brand-muted mt-1">Foundational block coding &amp; logic for beginners.</p>
+            <p class="text-xs font-mono text-brand-green underline mt-3 break-all">https://scratch.mit.edu</p>
           </a>
-
-          <a href="https://azure.microsoft.com" target="_blank" rel="noopener noreferrer" class="bg-brand-cream rounded-xl p-5 border border-brand-border hover:border-brand-green transition flex flex-col justify-between">
-            <div>
-              <i class="fa-solid fa-cloud text-2xl text-brand-green mb-3 block"></i>
-              <h3 class="text-sm font-bold text-brand-ink">Azure Certs</h3>
-              <p class="text-xs text-brand-muted mt-1">AZ-900, AI-900, DP-900, PL-300.</p>
-            </div>
-            <span class="text-xs font-semibold text-brand-green mt-4 inline-flex items-center gap-1">Launch Track &rarr;</span>
+          <a href="https://azure.microsoft.com" target="_blank" rel="noopener noreferrer" class="glass-thick rounded-2xl p-6 hover:border-brand-blue transition block">
+            <div class="w-12 h-12 rounded-xl bg-brand-blue text-white flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-cloud"></i></div>
+            <h3 class="text-lg font-bold text-brand-ink">Microsoft Azure</h3>
+            <p class="text-sm text-brand-muted mt-1">AZ-900, AI-900, DP-900 &amp; PL-300 pathways.</p>
+            <p class="text-xs font-mono text-brand-blue underline mt-3 break-all">https://azure.microsoft.com</p>
           </a>
         </div>
 
-        <!-- Comparison Table -->
-        <div class="mt-10 bg-brand-cream rounded-xl border border-brand-border overflow-hidden">
-          <div class="px-5 py-4 border-b border-brand-border">
-            <h3 class="text-base font-bold text-brand-ink">Microsoft 365 vs Google Workspace</h3>
-          </div>
+        <div class="mt-12 glass-thick rounded-2xl p-6 border-2 border-brand-blue/30">
+          <h3 class="text-xl font-extrabold text-brand-blue mb-4">Comparative Matrix: Microsoft 365 vs Google Workspace</h3>
           <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-brand-blue text-white uppercase font-mono text-[11px]">
+            <table class="w-full text-left text-sm">
+              <thead class="solid-bar-gradient text-white font-mono uppercase text-xs">
                 <tr>
-                  <th class="p-3.5">Category</th>
-                  <th class="p-3.5">Microsoft 365</th>
+                  <th class="p-3.5 rounded-tl-lg">Category</th>
+                  <th class="p-3.5">Microsoft 365 Enterprise</th>
                   <th class="p-3.5">Google Workspace</th>
-                  <th class="p-3.5">UEFI Target Level</th>
+                  <th class="p-3.5 rounded-tr-lg">UEFI Mastery Level</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-brand-border bg-brand-white">
+              <tbody class="divide-y-2 divide-brand-border">
                 <tr>
-                  <td class="p-3.5 font-semibold">Documents</td>
-                  <td class="p-3.5 text-brand-muted">Word (Desktop & Web)</td>
+                  <td class="p-3.5 font-bold text-brand-ink">Word Processing</td>
+                  <td class="p-3.5 text-brand-muted">Microsoft Word (Desktop &amp; Web)</td>
                   <td class="p-3.5 text-brand-muted">Google Docs</td>
-                  <td class="p-3.5 font-semibold text-brand-green">Enterprise Expert</td>
+                  <td class="p-3.5 text-brand-green font-bold">Enterprise Expert</td>
                 </tr>
                 <tr>
-                  <td class="p-3.5 font-semibold">Spreadsheets</td>
-                  <td class="p-3.5 text-brand-muted">Excel (Power Query & VBA)</td>
-                  <td class="p-3.5 text-brand-muted">Google Sheets</td>
-                  <td class="p-3.5 font-semibold text-brand-green">Financial Modeling</td>
+                  <td class="p-3.5 font-bold text-brand-ink">Spreadsheets</td>
+                  <td class="p-3.5 text-brand-muted">Microsoft Excel (Power Query &amp; VBA)</td>
+                  <td class="p-3.5 text-brand-muted">Google Sheets (AppScript)</td>
+                  <td class="p-3.5 text-brand-green font-bold">Financial Modeling</td>
                 </tr>
                 <tr>
-                  <td class="p-3.5 font-semibold">Presentations</td>
-                  <td class="p-3.5 text-brand-muted">PowerPoint (Morph)</td>
+                  <td class="p-3.5 font-bold text-brand-ink">Presentations</td>
+                  <td class="p-3.5 text-brand-muted">Microsoft PowerPoint (Morph &amp; Vector)</td>
                   <td class="p-3.5 text-brand-muted">Google Slides</td>
-                  <td class="p-3.5 font-semibold text-brand-green">Executive Pitch</td>
+                  <td class="p-3.5 text-brand-green font-bold">Executive Pitch</td>
                 </tr>
                 <tr>
-                  <td class="p-3.5 font-semibold">Databases</td>
-                  <td class="p-3.5 text-brand-muted">Access & Azure SQL</td>
+                  <td class="p-3.5 font-bold text-brand-ink">Databases</td>
+                  <td class="p-3.5 text-brand-muted">Microsoft Access &amp; Azure SQL</td>
                   <td class="p-3.5 text-brand-muted">AppSheet / Firebase</td>
-                  <td class="p-3.5 font-semibold text-brand-green">Relational Architect</td>
+                  <td class="p-3.5 text-brand-green font-bold">Relational Architect</td>
                 </tr>
               </tbody>
             </table>
@@ -673,69 +782,60 @@ print(f<span class="text-brand-green">"Valid: {is_valid}"</span>)</code></pre>
       </div>
     </section>
 
-    <!-- VIDEO VAULT (FULL VISIBLE 16:9 PLAYERS) -->
-    <section id="video-vault" class="py-16 bg-brand-cream">
-      <div class="max-w-6xl mx-auto px-4 sm:px-8">
-        <div class="mb-10">
-          <span class="text-brand-green font-mono text-xs font-semibold uppercase tracking-wider">Module 05</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-ink mt-1">Video Explanation Library</h2>
-          <p class="text-brand-muted text-sm mt-1">Play directly below or expand to full-screen theater view.</p>
+    <!-- Video Vault -->
+    <section id="video-vault" class="py-16 sm:py-20 bg-brand-creamDeep/70 border-y-2 border-brand-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 max-w-3xl">
+          <span class="text-brand-blue font-mono text-xs sm:text-sm font-bold uppercase tracking-widest">Module 06 • Interactive Library</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-ink mt-1">Video Explanation Vault</h2>
+          <p class="text-sm sm:text-base text-brand-muted mt-2">Every video plays directly inside the page and can be expanded into full-screen theater mode.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Video 1 -->
-          <div class="bg-brand-white rounded-xl overflow-hidden border border-brand-border flex flex-col">
-            <div class="aspect-video w-full bg-black">
-              <iframe class="w-full h-full" src="https://www.youtube.com/embed/BmF85AOactw" title="Microsoft Word Macro Automation" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+          <div class="glass-thick rounded-2xl overflow-hidden border-2 border-brand-blue/35 flex flex-col">
+            <div class="aspect-video bg-black">
+              <iframe class="w-full h-full" src="https://www.youtube.com/embed/BmF85AOactw" title="Microsoft Word Macro Automation" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
             </div>
-            <div class="p-4 flex-1 flex flex-col justify-between">
+            <div class="p-5 flex-1 flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between text-[11px] font-mono text-brand-muted mb-1">
-                  <span>Microsoft Word</span>
-                  <span>45 mins</span>
-                </div>
-                <h4 class="font-bold text-brand-ink text-sm">Macro Automation & VBA</h4>
+                <span class="text-xs font-mono font-bold text-brand-blue">45 mins • MS Word</span>
+                <h4 class="text-lg font-bold text-brand-ink mt-1">Microsoft Word Macro Automation</h4>
+                <p class="text-sm text-brand-muted mt-1">Automate repetitive formatting with VBA scripting.</p>
               </div>
-              <button onclick="openVideoModal('Microsoft Word Macro Automation', 'https://www.youtube.com/embed/BmF85AOactw')" class="mt-3 text-xs font-semibold text-brand-blue hover:underline text-left flex items-center gap-1">
-                Full Screen Player <i class="fa-solid fa-expand text-[10px]"></i>
+              <button onclick="openVideoModal('Microsoft Word Macro Automation', 'https://www.youtube.com/embed/BmF85AOactw')" class="mt-4 bg-brand-blue text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-brand-blueDark transition inline-flex items-center justify-center gap-2">
+                <i class="fa-solid fa-expand"></i> Full Screen Player
               </button>
             </div>
           </div>
 
-          <!-- Video 2 -->
-          <div class="bg-brand-white rounded-xl overflow-hidden border border-brand-border flex flex-col">
-            <div class="aspect-video w-full bg-black">
-              <iframe class="w-full h-full" src="https://www.youtube.com/embed/rwbho0CgEAE" title="Excel Power Query and Power Pivot" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+          <div class="glass-thick rounded-2xl overflow-hidden border-2 border-brand-green/35 flex flex-col">
+            <div class="aspect-video bg-black">
+              <iframe class="w-full h-full" src="https://www.youtube.com/embed/rwbho0CgEAE" title="Excel Power Query and Power Pivot" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
             </div>
-            <div class="p-4 flex-1 flex flex-col justify-between">
+            <div class="p-5 flex-1 flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between text-[11px] font-mono text-brand-muted mb-1">
-                  <span>Microsoft Excel</span>
-                  <span>1 hr 12 mins</span>
-                </div>
-                <h4 class="font-bold text-brand-ink text-sm">Power Query & Power Pivot</h4>
+                <span class="text-xs font-mono font-bold text-brand-green">1 hr 12 mins • Excel</span>
+                <h4 class="text-lg font-bold text-brand-ink mt-1">Excel Power Query &amp; Power Pivot</h4>
+                <p class="text-sm text-brand-muted mt-1">Transform large datasets into dynamic dashboards.</p>
               </div>
-              <button onclick="openVideoModal('Excel Power Query & Power Pivot', 'https://www.youtube.com/embed/rwbho0CgEAE')" class="mt-3 text-xs font-semibold text-brand-green hover:underline text-left flex items-center gap-1">
-                Full Screen Player <i class="fa-solid fa-expand text-[10px]"></i>
+              <button onclick="openVideoModal('Excel Power Query & Power Pivot', 'https://www.youtube.com/embed/rwbho0CgEAE')" class="mt-4 bg-brand-green text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-brand-greenDark transition inline-flex items-center justify-center gap-2">
+                <i class="fa-solid fa-expand"></i> Full Screen Player
               </button>
             </div>
           </div>
 
-          <!-- Video 3 -->
-          <div class="bg-brand-white rounded-xl overflow-hidden border border-brand-border flex flex-col">
-            <div class="aspect-video w-full bg-black">
-              <iframe class="w-full h-full" src="https://www.youtube.com/embed/iAv-0j_qUNk" title="Python String Methods and AI Prep" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+          <div class="glass-thick rounded-2xl overflow-hidden border-2 border-brand-gold/60 flex flex-col">
+            <div class="aspect-video bg-black">
+              <iframe class="w-full h-full" src="https://www.youtube.com/embed/iAv-0j_qUNk" title="Python String Methods and AI Prep" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
             </div>
-            <div class="p-4 flex-1 flex flex-col justify-between">
+            <div class="p-5 flex-1 flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between text-[11px] font-mono text-brand-muted mb-1">
-                  <span>Python & AI</span>
-                  <span>38 mins</span>
-                </div>
-                <h4 class="font-bold text-brand-ink text-sm">String Methods & AI Prep</h4>
+                <span class="text-xs font-mono font-bold text-brand-goldDark">38 mins • Python</span>
+                <h4 class="text-lg font-bold text-brand-ink mt-1">Python String Methods &amp; AI Prep</h4>
+                <p class="text-sm text-brand-muted mt-1">Slicing, lower(), upper(), strip(), and regex strings.</p>
               </div>
-              <button onclick="openVideoModal('Python String Methods & AI Prep', 'https://www.youtube.com/embed/iAv-0j_qUNk')" class="mt-3 text-xs font-semibold text-brand-blue hover:underline text-left flex items-center gap-1">
-                Full Screen Player <i class="fa-solid fa-expand text-[10px]"></i>
+              <button onclick="openVideoModal('Python String Methods & AI Prep', 'https://www.youtube.com/embed/iAv-0j_qUNk')" class="mt-4 bg-brand-gold text-brand-blueDark px-4 py-2 rounded-xl text-xs font-bold hover:bg-brand-goldBright transition inline-flex items-center justify-center gap-2">
+                <i class="fa-solid fa-expand"></i> Full Screen Player
               </button>
             </div>
           </div>
@@ -743,88 +843,90 @@ print(f<span class="text-brand-green">"Valid: {is_valid}"</span>)</code></pre>
       </div>
     </section>
 
-    <!-- NOTES HUB -->
-    <section id="notes-hub" class="py-16 bg-brand-white border-y border-brand-border">
-      <div class="max-w-6xl mx-auto px-4 sm:px-8">
-        <div class="bg-brand-cream rounded-xl p-6 border border-brand-border">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-4 border-b border-brand-border">
+    <!-- Notes Hub -->
+    <section id="notes-hub" class="py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-thick rounded-2xl p-6 sm:p-8 border-2 border-brand-gold">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-4 border-b-2 border-brand-border">
             <div>
-              <span class="text-brand-blue font-mono text-xs font-semibold uppercase tracking-wider">Study Workspace</span>
-              <h3 class="text-xl font-bold text-brand-ink mt-0.5">Personal Notes (Auto-Saved)</h3>
+              <span class="text-brand-goldDark font-mono text-xs font-bold uppercase tracking-wider"><i class="fa-solid fa-floppy-disk mr-1"></i> Local Study Workspace</span>
+              <h3 class="text-2xl font-extrabold text-brand-blue mt-1">UEFI Student Notebook</h3>
+              <p class="text-sm text-brand-muted">Your notes stay safely saved in your browser automatically.</p>
             </div>
-            <div class="flex items-center gap-2">
-              <button onclick="saveNotes()" class="bg-brand-green hover:bg-brand-greenDark text-white px-4 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
-                <i class="fa-solid fa-floppy-disk"></i> Save
+            <div class="flex items-center gap-2.5">
+              <button onclick="saveNotes()" class="bg-brand-green hover:bg-brand-greenDark text-white px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2">
+                <i class="fa-solid fa-floppy-disk"></i> Save Notes
               </button>
-              <button onclick="clearNotes()" class="bg-brand-white hover:bg-brand-creamDark text-brand-ink border border-brand-border px-4 py-2 rounded-lg text-xs font-semibold transition">
+              <button onclick="clearNotes()" class="bg-brand-creamDeep hover:bg-brand-border text-brand-ink border-2 border-brand-border px-4 py-2.5 rounded-xl text-xs font-bold transition">
                 Clear
               </button>
             </div>
           </div>
-          <textarea id="studentNotes" rows="7" placeholder="Write lecture notes, Excel shortcuts, or Python snippets here..." class="w-full bg-brand-white border border-brand-border rounded-lg p-4 text-xs font-mono text-brand-ink focus:outline-none focus:border-brand-blue transition"></textarea>
-          <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 text-[11px] font-mono text-brand-muted">
-            <span id="saveStatus" class="text-brand-green"><i class="fa-solid fa-circle-check"></i> Saved locally</span>
-            <span>Storage: Browser LocalStorage</span>
+          <textarea id="studentNotes" rows="7" placeholder="Type your lecture notes, Excel formulas, Power BI DAX measures, or SQL queries here..." class="w-full bg-white border-2 border-brand-border rounded-xl p-4 text-sm font-mono text-brand-ink focus:outline-none focus:border-brand-blue transition"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-3 text-xs font-mono text-brand-muted">
+            <span id="saveStatus" class="text-brand-green font-bold"><i class="fa-solid fa-circle-check"></i> All changes saved locally</span>
+            <span>Storage: LocalStorage</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CERTIFICATE GENERATOR -->
-    <section id="certificate-section" class="py-16 bg-brand-cream">
-      <div class="max-w-6xl mx-auto px-4 sm:px-8">
-        <div class="mb-10">
-          <span class="text-brand-blue font-mono text-xs font-semibold uppercase tracking-wider">Accreditation</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-ink mt-1">Generate Your Certificate</h2>
+    <!-- Certificate Generator -->
+    <section id="certificate-section" class="py-16 sm:py-20 bg-brand-creamDeep/70 border-t-2 border-brand-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 max-w-3xl">
+          <span class="text-brand-goldDark font-mono text-xs sm:text-sm font-bold uppercase tracking-widest">Official Credentials</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-blue mt-1">Downloadable Accreditation Certificate</h2>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-4 bg-brand-white p-6 rounded-xl border border-brand-border space-y-4">
+          <div class="lg:col-span-4 glass-thick p-6 rounded-2xl border-2 border-brand-blue/35 space-y-4">
+            <h3 class="text-lg font-bold text-brand-blue"><i class="fa-solid fa-pen-to-square text-brand-goldDark mr-1"></i> Certificate Details</h3>
             <div>
-              <label for="certNameInput" class="block text-xs font-semibold text-brand-ink mb-1">Full Student Name</label>
-              <input type="text" id="certNameInput" value="Wanjiku Kamau" oninput="updateCertPreview()" class="w-full bg-brand-cream border border-brand-border rounded-lg px-3 py-2 text-xs text-brand-ink focus:outline-none focus:border-brand-blue">
+              <label for="certNameInput" class="block text-xs font-bold text-brand-ink mb-1">Full Student Name</label>
+              <input type="text" id="certNameInput" value="Wanjiku Kamau" oninput="updateCertPreview()" class="w-full bg-white border-2 border-brand-border rounded-xl px-3.5 py-2.5 text-sm text-brand-ink focus:outline-none focus:border-brand-blue">
             </div>
             <div>
-              <label for="certTrackInput" class="block text-xs font-semibold text-brand-ink mb-1">Specialization Track</label>
-              <select id="certTrackInput" onchange="updateCertPreview()" class="w-full bg-brand-cream border border-brand-border rounded-lg px-3 py-2 text-xs text-brand-ink focus:outline-none focus:border-brand-blue">
-                <option value="Microsoft Utilities & AI Prompt Engineering Master">Microsoft Utilities & AI Prompt Engineering Master</option>
-                <option value="Python Data Science & Azure Cloud Specialist">Python Data Science & Azure Cloud Specialist</option>
-                <option value="Database Engineering & AI RAG Specialist">Database Engineering & AI RAG Specialist</option>
+              <label for="certTrackInput" class="block text-xs font-bold text-brand-ink mb-1">Specialization Track</label>
+              <select id="certTrackInput" onchange="updateCertPreview()" class="w-full bg-white border-2 border-brand-border rounded-xl px-3.5 py-2.5 text-sm text-brand-ink focus:outline-none focus:border-brand-blue">
+                <option value="MS Packages & Data Analytics Specialist">MS Packages &amp; Data Analytics Specialist</option>
+                <option value="Power BI, Tableau & SQL Analytics Master">Power BI, Tableau &amp; SQL Analytics Master</option>
+                <option value="Python, Full-Stack Coding & AI Specialist">Python, Full-Stack Coding &amp; AI Specialist</option>
               </select>
             </div>
             <div>
-              <label for="certDateInput" class="block text-xs font-semibold text-brand-ink mb-1">Completion Date</label>
-              <input type="text" id="certDateInput" value="January 2027" oninput="updateCertPreview()" class="w-full bg-brand-cream border border-brand-border rounded-lg px-3 py-2 text-xs text-brand-ink focus:outline-none focus:border-brand-blue">
+              <label for="certDateInput" class="block text-xs font-bold text-brand-ink mb-1">Completion Date</label>
+              <input type="text" id="certDateInput" value="January 2027" oninput="updateCertPreview()" class="w-full bg-white border-2 border-brand-border rounded-xl px-3.5 py-2.5 text-sm text-brand-ink focus:outline-none focus:border-brand-blue">
             </div>
-            <button onclick="window.print()" class="w-full bg-brand-blue hover:bg-brand-blueDark text-white font-semibold py-2.5 rounded-lg text-xs transition flex items-center justify-center gap-2">
-              <i class="fa-solid fa-print"></i> Print / Save PDF
+            <button onclick="window.print()" class="w-full bg-brand-green hover:bg-brand-greenDark text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 border-2 border-brand-gold/60">
+              <i class="fa-solid fa-print"></i> Print / Save PDF Certificate
             </button>
           </div>
 
-          <div class="lg:col-span-8 bg-brand-white text-brand-ink p-8 sm:p-10 rounded-xl border-4 border-brand-blue relative" id="printableArea">
-            <div class="absolute top-3 left-3 border-t-2 border-l-2 border-brand-green w-10 h-10"></div>
-            <div class="absolute top-3 right-3 border-t-2 border-r-2 border-brand-blue w-10 h-10"></div>
-            <div class="absolute bottom-3 left-3 border-b-2 border-l-2 border-brand-blue w-10 h-10"></div>
-            <div class="absolute bottom-3 right-3 border-b-2 border-r-2 border-brand-green w-10 h-10"></div>
+          <div class="lg:col-span-8 bg-white text-brand-ink p-8 sm:p-12 rounded-2xl shadow-2xl relative border-8 border-brand-blue" id="printableArea">
+            <div class="absolute top-4 left-4 border-t-4 border-l-4 border-brand-gold w-12 h-12"></div>
+            <div class="absolute top-4 right-4 border-t-4 border-r-4 border-brand-green w-12 h-12"></div>
+            <div class="absolute bottom-4 left-4 border-b-4 border-l-4 border-brand-green w-12 h-12"></div>
+            <div class="absolute bottom-4 right-4 border-b-4 border-r-4 border-brand-gold w-12 h-12"></div>
 
-            <div class="text-center space-y-3">
-              <img src="assets/GL.PNG" onerror="this.onerror=null; this.src='https://via.placeholder.com/72/0F4C81/FFFFFF?text=UEFI';" alt="UEFI Logo" class="w-16 h-16 rounded-full border-2 border-brand-blue mx-auto object-cover">
-              <h1 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-widest text-brand-blue">UEFI GLOBAL</h1>
-              <p class="text-[11px] font-mono font-semibold text-brand-green uppercase tracking-widest">Silicon Savannah Tech & AI Alliance</p>
+            <div class="text-center space-y-4">
+              <img src="assets/GL.PNG" onerror="this.onerror=null; this.src='https://via.placeholder.com/80/0B3D6D/FFFFFF?text=UEFI';" alt="UEFI Logo" class="w-20 h-20 rounded-full border-4 border-brand-gold mx-auto object-cover bg-white">
+              <h1 class="text-3xl font-extrabold uppercase tracking-widest text-brand-blue">UEFI GLOBAL</h1>
+              <p class="text-xs font-mono font-bold text-brand-green uppercase tracking-widest">Silicon Savannah Tech &amp; Data Analytics Alliance</p>
               <div class="py-4">
-                <p class="text-xs text-brand-muted uppercase tracking-wider">This certifies that</p>
-                <h2 id="previewCertName" class="text-2xl sm:text-3xl font-extrabold text-brand-ink my-2 underline decoration-brand-green decoration-2">Wanjiku Kamau</h2>
-                <p class="text-xs text-brand-muted">has completed the requirements and practical projects for</p>
-                <h3 id="previewCertTrack" class="text-base sm:text-lg font-bold text-brand-blue mt-2">Microsoft Utilities & AI Prompt Engineering Master</h3>
+                <p class="text-xs text-brand-muted uppercase tracking-wider">This is to officially certify that</p>
+                <h2 id="previewCertName" class="text-3xl font-extrabold text-brand-ink my-2 underline decoration-brand-gold decoration-4">Wanjiku Kamau</h2>
+                <p class="text-sm text-brand-muted">has successfully completed all requirements, projects, and assessments for</p>
+                <h3 id="previewCertTrack" class="text-lg font-extrabold text-brand-blue mt-2">MS Packages &amp; Data Analytics Specialist</h3>
               </div>
-              <div class="grid grid-cols-2 gap-6 pt-6 border-t border-brand-border text-xs">
+              <div class="grid grid-cols-2 gap-8 pt-8 border-t-2 border-brand-border text-sm">
                 <div class="text-left">
-                  <p class="font-semibold">Issue Date: <span id="previewCertDate" class="font-normal">January 2027</span></p>
-                  <p class="font-semibold">ID: <span class="font-mono text-brand-muted">UEFI-2027-88921</span></p>
+                  <p class="font-bold">Issue Date: <span id="previewCertDate" class="font-normal">January 2027</span></p>
+                  <p class="font-bold">Credential ID: <span class="font-mono text-brand-muted">UEFI-2027-88921</span></p>
                 </div>
                 <div class="text-right">
-                  <p class="font-bold border-b border-brand-ink pb-1">Elisha O. Alal</p>
-                  <p class="text-[10px] text-brand-muted uppercase mt-0.5">Founder & Director, UEFI Global</p>
+                  <p class="font-extrabold border-b-2 border-brand-ink pb-1">Elisha O. Alal</p>
+                  <p class="text-xs text-brand-muted uppercase mt-1">Founder &amp; Director, UEFI Global</p>
                 </div>
               </div>
             </div>
@@ -832,188 +934,253 @@ print(f<span class="text-brand-green">"Valid: {is_valid}"</span>)</code></pre>
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- FOOTER -->
-    <footer class="bg-brand-white border-t border-brand-border py-10 text-xs text-brand-muted">
-      <div class="max-w-6xl mx-auto px-4 sm:px-8">
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-8">
-          <div>
-            <span class="text-base font-extrabold text-brand-blue block mb-2">UEFI GLOBAL</span>
-            <p class="leading-relaxed">Microsoft Utilities, Python, and AI education built for Kenya's Silicon Savannah.</p>
-          </div>
-          <div>
-            <h4 class="font-bold text-brand-ink mb-2 uppercase tracking-wider">Microsoft Suite</h4>
-            <ul class="space-y-1.5">
-              <li><a href="#ms-utilities" class="hover:text-brand-blue">Word & Excel</a></li>
-              <li><a href="#ms-utilities" class="hover:text-brand-blue">PowerPoint & Access</a></li>
-              <li><a href="#ms-utilities" class="hover:text-brand-blue">Outlook & Publisher</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 class="font-bold text-brand-ink mb-2 uppercase tracking-wider">Tracks</h4>
-            <ul class="space-y-1.5">
-              <li><a href="#python-ai" class="hover:text-brand-green">Python & AI Prompting</a></li>
-              <li><a href="#databases" class="hover:text-brand-green">SQL & Vector DBs</a></li>
-              <li><a href="#ecosystem" class="hover:text-brand-green">Azure Certifications</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 class="font-bold text-brand-ink mb-2 uppercase tracking-wider">Contact</h4>
-            <p>Nairobi AI & Innovation Center, Kenya</p>
-            <p class="mt-1">uefiglobal.com@gmail.com</p>
-          </div>
+  <!-- Footer -->
+  <footer class="bg-brand-blueDark text-amber-50 border-t-4 border-brand-gold py-12 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <span class="text-xl font-extrabold text-white block mb-2">UEFI GLOBAL</span>
+          <p class="text-blue-100 leading-relaxed">MS Packages, Data Analytics, Power BI, SQL, Tableau, and All Coding Languages.</p>
         </div>
-        <div class="pt-6 border-t border-brand-border flex flex-col sm:flex-row justify-between items-center gap-3">
-          <p>&copy; 2027 UEFI GLOBAL. All rights reserved.</p>
-          <div class="flex gap-4">
-            <a href="#top" class="hover:text-brand-blue">Back to top</a>
-            <a href="#certificate-section" class="hover:text-brand-green">Accreditation</a>
-          </div>
+        <div>
+          <h4 class="font-bold text-amber-300 uppercase tracking-wider mb-3">MS Packages</h4>
+          <ul class="space-y-2 text-blue-100">
+            <li><a href="#ms-packages" class="hover:text-white underline-offset-4 hover:underline">Microsoft Word &amp; Excel</a></li>
+            <li><a href="#ms-packages" class="hover:text-white underline-offset-4 hover:underline">PowerPoint &amp; Access</a></li>
+            <li><a href="#ms-packages" class="hover:text-white underline-offset-4 hover:underline">Outlook &amp; Publisher</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-amber-300 uppercase tracking-wider mb-3">Analytics &amp; Code</h4>
+          <ul class="space-y-2 text-blue-100">
+            <li><a href="#data-analytics" class="hover:text-white underline-offset-4 hover:underline">Power BI, Tableau &amp; SQL</a></li>
+            <li><a href="#coding-languages" class="hover:text-white underline-offset-4 hover:underline">All Coding Languages</a></li>
+            <li><a href="#databases" class="hover:text-white underline-offset-4 hover:underline">Relational &amp; Vector DBs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-amber-300 uppercase tracking-wider mb-3">Connect</h4>
+          <p class="text-blue-100">Nairobi AI &amp; Innovation Center, Kenya</p>
+          <p class="text-blue-100 mt-1">Email: uefiglobal.com@gmail.com</p>
         </div>
       </div>
-    </footer>
-  </div>
+      <div class="pt-6 border-t border-white/20 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-blue-100">
+        <p>&copy; 2027 UEFI GLOBAL. All Rights Reserved.</p>
+        <div class="flex gap-4">
+          <a href="#top" class="hover:text-amber-200">Back to top</a>
+          <a href="#certificate-section" class="hover:text-amber-200">Accreditation</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
-  <!-- ================= MOBILE BOTTOM NAV BAR (< md / Android) ================= -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-brand-white border-t border-brand-border flex items-center justify-around py-2 px-1 text-[10px] font-semibold text-brand-muted" aria-label="Mobile Bottom Navigation">
-    <a href="#top" class="flex flex-col items-center gap-0.5 hover:text-brand-blue">
-      <i class="fa-solid fa-house text-sm"></i><span>Home</span>
+  <!-- Android / Mobile Bottom Navigation Bar -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 glass-thick border-t-2 border-brand-blue flex items-center justify-around py-2 px-1 text-[11px] font-bold text-brand-blue" aria-label="Mobile Bottom Navigation">
+    <a href="#top" class="flex flex-col items-center gap-0.5 hover:text-brand-green">
+      <i class="fa-solid fa-house text-base"></i><span>Home</span>
     </a>
-    <a href="#ms-utilities" class="flex flex-col items-center gap-0.5 hover:text-brand-blue">
-      <i class="fa-brands fa-microsoft text-sm"></i><span>Suite</span>
+    <a href="#ms-packages" class="flex flex-col items-center gap-0.5 hover:text-brand-green">
+      <i class="fa-brands fa-microsoft text-base"></i><span>MS Suite</span>
     </a>
-    <a href="#python-ai" class="flex flex-col items-center gap-0.5 hover:text-brand-green">
-      <i class="fa-brands fa-python text-sm"></i><span>Python</span>
+    <a href="#data-analytics" class="flex flex-col items-center gap-0.5 hover:text-brand-green">
+      <i class="fa-solid fa-chart-line text-base"></i><span>Analytics</span>
     </a>
-    <a href="#video-vault" class="flex flex-col items-center gap-0.5 hover:text-brand-blue">
-      <i class="fa-solid fa-circle-play text-sm"></i><span>Videos</span>
+    <a href="#coding-languages" class="flex flex-col items-center gap-0.5 hover:text-brand-green">
+      <i class="fa-solid fa-code text-base"></i><span>Coding</span>
     </a>
-    <a href="#notes-hub" class="flex flex-col items-center gap-0.5 hover:text-brand-green">
-      <i class="fa-solid fa-note-sticky text-sm"></i><span>Notes</span>
+    <a href="#video-vault" class="flex flex-col items-center gap-0.5 hover:text-brand-green">
+      <i class="fa-solid fa-circle-play text-base"></i><span>Videos</span>
     </a>
   </nav>
 
-  <!-- ================= ALAL AI CHATBOT ================= -->
-  <div id="alalChatWidget" class="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50">
-    <div id="alalChatDrawer" class="hidden bg-brand-white w-[calc(100vw-2rem)] sm:w-96 rounded-xl border border-brand-border flex flex-col h-[460px] mb-3 overflow-hidden">
-      <div class="bg-brand-blue text-white p-3.5 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-full bg-brand-green text-white flex items-center justify-center text-sm">
+  <!-- ALAL AI Chatbot -->
+  <div id="alalChatWidget" class="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-50">
+    <div id="alalChatDrawer" class="hidden glass-thick w-[calc(100vw-2rem)] sm:w-96 rounded-2xl border-2 border-brand-blue flex flex-col h-[470px] mb-3 overflow-hidden">
+      <div class="solid-bar-gradient text-white p-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-white text-brand-blue flex items-center justify-center font-bold">
             <i class="fa-solid fa-robot"></i>
           </div>
           <div>
-            <h4 class="text-sm font-bold leading-none">ALAL AI Assistant</h4>
-            <p class="text-[10px] text-brand-cream font-mono mt-0.5">Tech Tutor</p>
+            <h4 class="text-sm font-extrabold leading-none">ALAL AI Assistant</h4>
+            <p class="text-[10px] font-mono text-amber-100 mt-0.5">Analytics &amp; Coding Tutor</p>
           </div>
         </div>
-        <button onclick="toggleChatbot()" aria-label="Close chat" class="text-white/80 hover:text-white">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <button onclick="toggleChatbot()" aria-label="Close chat" class="text-white hover:text-amber-200 text-lg"><i class="fa-solid fa-xmark"></i></button>
       </div>
-
-      <div id="chatHistory" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs bg-brand-cream">
-        <div class="bg-brand-white p-3 rounded-lg border border-brand-border text-brand-ink">
+      <div id="chatHistory" class="flex-1 p-4 overflow-y-auto space-y-3 text-sm bg-brand-cream">
+        <div class="bg-white p-3 rounded-xl border-2 border-brand-border text-brand-ink">
           <span class="text-brand-blue font-bold block mb-1">ALAL AI:</span>
-          Jambo! Ask me about Excel formulas, Word macros, Access 3NF, PowerPoint, or Python strings.
+          Jambo! Ask me about Excel XLOOKUP, Power BI DAX, Tableau, SQL queries, or any coding language.
         </div>
       </div>
-
-      <div class="p-2 border-t border-brand-border bg-brand-white flex gap-1.5 overflow-x-auto no-scrollbar text-[10px]">
-        <button onclick="quickPrompt('Explain XLOOKUP in Excel')" class="bg-brand-greenLight text-brand-green px-2.5 py-1 rounded whitespace-nowrap font-semibold">XLOOKUP</button>
-        <button onclick="quickPrompt('How to slice strings in Python?')" class="bg-brand-blueLight text-brand-blue px-2.5 py-1 rounded whitespace-nowrap font-semibold">Python Slicing</button>
-        <button onclick="quickPrompt('What is 3NF in Access DB?')" class="bg-brand-cream border border-brand-border text-brand-ink px-2.5 py-1 rounded whitespace-nowrap font-semibold">Access 3NF</button>
+      <div class="p-2 border-t-2 border-brand-border bg-white flex gap-1.5 overflow-x-auto no-scrollbar text-xs">
+        <button onclick="quickPrompt('Explain XLOOKUP in Excel')" class="bg-brand-greenSoft text-brand-green font-bold px-2.5 py-1 rounded-lg whitespace-nowrap">XLOOKUP</button>
+        <button onclick="quickPrompt('How does DAX work in Power BI?')" class="bg-brand-blueSoft text-brand-blue font-bold px-2.5 py-1 rounded-lg whitespace-nowrap">Power BI DAX</button>
+        <button onclick="quickPrompt('What is 3NF in SQL?')" class="bg-brand-goldSoft text-brand-goldDark font-bold px-2.5 py-1 rounded-lg whitespace-nowrap">SQL 3NF</button>
       </div>
-
-      <div class="p-3 border-t border-brand-border flex gap-2 bg-brand-white">
-        <input type="text" id="chatInput" placeholder="Ask a question..." onkeydown="if(event.key === 'Enter') sendChatMessage()" class="flex-1 bg-brand-cream border border-brand-border rounded-lg px-3 py-2 text-xs text-brand-ink focus:outline-none focus:border-brand-blue">
-        <button onclick="sendChatMessage()" aria-label="Send message" class="bg-brand-green hover:bg-brand-greenDark text-white px-3 py-2 rounded-lg text-xs font-semibold transition">
-          <i class="fa-solid fa-paper-plane"></i>
-        </button>
+      <div class="p-3 border-t-2 border-brand-border flex gap-2 bg-white">
+        <input type="text" id="chatInput" placeholder="Ask ALAL AI..." onkeydown="if(event.key === 'Enter') sendChatMessage()" class="flex-1 bg-brand-cream border-2 border-brand-border rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brand-blue">
+        <button onclick="sendChatMessage()" aria-label="Send" class="bg-brand-green hover:bg-brand-greenDark text-white px-4 py-2 rounded-xl font-bold transition"><i class="fa-solid fa-paper-plane"></i></button>
       </div>
     </div>
-
-    <button onclick="toggleChatbot()" aria-label="Toggle ALAL AI Chat" class="w-12 h-12 rounded-full bg-brand-blue hover:bg-brand-blueDark text-white flex items-center justify-center text-lg border-2 border-brand-white transition ml-auto">
+    <button onclick="toggleChatbot()" aria-label="Open ALAL AI Chat" class="w-14 h-14 rounded-full solid-bar-gradient text-white flex items-center justify-center text-2xl shadow-xl border-2 border-white hover:scale-105 transition ml-auto">
       <i class="fa-solid fa-robot"></i>
     </button>
   </div>
 
-  <!-- ================= VIDEO MODAL ================= -->
-  <div id="videoModal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-4">
-    <div class="bg-brand-white w-full max-w-4xl rounded-xl overflow-hidden border border-brand-border">
-      <div class="px-4 py-3 bg-brand-blue text-white flex items-center justify-between">
-        <h3 id="modalVideoTitle" class="text-sm font-bold truncate pr-4">Video Lecture</h3>
-        <button onclick="closeVideoModal()" aria-label="Close video" class="text-white/80 hover:text-white text-lg">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+  <!-- Video Theater Modal -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-4">
+    <div class="glass-thick w-full max-w-4xl rounded-2xl overflow-hidden border-2 border-brand-gold">
+      <div class="px-5 py-3.5 bg-brand-blue text-white flex items-center justify-between">
+        <h3 id="modalVideoTitle" class="text-base font-bold truncate pr-4">Video Lecture</h3>
+        <button onclick="closeVideoModal()" aria-label="Close video" class="text-white hover:text-amber-200 text-xl"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="aspect-video bg-black">
-        <iframe id="modalIframe" class="w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <iframe id="modalIframe" class="w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
     </div>
   </div>
 
-  <!-- ================= SCRIPTS ================= -->
   <script>
     // Hero Carousel
     const heroSlides = [
       {
-        image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80",
-        badge: "Featured Track",
-        title: "Enterprise Microsoft & AI Mastery",
-        desc: "Formulas, macro automation, and generative AI workflows."
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+        badge: "Data Analytics",
+        title: "Power BI, Tableau & SQL",
+        desc: "Turn raw tables into executive dashboards and business insights."
       },
       {
-        image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
-        badge: "Silicon Savannah AI",
-        title: "Python & Prompt Engineering",
-        desc: "String manipulation standards and structured LLM prompts."
+        image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80",
+        badge: "MS Packages",
+        title: "Enterprise Microsoft Mastery",
+        desc: "Word, Excel, PowerPoint, Access, Outlook & Publisher."
       },
       {
-        image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
-        badge: "Database Architecture",
-        title: "SQL & Vector Databases",
-        desc: "Relational Access & Azure schemas paired with vector search."
+        image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80",
+        badge: "Coding Labs",
+        title: "All Programming Languages",
+        desc: "Python, JavaScript, R, Java, C++, C# and HTML/CSS."
       }
     ];
 
     let currentSlide = 0;
 
     function renderSlide() {
-      const slide = heroSlides[currentSlide];
-      document.getElementById('heroSlideImage').src = slide.image;
-      document.getElementById('heroSlideBadge').innerText = slide.badge;
-      document.getElementById('heroSlideTitle').innerText = slide.title;
-      document.getElementById('heroSlideDesc').innerText = slide.desc;
-
-      const dots = document.querySelectorAll('.slide-dot');
-      dots.forEach((dot, idx) => {
-        dot.className = idx === currentSlide
-          ? "slide-dot w-4 h-1.5 rounded-full bg-brand-blue cursor-pointer"
-          : "slide-dot w-1.5 h-1.5 rounded-full bg-brand-border cursor-pointer";
+      const s = heroSlides[currentSlide];
+      document.getElementById('heroSlideImage').src = s.image;
+      document.getElementById('heroSlideBadge').innerText = s.badge;
+      document.getElementById('heroSlideTitle').innerText = s.title;
+      document.getElementById('heroSlideDesc').innerText = s.desc;
+      document.querySelectorAll('.slide-dot').forEach((d, i) => {
+        d.className = i === currentSlide
+          ? "slide-dot w-5 h-2 rounded-full bg-brand-blue cursor-pointer"
+          : "slide-dot w-2 h-2 rounded-full bg-brand-border cursor-pointer";
       });
     }
 
-    function nextSlide() {
-      currentSlide = (currentSlide + 1) % heroSlides.length;
-      renderSlide();
-    }
-
-    function prevSlide() {
-      currentSlide = (currentSlide - 1 + heroSlides.length) % heroSlides.length;
-      renderSlide();
-    }
-
-    function setSlide(index) {
-      currentSlide = index;
-      renderSlide();
-    }
-
+    function nextSlide() { currentSlide = (currentSlide + 1) % heroSlides.length; renderSlide(); }
+    function prevSlide() { currentSlide = (currentSlide - 1 + heroSlides.length) % heroSlides.length; renderSlide(); }
+    function setSlide(i) { currentSlide = i; renderSlide(); }
     setInterval(nextSlide, 6000);
 
+    // Toggle Hidden Code Containers
+    function toggleCodeDrawer(id, btn) {
+      const drawer = document.getElementById(id);
+      if (!drawer) return;
+      drawer.classList.toggle('open');
+      if (drawer.classList.contains('open')) {
+        btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i> Hide Code Container';
+      } else {
+        btn.innerHTML = '<i class="fa-solid fa-eye"></i> Reveal / Show Code Container';
+      }
+    }
+
+    // All Coding Languages Data
+    const languages = {
+      python: {
+        badge: "Data & AI",
+        file: "string_manipulation_ai.py",
+        title: "Python for AI & Data Science",
+        desc: "Strings are sequence data types in Python used in NLP, vectorization, pandas data cleaning, and LLM prompt engineering.",
+        link: "https://python.datalumina.com/data-types/strings",
+        code: `# UEFI Global - Python String Operations for AI\nraw_prompt = "  analyze Nairobi market prices  "\nclean_prompt = raw_prompt.strip()\nformatted_input = f"System Prompt: [ROLE: AI Analyst] | User: {clean_prompt.upper()}"\nis_valid = formatted_input.startswith("System Prompt")\nprint(f"Cleaned: {clean_prompt}")\nprint(f"Valid: {is_valid}")`
+      },
+      javascript: {
+        badge: "Web & Apps",
+        file: "analytics_dashboard.js",
+        title: "JavaScript (ES6+ & Node.js)",
+        desc: "Build interactive web dashboards, REST APIs, charts, and full-stack applications that run in every browser.",
+        link: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+        code: `const sales = [1200, 1850, 2400, 3100];\nconst total = sales.reduce((sum, val) => sum + val, 0);\nconsole.log(\`Total Revenue: $\${total}\`);`
+      },
+      r: {
+        badge: "Statistics",
+        file: "data_summary.R",
+        title: "R for Statistical Computing",
+        desc: "Analyze surveys, run hypothesis tests, and produce publication-ready charts using tidyverse and ggplot2.",
+        link: "https://www.r-project.org/",
+        code: `scores <- c(78, 85, 92, 88, 95)\nmean(scores)\nsummary(scores)`
+      },
+      java: {
+        badge: "Enterprise",
+        file: "AnalyticsApp.java",
+        title: "Java Programming",
+        desc: "Develop scalable backend systems, banking platforms, and Android applications with strong object-oriented design.",
+        link: "https://dev.java/learn/",
+        code: `public class AnalyticsApp {\n  public static void main(String[] args) {\n    System.out.println("UEFI Global Java Track");\n  }\n}`
+      },
+      cpp: {
+        badge: "Systems",
+        file: "fast_metrics.cpp",
+        title: "C++ High Performance",
+        desc: "Master memory control, algorithms, competitive programming, and fast numerical computing.",
+        link: "https://isocpp.org/",
+        code: `#include <iostream>\nint main() {\n  std::cout << "UEFI Global C++ Lab" << std::endl;\n  return 0;\n}`
+      },
+      csharp: {
+        badge: "Microsoft .NET",
+        file: "Program.cs",
+        title: "C# & .NET Ecosystem",
+        desc: "Build enterprise web APIs, desktop software, and Azure cloud services natively integrated with Microsoft tools.",
+        link: "https://learn.microsoft.com/en-us/dotnet/csharp/",
+        code: `using System;\nConsole.WriteLine("UEFI Global C# .NET Track");`
+      },
+      htmlcss: {
+        badge: "Frontend UI",
+        file: "index.html",
+        title: "HTML5 & CSS3",
+        desc: "Structure accessible, responsive websites and glassmorphism layouts for Android, tablets, and desktops.",
+        link: "https://developer.mozilla.org/en-US/docs/Web/HTML",
+        code: `<section class="glass-thick">\n  <h2>UEFI Global Data Portal</h2>\n</section>`
+      }
+    };
+
+    function selectLanguage(key, btn) {
+      const lang = languages[key];
+      if (!lang) return;
+      document.getElementById('langBadge').innerText = lang.badge;
+      document.getElementById('langFile').innerText = lang.file;
+      document.getElementById('langTitle').innerText = lang.title;
+      document.getElementById('langDesc').innerText = lang.desc;
+      const linkEl = document.getElementById('langLink');
+      linkEl.href = lang.link;
+      linkEl.innerText = lang.link;
+      document.getElementById('langCodeBlock').textContent = lang.code;
+
+      document.querySelectorAll('.lang-tab').forEach(tab => {
+        tab.className = "lang-tab bg-brand-creamDeep text-brand-ink px-4 py-2 rounded-xl text-sm font-bold transition border-2 border-brand-border hover:border-brand-blue";
+      });
+      btn.className = "lang-tab bg-brand-blue text-white px-4 py-2 rounded-xl text-sm font-bold transition border-2 border-brand-gold";
+    }
+
     // Video Modal
-    function openVideoModal(title, videoUrl) {
+    function openVideoModal(title, url) {
       document.getElementById('modalVideoTitle').innerText = title;
-      document.getElementById('modalIframe').src = videoUrl + "?autoplay=1";
+      document.getElementById('modalIframe').src = url + "?autoplay=1";
       document.getElementById('videoModal').classList.remove('hidden');
     }
 
@@ -1026,7 +1193,7 @@ print(f<span class="text-brand-green">"Valid: {is_valid}"</span>)</code></pre>
       if (e.target.id === 'videoModal') closeVideoModal();
     });
 
-    // Notes Hub (LocalStorage)
+    // Notes Hub
     const notesArea = document.getElementById('studentNotes');
     const saveStatus = document.getElementById('saveStatus');
 
@@ -1039,31 +1206,28 @@ print(f<span class="text-brand-green">"Valid: {is_valid}"</span>)</code></pre>
       localStorage.setItem('uefi_student_notes', notesArea.value);
       saveStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
       setTimeout(() => {
-        saveStatus.innerHTML = '<i class="fa-solid fa-circle-check"></i> Saved locally';
-      }, 400);
+        saveStatus.innerHTML = '<i class="fa-solid fa-circle-check"></i> All changes saved locally';
+      }, 450);
     });
 
     function saveNotes() {
       localStorage.setItem('uefi_student_notes', notesArea.value);
-      saveStatus.innerHTML = '<i class="fa-solid fa-circle-check"></i> Saved manually';
+      saveStatus.innerHTML = '<i class="fa-solid fa-circle-check"></i> Notes saved manually';
     }
 
     function clearNotes() {
       if (confirm('Clear your notes workspace?')) {
         notesArea.value = '';
         localStorage.removeItem('uefi_student_notes');
-        saveStatus.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Cleared';
+        saveStatus.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Workspace cleared';
       }
     }
 
     // Certificate Preview
     function updateCertPreview() {
-      const name = document.getElementById('certNameInput').value;
-      const track = document.getElementById('certTrackInput').value;
-      const date = document.getElementById('certDateInput').value;
-      document.getElementById('previewCertName').innerText = name || 'Student Name';
-      document.getElementById('previewCertTrack').innerText = track;
-      document.getElementById('previewCertDate').innerText = date || 'January 2027';
+      document.getElementById('previewCertName').innerText = document.getElementById('certNameInput').value || 'Student Name';
+      document.getElementById('previewCertTrack').innerText = document.getElementById('certTrackInput').value;
+      document.getElementById('previewCertDate').innerText = document.getElementById('certDateInput').value || 'January 2027';
     }
 
     // ALAL AI Chatbot
@@ -1080,20 +1244,19 @@ print(f<span class="text-brand-green">"Valid: {is_valid}"</span>)</code></pre>
       const input = document.getElementById('chatInput');
       const text = input.value.trim();
       if (!text) return;
-
       const history = document.getElementById('chatHistory');
-      const userBubble = document.createElement('div');
-      userBubble.className = "bg-brand-blue text-white p-3 rounded-lg ml-6";
-      userBubble.innerText = text;
-      history.appendChild(userBubble);
+      const u = document.createElement('div');
+      u.className = "bg-brand-blue text-white p-3 rounded-xl ml-6";
+      u.innerText = text;
+      history.appendChild(u);
       input.value = '';
       history.scrollTop = history.scrollHeight;
 
       setTimeout(() => {
-        const botBubble = document.createElement('div');
-        botBubble.className = "bg-brand-white p-3 rounded-lg border border-brand-border text-brand-ink mr-6";
-        botBubble.innerHTML = `<span class="text-brand-blue font-bold block mb-1">ALAL AI:</span>${generateALALResponse(text)}`;
-        history.appendChild(botBubble);
+        const b = document.createElement('div');
+        b.className = "bg-white p-3 rounded-xl border-2 border-brand-border text-brand-ink mr-6";
+        b.innerHTML = `<span class="text-brand-blue font-bold block mb-1">ALAL AI:</span>${generateALALResponse(text)}`;
+        history.appendChild(b);
         history.scrollTop = history.scrollHeight;
       }, 450);
     }
@@ -1101,15 +1264,13 @@ print(f<span class="text-brand-green">"Valid: {is_valid}"</span>)</code></pre>
     function generateALALResponse(query) {
       const q = query.toLowerCase();
       if (q.includes('xlookup') || q.includes('excel')) {
-        return 'Use <code>=XLOOKUP(lookup_value, lookup_array, return_array)</code> in Excel. It searches in any direction without column index numbers.';
-      } else if (q.includes('string') || q.includes('python')) {
-        return 'In Python, clean text with <code>.strip()</code>, format with f-strings <code>f"Hello {name}"</code>, and slice with <code>text[start:stop]</code>.';
-      } else if (q.includes('3nf') || q.includes('access') || q.includes('database')) {
-        return 'Third Normal Form (3NF) means a table is in 2NF and every non-key column depends only on the primary key.';
-      } else if (q.includes('word') || q.includes('macro')) {
-        return 'Automate Word tasks via Developer Tab → Record Macro, or write VBA inside the Visual Basic Editor.';
+        return 'Open the Excel card and click "Show Formula / Shortcut Container" to view XLOOKUP and AutoSum notes.';
+      } else if (q.includes('dax') || q.includes('power bi')) {
+        return 'In Power BI, DAX measures aggregate values dynamically across visuals. Open the DAX container in the Data Analytics section.';
+      } else if (q.includes('3nf') || q.includes('sql') || q.includes('access')) {
+        return 'Third Normal Form (3NF) keeps tables clean so every non-key column depends solely on the primary key.';
       }
-      return 'Good question. Explore the Microsoft Suite, Python & AI, and Video Vault sections on this page for step-by-step lessons.';
+      return 'Explore the MS Packages, Data Analytics (Power BI, Tableau, SQL), and Coding Labs tabs above to inspect each topic.';
     }
   </script>
 </body>
